@@ -16,13 +16,14 @@
 
    Usage : node scripts/generer-planche-pdf.mjs [--sortie <fichier.pdf>]
            node scripts/generer-planche-pdf.mjs --verifier   (ne garde rien) */
+import { fileURLToPath } from "node:url";
 import http from "node:http";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 
-const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GABARIT = "/contenus/Planche d'impression (20pages).html";
 const IMAGES = path.join(RACINE, "contenus", "cartes");
 const args = process.argv.slice(2);

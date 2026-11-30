@@ -8,6 +8,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 const require = createRequire(import.meta.url);
 
 const DOSSIER = new URL("../../netlify/functions/", import.meta.url);
@@ -16,7 +17,7 @@ const fichiers = fs.readdirSync(DOSSIER).filter((f) => f.endsWith(".js"));
 test("chaque fonction Netlify se charge et expose un handler", () => {
   assert.ok(fichiers.length >= 10, "les fonctions sont bien là");
   for (const f of fichiers) {
-    const m = require(new URL(f, DOSSIER).pathname);
+    const m = require(fileURLToPath(new URL(f, DOSSIER)));
     assert.equal(typeof m.handler, "function", f + " n'expose pas de handler");
   }
 });

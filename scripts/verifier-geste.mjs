@@ -26,6 +26,7 @@
    Dependances (dev, non versionnees) : playwright (ou playwright-core +
    PW_CHROMIUM), ws.
 */
+import { fileURLToPath } from "node:url";
 import { createRequire } from 'node:module';
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 const require = createRequire(import.meta.url);
@@ -38,7 +39,7 @@ const { chromium } = await (async () => {
   try { return await import('playwright'); } catch (e) { return await import('playwright-core'); }
 })();
 const CHROME = process.env.PW_CHROMIUM || undefined;
-const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 /* Un serveur de fichiers qui ne trouve pas le site ne tombe pas : il repond 404
    a tout, la page se charge vide, et l'on cherche la panne dans le navigateur.
    C'est exactement ce qui est arrive avec un chemin de machine laisse en dur.

@@ -13,6 +13,7 @@
 
    `node --test`.
 */
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -20,7 +21,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 
-const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..");
+const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const M = require(path.join(RACINE, "netlify/functions/lib/magasin.js"));
 
 test("la production garde le magasin du site", () => {

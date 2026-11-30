@@ -5,6 +5,7 @@
    dessine simplement pas : on cherche longtemps pourquoi le lien qu'on vient de
    tracer n'apparait nulle part. On refuse donc en amont ce qui ne se verrait
    qu'a l'oeil, trop tard. */
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -13,7 +14,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const F = require("../src/fresque-brouillon.js");
 
-const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..");
+const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const REF = JSON.parse(fs.readFileSync(path.join(RACINE, "site/data/fresque-reference.json"), "utf8"));
 const PLAN = REF.plan;
 const base = () => ({ cartes: [{ n: 1, x: 100, y: 100 }, { n: 2, x: 400, y: 100 }],
