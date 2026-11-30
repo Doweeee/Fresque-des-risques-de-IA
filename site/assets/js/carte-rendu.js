@@ -62,7 +62,7 @@
     var d = cad.decalage || {};
     illu.style.setProperty('--dx', (Number(d.x) || 0) + 'mm');
     illu.style.setProperty('--dy', (Number(d.y) || 0) + 'mm');
-    if (cad.fond) illu.style.setProperty('--fond', cad.fond);
+    if (cad.fond) { illu.style.setProperty('--illu-fond', cad.fond); c.style.setProperty('--illu-fond', cad.fond); }
     var src = sourceIllustration(carte, racine);
     if (src) {
       var img = el('img'); img.alt = ''; img.decoding = 'async'; img.src = src;
@@ -109,8 +109,9 @@
      mesurer la police de repli, plus etroite ou plus large.
      - Titre : deux lignes au plus. Il descend de tailleTitre (22 pt) jusqu'a
        tailleTitreMin (17 pt) ; au-dela, une alerte.
-     - Verso : sa taille ne bouge JAMAIS. S'il ne tient pas, une alerte : c'est
-       le texte qu'il faut raccourcir.
+     - Verso : resserre puis reduit jusqu'a tailleTexteMin (11 pt) pour tenir,
+       sans alerte ; une alerte seulement s'il deborde encore a cette taille.
+       La taille retenue est notee dans data-taille-verso.
      Rend la liste des alertes (textes courts, en francais). */
   function ajuster(carteEl, gabarit) {
     var alertes = [];
@@ -123,11 +124,25 @@
       while (h.offsetHeight > ligne() * 2.2 && fs > ttMin) { fs -= 0.5; h.style.setProperty('font-size', fs + 'pt'); }
       if (h.offsetHeight > ligne() * 2.2) alertes.push('Le titre tient sur plus de deux lignes');
     });
+    /* Un verso trop long est REDUIT, sans alerte : on resserre d'abord
+       l'interligne, puis on baisse la taille, par quarts de point, jusqu'a ce
+       qu'il tienne. L'espace entre paragraphes suit (il est en em). Le texte,
+       lui, n'est jamais touche. Seul un texte qui deborde encore a la taille
+       minimale (tailleTexteMin) est signale : il ne serait plus lisible. */
     var texte = carteEl.querySelector('.v-texte');
     if (texte) {
-      var trop = texte.scrollHeight > texte.clientHeight + 1;
+      var tx = (gabarit && gabarit.tailleTexte) || 15;
+      var txMin = (gabarit && gabarit.tailleTexteMin) || 11;
+      var deborde = function () { return texte.scrollHeight > texte.clientHeight + 1; };
+      var fsT = tx, lh = 1.32;
+      texte.style.setProperty('font-size', fsT + 'pt');
+      texte.style.setProperty('line-height', String(lh));
+      while (deborde() && lh > 1.22) { lh = Math.round((lh - 0.02) * 100) / 100; texte.style.setProperty('line-height', String(lh)); }
+      while (deborde() && fsT > txMin) { fsT -= 0.25; texte.style.setProperty('font-size', fsT + 'pt'); }
+      carteEl.dataset.tailleVerso = String(fsT);
+      var trop = deborde();
       carteEl.classList.toggle('deborde', trop);
-      if (trop) alertes.push('Le texte du verso ne tient pas sur la carte : il faut le raccourcir');
+      if (trop) alertes.push('Le texte du verso ne tient pas, même réduit à ' + String(txMin).replace('.', ',') + ' pt');
     }
     var illu = carteEl.querySelector('.c-illu');
     var fond = carteEl.querySelector('.c-bandeau-fond');

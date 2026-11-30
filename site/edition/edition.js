@@ -115,6 +115,12 @@
       var tout = l[0].concat(l[1]);
       alertes[c.n] = tout.filter(function (a, i) { return tout.indexOf(a) === i; });
       rendreAlertes();
+      // La taille du verso, ajustee pour tenir : une information, pas une alerte.
+      var taille = Number(v.carte.dataset.tailleVerso);
+      var dl = $('fiche');
+      dl.appendChild(el('dt', '', 'Taille du verso'));
+      dl.appendChild(el('dd', '', String(taille).replace('.', ',') + ' pt'
+        + (taille < (gabarit.tailleTexte || 15) ? ' (réduite pour tenir sur la carte)' : '')));
     });
     rendreFiche(c);
   }

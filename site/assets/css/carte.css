@@ -17,6 +17,14 @@
 .carte {
   --bandeau:#faa759; --lisere:#a3591c; --accent:#f79431; --texte:#231f20; --etiquette:#f79431;
   --encre:#231f20; --nuit:#0c0116;
+  /* Fond derriere l'illustration, la ou elle ne couvre pas la carte (mode
+     « image entiere »). Le beige est celui avec lequel les cadrages ont ete
+     regles et valides ; une carte peut en choisir un autre (cadrage.fond).
+     Toutes les variables de la carte sont DECLAREES ICI : une variable
+     seulement lue, sans valeur sur .carte, heriterait de la page qui l'affiche
+     (c'est ce qui arrivait avec « --fond », que l'outil d'edition definit
+     pour lui-meme). */
+  --illu-fond:#f4f2ef;
   --t-titre:22pt; --t-texte:15pt;
   position:relative; width:148mm; height:105mm; overflow:hidden;
   font-family:"IBM Plex Sans", system-ui, sans-serif; color:var(--encre);
@@ -26,16 +34,18 @@
 .carte *, .carte *::before, .carte *::after { box-sizing:border-box; }
 
 /* ---------- RECTO ---------- */
-.carte-recto { background:var(--nuit); }
+/* Le dessous de la carte a la couleur du fond de l'illustration : un arrondi a
+   l'impression ne laisse ainsi jamais passer un filet d'une autre couleur. */
+.carte-recto { background:var(--illu-fond); }
 
 /* Illustration. « plein » : toute la carte, sous le bandeau.
    « sous-bandeau » : de la pointe droite du bandeau jusqu'au bas. */
-.c-illu { position:absolute; left:0; right:0; bottom:0; top:0; overflow:hidden; background:var(--fond, var(--nuit)); }
+.c-illu { position:absolute; left:0; right:0; bottom:0; top:0; overflow:hidden; background:var(--illu-fond); }
 .c-illu[data-mode="sous-bandeau"] { top:var(--haut-illu, 29mm); }
 .c-illu img { position:absolute; inset:0; width:100%; height:100%; object-fit:var(--ajustement, cover);
   transform:translate(var(--dx, 0mm), var(--dy, 0mm)) scale(var(--echelle, 1)); transform-origin:center; }
 .c-illu.vide::after { content:"Pas d'illustration"; position:absolute; left:50%; top:60%; transform:translate(-50%,-50%);
-  color:rgba(255,255,255,.35); font-size:9pt; letter-spacing:.1em; text-transform:uppercase; }
+  color:rgba(0,0,0,.4); font-size:9pt; letter-spacing:.1em; text-transform:uppercase; }
 
 /* Bandeau en biais : 5,5 mm de pente, liseré de 2,1 mm parallele dessous. */
 .c-bandeau { position:absolute; top:0; left:0; right:0; z-index:2; }
@@ -82,9 +92,8 @@
 .carte-verso .c-lot { bottom:8mm; }
 
 /* Debordement detecte par carte-rendu.js : signale a l'ecran, jamais imprime.
-   Le texte du verso n'est JAMAIS reduit pour tenir : sa taille est un choix de
-   lisibilite autour d'une table. S'il deborde, c'est le texte qu'il faut
-   raccourcir, et l'outil le dit. */
+   Un verso trop long est d'abord resserre et reduit (carte-rendu.js) ; seul un
+   texte qui deborde encore a la taille minimale est marque. */
 @media screen { .carte.deborde .v-texte { box-shadow:inset 0 -2mm 0 -1mm #e0245e; } }
 
 /* Mise a l'echelle pour l'ecran : la carte garde ses millimetres, le cadre la reduit. */

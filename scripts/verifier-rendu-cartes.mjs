@@ -10,8 +10,8 @@
      - la planche d'impression a le bon nombre de feuilles, au format A4, et
        une carte seule fait deux pages A6 ;
      - aucune violation de la politique de securite.
-   Les textes trop longs pour leur carte sont LISTES, sans faire echouer le
-   banc : c'est une question de contenu, que l'outil signale a qui l'edite.
+     - un verso trop long est reduit jusqu'a tenir (aucun ne deborde) ;
+     - une impression tiree d'une version de test n'a pas de page en trop.
 
    Usage : node scripts/verifier-rendu-cartes.mjs */
 import { fileURLToPath } from "node:url";
@@ -87,7 +87,20 @@ t("chaque illustration se charge", images.length === 0, images.map(([n, a]) => n
 const titres = Object.entries(alertes).filter(([, a]) => a.some((x) => /titre/i.test(x)));
 t("chaque titre tient sur deux lignes", titres.length === 0, titres.map(([n]) => n).join(", "));
 const longs = Object.entries(alertes).filter(([, a]) => a.some((x) => /verso/i.test(x))).map(([n]) => n);
-console.log("  ℹ️  versos trop longs pour leur carte (a raccourcir, ne bloque pas) : " + (longs.join(", ") || "aucun"));
+t("chaque verso tient sur sa carte (reduit si besoin)", longs.length === 0, longs.join(", "));
+const reduits = await page.evaluate(async () => {
+  const [d, g] = await Promise.all([fetch("../data/cartes.json").then((r) => r.json()), fetch("../data/gabarit.json").then((r) => r.json())]);
+  const hote = document.createElement("div"); hote.className = "carte-mesure"; document.body.appendChild(hote);
+  const out = [];
+  for (const c of d.cartes) {
+    const v = CarteRendu.verso(c, g); hote.appendChild(v);
+    await CarteRendu.preparer(v, g);
+    if (Number(v.dataset.tailleVerso) < g.tailleTexte) out.push(c.n + " (" + v.dataset.tailleVerso + " pt)");
+  }
+  hote.remove();
+  return out;
+});
+console.log("  ℹ️  versos reduits pour tenir : " + (reduits.join(", ") || "aucun"));
 
 /* Le style pose par le script arrive-t-il, sous la CSP ? Les couleurs du lot
    et le placement de l'illustration passent par des variables CSS. */
@@ -98,6 +111,25 @@ const style = await page.evaluate(() => {
 });
 t("les couleurs du lot s'appliquent malgre la CSP", style.bandeau !== "rgba(0, 0, 0, 0)" && style.bandeau !== "", style.bandeau);
 t("l'illustration est placee sous le bandeau mesure", /mm$/.test(style.haut.trim()), style.haut);
+
+/* LA CARTE NE DOIT RIEN HERITER DE LA PAGE. L'outil d'edition definit sa
+   propre variable « --fond » : la carte la lisait, et toutes les illustrations
+   sans fond choisi prenaient le beige de la page, le noir de la carte
+   apparaissant en liseré a l'impression. On repeint la page en rouge : la
+   carte ne doit pas bouger. */
+const fonds = await page.evaluate(async () => {
+  document.documentElement.style.setProperty("--fond", "#ff0000");
+  const [d, g] = await Promise.all([fetch("../data/cartes.json").then((r) => r.json()), fetch("../data/gabarit.json").then((r) => r.json())]);
+  const hote = document.createElement("div"); hote.className = "carte-mesure"; document.body.appendChild(hote);
+  const lire = (c) => { const r = CarteRendu.recto(c, g, "../"); hote.appendChild(r);
+    return { illu: getComputedStyle(r.querySelector(".c-illu")).backgroundColor, carte: getComputedStyle(r).backgroundColor, voulu: c.cadrage.fond || null }; };
+  const sans = lire(d.cartes.find((c) => !c.cadrage.fond));
+  const avec = lire(d.cartes.find((c) => c.cadrage.fond));
+  hote.remove(); document.documentElement.style.removeProperty("--fond");
+  return { sans, avec };
+});
+t("le fond d'illustration par defaut ne depend pas de la page", fonds.sans.illu === "rgb(244, 242, 239)" && fonds.sans.carte === fonds.sans.illu, JSON.stringify(fonds.sans));
+t("un fond choisi s'applique a l'illustration et a la carte", fonds.avec.illu === fonds.avec.carte && fonds.avec.illu !== "rgb(244, 242, 239)", JSON.stringify(fonds.avec));
 
 console.log("\n--- La vue d'ensemble ---");
 await page.click("#onglet-toutes");
@@ -111,6 +143,15 @@ t("toutes les cartes y sont", mur.n === CARTES.length, String(mur.n));
 t("elles ont une taille et ne se chevauchent pas", mur.hauteur > 100 && !mur.chevauchent, JSON.stringify(mur));
 
 console.log("\n--- L'apercu PDF ---");
+/* On imprime COMME SUR UNE VERSION DE TEST, bandeau « Version de test »
+   compris : sa place reservee en bas de page ajoutait une page blanche a la
+   fin du PDF (assets/css/deploiement.css). */
+await page.evaluate(() => new Promise((ok) => {
+  document.documentElement.classList.add("avec-apercu");
+  const l = document.createElement("link");
+  l.rel = "stylesheet"; l.href = "/assets/css/deploiement.css"; l.onload = ok; l.onerror = ok;
+  document.head.appendChild(l);
+}));
 await page.click("#onglet-cartes");
 await page.click("#btn-pdf");
 await page.check("input[name=imp-quoi][value=planche]");

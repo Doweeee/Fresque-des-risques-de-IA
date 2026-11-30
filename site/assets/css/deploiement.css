@@ -37,6 +37,8 @@
 .bandeau-apercu .ba-x:hover{background:rgba(255,255,255,.14)}
 .bandeau-apercu .ba-x:focus-visible{outline:2px solid #E8811C;outline-offset:2px}
 /* De la place en bas, pour que le bandeau ne couvre ni le pied de page ni la
-   dernière ligne d'un formulaire. */
-html.avec-apercu body{padding-bottom:3.2rem}
+   dernière ligne d'un formulaire. À l'écran seulement : à l'impression, le
+   bandeau disparaît, et cette place ajoutait une page blanche à la fin des
+   PDF tirés d'une version de test (planche de cartes, antisèche). */
+@media screen{html.avec-apercu body{padding-bottom:3.2rem}}
 @media print{.bandeau-apercu{display:none}}

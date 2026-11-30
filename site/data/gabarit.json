@@ -1,10 +1,11 @@
 {
   "version": 1,
-  "_commentaire": "Reglages visuels communs a toutes les cartes, lus par assets/js/carte-rendu.js (outil d'edition, impression, images du site). Une couleur par role et par lot. La carte d'introduction (lot null) prend les couleurs du lot 1. Lots 1 et 5 repris de l'essai InDesign (EssaisCartesV2), lot 4 rouge demande, lots 2 et 3 provisoires. Tailles en points.",
+  "_commentaire": "Reglages visuels communs a toutes les cartes, lus par assets/js/carte-rendu.js (outil d'edition, impression, images du site). Une couleur par role et par lot. La carte d'introduction (lot null) prend les couleurs du lot 1. Lots 1 et 5 repris de l'essai InDesign (EssaisCartesV2), lot 4 rouge demande, lots 2 et 3 provisoires. Tailles en points : le titre descend de tailleTitre a tailleTitreMin pour tenir sur deux lignes ; le verso de tailleTexte a tailleTexteMin pour tenir sur la carte, sans toucher au texte.",
   "police": "IBM Plex Sans",
   "tailleTitre": 22,
   "tailleTitreMin": 17,
   "tailleTexte": 15,
+  "tailleTexteMin": 11,
   "roles": {
     "bandeau": "Fond du bandeau titre (recto)",
     "lisere": "Bord du bandeau, ombre de la pastille, seconde bande du verso",

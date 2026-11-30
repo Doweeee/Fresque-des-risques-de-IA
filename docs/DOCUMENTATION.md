@@ -326,9 +326,9 @@ en mm, `fond` facultatif).
 
 Règles du rendu :
 - le **titre** tient sur deux lignes : il descend de 22 à 17 pt s'il le faut ;
-- le **texte du verso n'est jamais réduit** (15 pt, lisible autour d'une
-  table). S'il ne tient pas, l'outil l'indique : c'est le texte qu'il faut
-  raccourcir ;
+- le **texte du verso** est en 15 pt. S'il ne tient pas, il est resserré puis
+  réduit automatiquement (jusqu'à 11 pt), **sans toucher au texte** et sans
+  alerte ; l'outil n'alerte que si le texte déborde encore à 11 pt ;
 - une **illustration** n'est signalée que si elle manque ou ne se lit pas.
 
 **L'outil d'édition `/edition/`** (non indexé, absent des menus) affiche les
