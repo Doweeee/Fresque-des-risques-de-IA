@@ -593,7 +593,7 @@
       var vis = document.createElement('span');
       vis.className = 'vis';
       var img = document.createElement('img');
-      img.src = RACINE + c.image.vignette;
+      if (c.image) img.src = RACINE + c.image.vignette;   // une carte toute neuve n'a pas encore d'image
       img.alt = '';
       img.loading = 'lazy';
       var num = document.createElement('span');
@@ -770,7 +770,7 @@
   function ouvrirPanneau(n) {
     var c = cartes[n];
     if (!c) return;
-    $('panneau-img').src = RACINE + c.image.vignette;
+    if (c.image) $('panneau-img').src = RACINE + c.image.vignette; else $('panneau-img').removeAttribute('src');
     $('panneau-img').alt = c.titre;
     $('panneau-titre').textContent = c.titre;
     $('panneau-verso').innerHTML = (c.verso || []).map(function (p) {
@@ -1586,7 +1586,7 @@
         var vis = document.createElement('span');
         vis.className = 'g-vis';
         var img = document.createElement('img');
-        img.src = RACINE + c.image.vignette;
+        if (c.image) img.src = RACINE + c.image.vignette;
         img.alt = '';
         img.loading = 'lazy';
         /* LE NUMERO EN GRAND, AU MILIEU. C'est par lui qu'on cherche une carte

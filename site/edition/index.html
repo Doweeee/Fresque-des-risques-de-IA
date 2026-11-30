@@ -11,40 +11,126 @@
   <link rel="stylesheet" href="edition.css">
 </head>
 <body>
+
+<!-- Entree : le code d'edition -->
+<section id="vue-code" class="ed-code" aria-labelledby="titre-code">
+  <form id="form-code" class="ed-code-boite">
+    <h1 id="titre-code">Édition des cartes</h1>
+    <p>Cet outil sert à préparer une mise à jour du jeu de cartes. Elle sera relue avant d'être publiée.</p>
+    <label for="code">Code d'édition</label>
+    <input type="password" id="code" autocomplete="current-password" required>
+    <p id="code-erreur" class="ed-erreur" role="alert"></p>
+    <button type="submit" class="btn-principal">Entrer</button>
+  </form>
+</section>
+
+<div id="outil" hidden>
 <header class="ed-entete">
   <h1>Édition des cartes</h1>
   <nav class="ed-onglets" aria-label="Vues">
-    <button type="button" id="onglet-cartes" aria-pressed="true">Une carte</button>
-    <button type="button" id="onglet-toutes" aria-pressed="false">Toutes les cartes</button>
+    <button type="button" id="onglet-cartes" aria-pressed="true">Cartes</button>
+    <button type="button" id="onglet-couleurs" aria-pressed="false">Couleurs et vue d'ensemble</button>
   </nav>
   <div class="ed-actions">
-    <span id="etat" class="ed-etat" aria-live="polite">Chargement…</span>
-    <button type="button" id="btn-pdf" class="btn-principal" disabled>Aperçu PDF</button>
+    <span id="compteur" class="ed-etat" aria-live="polite"></span>
+    <button type="button" id="btn-tout-annuler" class="btn-secondaire" disabled>Tout annuler</button>
+    <button type="button" id="btn-pdf" class="btn-secondaire">Aperçu PDF</button>
+    <button type="button" id="btn-envoyer" class="btn-principal" disabled>Envoyer la mise à jour</button>
   </div>
 </header>
-<p class="ed-bandeau">Lecture seule pour l'instant : on peut parcourir les cartes au nouveau design, voir les alertes et tirer un PDF de vérification. La modification et l'envoi arrivent à l'étape suivante.</p>
+<p id="bandeau" class="ed-bandeau" aria-live="polite"></p>
 
 <main id="contenu">
-  <section id="vue-cartes" class="ed-vue ed-cartes" aria-label="Une carte">
-    <nav class="ed-liste" aria-label="Liste des cartes"><div id="liste"></div></nav>
+  <section id="vue-cartes" class="ed-vue ed-cartes" aria-label="Cartes">
+    <nav class="ed-liste" aria-label="Liste des cartes">
+      <button type="button" id="btn-ajouter" class="btn-secondaire ed-ajouter">+ Ajouter une carte</button>
+      <div id="liste"></div>
+    </nav>
 
     <div class="ed-apercu">
       <div class="ed-faces">
-        <figure><figcaption>Recto</figcaption><div id="apercu-recto" aria-hidden="true"></div></figure>
+        <figure>
+          <figcaption>Recto <small>glisser l'image pour la déplacer, molette pour zoomer</small></figcaption>
+          <div id="apercu-recto" class="ed-recto" aria-hidden="true"></div>
+        </figure>
         <figure><figcaption>Verso</figcaption><div id="apercu-verso" aria-hidden="true"></div></figure>
       </div>
       <h2 class="ed-sous-titre">Alertes</h2>
       <ul id="alertes" class="ed-alertes" aria-live="polite"></ul>
     </div>
 
-    <aside class="ed-fiche" aria-label="Fiche de la carte">
-      <h2 id="fiche-titre" class="ed-fiche-titre"></h2>
-      <dl id="fiche" class="ed-fiche-liste"></dl>
-    </aside>
+    <form id="formulaire" class="ed-formulaire" autocomplete="off" aria-labelledby="form-titre">
+      <h2 id="form-titre" class="ed-form-titre"></h2>
+
+      <fieldset>
+        <legend>Place dans le jeu</legend>
+        <div class="ligne2">
+          <label for="f-n">Numéro</label>
+          <div class="ed-numero">
+            <button type="button" id="f-monter" class="btn-secondaire" aria-label="Monter d'un numéro">▲</button>
+            <input type="number" id="f-n" min="1" inputmode="numeric">
+            <button type="button" id="f-descendre" class="btn-secondaire" aria-label="Descendre d'un numéro">▼</button>
+          </div>
+        </div>
+        <p class="ed-aide">Changer le numéro décale les cartes entre l'ancienne et la nouvelle place.</p>
+        <div class="ligne2">
+          <label for="f-lot">Lot</label>
+          <select id="f-lot">
+            <option value="1">Lot 1</option><option value="2">Lot 2</option><option value="3">Lot 3</option>
+            <option value="4">Lot 4</option><option value="5">Lot 5</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Textes</legend>
+        <label for="f-titre">Titre</label>
+        <input type="text" id="f-titre" maxlength="120">
+        <label for="f-verso">Texte du verso <small>une ligne vide entre deux paragraphes</small></label>
+        <textarea id="f-verso" rows="9"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>Illustration</legend>
+        <p id="f-illu-info" class="ed-aide"></p>
+        <label class="btn-secondaire btn-fichier">Remplacer l'image…
+          <input type="file" id="f-illu" accept="image/png,image/jpeg,image/webp"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Cadrage</legend>
+        <div class="choix" role="radiogroup" aria-label="Où va l'image">
+          <label><input type="radio" name="f-mode" value="plein"> Toute la carte</label>
+          <label><input type="radio" name="f-mode" value="sous-bandeau"> Sous le bandeau</label>
+        </div>
+        <div class="choix" role="radiogroup" aria-label="Ajustement">
+          <label><input type="radio" name="f-ajust" value="cover"> Remplir</label>
+          <label><input type="radio" name="f-ajust" value="contain"> Image entière</label>
+        </div>
+        <label for="f-echelle">Taille <output id="o-echelle" for="f-echelle"></output></label>
+        <input type="range" id="f-echelle" min="0.3" max="3" step="0.05">
+        <label for="f-dx">Décalage horizontal <output id="o-dx" for="f-dx"></output></label>
+        <input type="range" id="f-dx" min="-80" max="80" step="0.5">
+        <label for="f-dy">Décalage vertical <output id="o-dy" for="f-dy"></output></label>
+        <input type="range" id="f-dy" min="-80" max="80" step="0.5">
+        <div class="ligne-couleur">
+          <label for="f-fond">Fond derrière l'image</label>
+          <input type="color" id="f-fond">
+          <button type="button" id="f-fond-defaut" class="lien">par défaut</button>
+        </div>
+        <button type="button" id="btn-recadrer" class="lien">Réinitialiser le cadrage</button>
+      </fieldset>
+
+      <div class="ed-actions-carte">
+        <button type="button" id="btn-annuler-carte" class="btn-secondaire" disabled>Annuler les modifications de cette carte</button>
+        <button type="button" id="btn-retirer" class="lien danger">Retirer cette carte du jeu</button>
+      </div>
+    </form>
   </section>
 
-  <section id="vue-toutes" class="ed-vue ed-toutes" aria-label="Toutes les cartes" hidden>
+  <section id="vue-couleurs" class="ed-vue ed-couleurs" aria-label="Couleurs et vue d'ensemble" hidden>
     <h2 class="ed-sous-titre">Couleurs des lots</h2>
+    <p class="ed-aide">La carte d'introduction prend les couleurs du lot 1.</p>
     <div id="palettes" class="ed-palettes"></div>
     <div class="ed-mur-entete">
       <h2 class="ed-sous-titre">Le jeu complet</h2>
@@ -54,6 +140,7 @@
     <div id="mur" class="ed-mur"></div>
   </section>
 </main>
+</div>
 
 <section id="vue-impression" class="ed-impression" hidden aria-label="Aperçu avant impression">
   <div class="barre">
@@ -69,8 +156,46 @@
   <div id="feuilles" class="feuilles"></div>
 </section>
 
+<dialog id="dlg-ajout" class="ed-dialogue" aria-labelledby="ajout-titre">
+  <form method="dialog" id="form-ajout">
+    <h2 id="ajout-titre">Ajouter une carte</h2>
+    <label for="a-titre">Titre</label>
+    <input type="text" id="a-titre" maxlength="120" required>
+    <label for="a-lot">Lot</label>
+    <select id="a-lot">
+      <option value="1">Lot 1</option><option value="2">Lot 2</option><option value="3" selected>Lot 3</option>
+      <option value="4">Lot 4</option><option value="5">Lot 5</option>
+    </select>
+    <p class="ed-aide">Elle prend le dernier numéro ; déplacez-la ensuite où il faut. Il lui faudra un texte et une illustration.</p>
+    <div class="ed-dlg-actions">
+      <button value="annuler" class="btn-secondaire" formnovalidate>Annuler</button>
+      <button value="ajouter" class="btn-principal">Ajouter</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-envoi" class="ed-dialogue" aria-labelledby="envoi-titre">
+  <form method="dialog" id="form-envoi">
+    <h2 id="envoi-titre">Envoyer la mise à jour</h2>
+    <p>Elle sera relue avant d'être publiée. Rien ne change sur le site tant qu'elle n'est pas acceptée.</p>
+    <h3>Ce qui change</h3>
+    <ul id="resume"></ul>
+    <ul id="envoi-bloquants" class="ed-alertes"></ul>
+    <label for="e-nom">Votre prénom</label>
+    <input type="text" id="e-nom" maxlength="60" required autocomplete="given-name">
+    <label for="e-motif">En une ligne : pourquoi cette mise à jour ?</label>
+    <input type="text" id="e-motif" maxlength="200" required>
+    <p id="envoi-etat" class="ed-aide" aria-live="polite"></p>
+    <div class="ed-dlg-actions">
+      <button value="annuler" class="btn-secondaire" formnovalidate>Revenir</button>
+      <button value="envoyer" id="e-confirmer" class="btn-principal">Envoyer</button>
+    </div>
+  </form>
+</dialog>
+
 <script src="../assets/js/carte-rendu.js" defer></script>
 <script src="../assets/js/planche.js" defer></script>
+<script src="../assets/js/calque-cartes.js" defer></script>
 <script src="edition.js" defer></script>
 <script src="../assets/js/deploiement.js" defer></script>
 </body>

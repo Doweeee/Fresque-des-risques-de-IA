@@ -331,10 +331,59 @@ Règles du rendu :
   alerte ; l'outil n'alerte que si le texte déborde encore à 11 pt ;
 - une **illustration** n'est signalée que si elle manque ou ne se lit pas.
 
-**L'outil d'édition `/edition/`** (non indexé, absent des menus) affiche les
-cartes au nouveau design, leurs alertes, et tire un PDF de vérification
-(« Aperçu PDF » : la carte en A6, ou la planche A4). Pour l'instant il est en
-lecture seule ; la modification et l'envoi d'une mise à jour s'y ajouteront.
+#### L'outil d'édition `/edition/`
+
+Non indexé, absent des menus, ouvert par un code (`EDITION_CODE`, ou à défaut
+`ADMIN_TOKEN` ; gardé le temps de l'onglet). On y prépare une mise à jour du
+jeu en voyant chaque carte telle qu'elle sera imprimée :
+
+- **textes** (titre, verso), **numéro** (▲ ▼ ou saisie : les cartes entre
+  l'ancienne et la nouvelle place se décalent), **lot** ;
+- **illustration** : remplacer l'image ; la recadrer **à la souris** sur le
+  recto (glisser pour déplacer, molette pour zoomer) ou par les réglages ;
+  fond derrière l'image ;
+- **ajouter** une carte (identifiant tiré du titre, jamais celui d'une carte
+  d'avant) ou en **retirer** une ;
+- **couleurs** des lots, rôle par rôle, avec la vue d'ensemble du jeu ;
+- **Aperçu PDF** de la carte ou de la planche, avec les modifications.
+
+**Le brouillon est fait de différences**, carte par carte (par identifiant),
+gardé dans le navigateur (`localStorage`, les images dans IndexedDB). Si le
+jeu change entre-temps, les modifications se réappliquent sur la nouvelle
+version. Les corrections déjà publiées depuis l'espace animateur·ices (calque)
+sont reprises comme modifications : la mise à jour les fait entrer dans le
+dépôt, et le calque se vide tout seul.
+
+**Les images sont préparées dans le navigateur** : l'original réduit à
+3 000 px au plus (un JPEG est réencodé, ce qui applique sa rotation EXIF), et
+sa version web (1 600 px, WebP) fabriquée sur place. La proposition arrive
+ainsi complète ; la CI rejoue `fabriquer-illustrations.mjs --verifier`.
+
+**« Envoyer la mise à jour »** (`netlify/functions/edition.js`) ouvre UNE
+proposition (pull request) sur GitHub, que quelqu'un relit et fusionne. Rien
+n'est publié par l'outil. La fonction :
+- part du **dépôt** (pas du site déployé, qui suit avec une minute de retard)
+  et refuse l'envoi si le jeu a changé depuis l'ouverture de l'outil ;
+- refuse l'envoi si une mise à jour de l'outil attend déjà d'être relue ;
+- reçoit les images **une par appel** (limite de 6 Mo des fonctions), en lit
+  la nature et les dimensions dans leurs octets, et fixe elle-même tous les
+  chemins écrits ;
+- valide le jeu avec les règles de la CI (`serveur/src/jeu.js`) ;
+- efface les images qui ne servent plus, retire de la fresque de référence
+  une carte retirée (et ses flèches), y note une carte ajoutée « à placer »
+  (`aPlacer`) ;
+- écrit un résumé lisible des changements dans la proposition ;
+- limite les essais de code faux (10 par heure et par adresse).
+
+Configuration (variables Netlify, section 17) : `EDITION_GITHUB_TOKEN`,
+`EDITION_DEPOT_CIBLE`, et de préférence `EDITION_DEPOT_FORK`, une fork
+dédiée : le jeton n'a alors aucun droit sur le dépôt officiel. Sans
+configuration, l'outil sert à préparer et vérifier, pas à envoyer.
+
+Vérifié par `scripts/verifier-envoi-edition.cjs` (la fonction contre un faux
+GitHub, dans `npm test`) et `scripts/verifier-editeur.mjs` (l'outil de bout
+en bout dans un navigateur ; `--garder` le laisse tourner pour l'essayer à la
+main, code « banc »).
 
 Vérifié par `scripts/verifier-rendu-cartes.mjs` (navigateur, sous la CSP de
 production) et `scripts/fabriquer-illustrations.mjs --verifier` (dans
@@ -927,6 +976,11 @@ dans le dépôt) :
 | `CIVICRM_SITE_KEY` | subscribe.js | Clé de site CiviCRM |
 | `CIVICRM_NEWSLETTER_GROUP_ID` | subscribe.js | Groupe « Fresque » (défaut 72) |
 | `CIVICRM_PAUSEIA_GROUP_ID` | subscribe.js | Groupe « Pause IA » (défaut 3) |
+| `EDITION_CODE` | edition.js | (optionnel) code d'accès à l'outil d'édition `/edition/`. Sans lui, `ADMIN_TOKEN` |
+| `EDITION_GITHUB_TOKEN` | edition.js | Jeton GitHub « fine-grained », limité au dépôt `EDITION_DEPOT_FORK` : *Contents* et *Pull requests* en lecture/écriture. Sans lui, l'outil prépare mais n'envoie pas |
+| `EDITION_DEPOT_CIBLE` | edition.js | Dépôt qui reçoit les propositions, ex. `Pause-IA/Fresque-des-risques-de-IA` |
+| `EDITION_DEPOT_FORK` | edition.js | (recommandé) fork dédiée où sont poussées les branches. Le jeton n'a alors aucun droit sur la cible. Par défaut : la cible elle-même |
+| `EDITION_BRANCHE` | edition.js | (optionnel) branche de la cible (défaut `main`) |
 
 ---
 

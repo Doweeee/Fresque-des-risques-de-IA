@@ -12,6 +12,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const lire = (p) => fs.readFileSync(path.join(RACINE, p), "utf8");
@@ -409,7 +411,14 @@ test("le champ explication est declare et facultatif", () => {
   assert.ok(props.explication, "le schema doit declarer explication");
   assert.ok(!schema.properties.cartes.items.required.includes("explication"),
     "explication ne doit pas etre obligatoire");
-  assert.match(lire("scripts/valider-cartes.mjs"), /c\.explication !== undefined/);
+  // La regle vit dans serveur/src/jeu.js (partagee par la CI et l'outil
+  // d'edition) : on verifie ce qu'elle fait, pas comment elle est ecrite.
+  const J = require("../src/jeu.js");
+  const f = JSON.parse(lire("site/data/cartes.json"));
+  delete f.cartes[3].explication;
+  assert.deepEqual(J.valider(f), [], "une carte sans explication reste valide");
+  f.cartes[3].explication = [];
+  assert.ok(J.valider(f).some((e) => /explication/.test(e)), "une explication vide est refusee");
   assert.match(lire("site/animateurs/animateurs.js"), /panneau-explication/);
 });
 
