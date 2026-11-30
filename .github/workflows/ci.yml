@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Valider cartes.json (39 entrees, 0..38, une carte intro)
+      - name: Valider cartes.json (numeros 0..N-1, une carte intro, identifiants uniques)
         run: node scripts/valider-cartes.mjs
       - name: Installer les dependances
         run: npm ci --no-audit --no-fund

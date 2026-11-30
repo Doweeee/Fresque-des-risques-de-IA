@@ -27,6 +27,11 @@ const { connectLambda } = require("@netlify/blobs");
 const { magasin } = require("./lib/magasin.js");
 const B = require("../../serveur/src/brouillons.js");
 const FB = require("../../serveur/src/fresque-brouillon.js");
+/* Les pages parlent en NUMEROS de carte, le magasin en IDENTIFIANTS fixes : on
+   traduit ici, a la frontiere, avec cartes.json (voir serveur/src/identites.js).
+   Ce qui a ete stocke avant les identifiants porte un numero et se relit avec
+   la numerotation de l'epoque. */
+const I = require("../../serveur/src/identites.js");
 const fs = require("fs");
 const path = require("path");
 
@@ -118,17 +123,29 @@ async function lirePublie(s, source) {
   return B.residu((v && v.cartes) || [], source.cartes);
 }
 
-const cle = (n) => "brouillon:" + n;
-
+const cle = (id) => "brouillon:" + id;
+/* Chaque brouillon est rendu sous sa forme courante (`id`), avec la cle sous
+   laquelle il est REELLEMENT range (`_cle`) : un brouillon d'avant les
+   identifiants vit sous « brouillon:14 », et c'est cette cle-la qu'il faut
+   effacer. `_cle` ne sort jamais vers une page (voir pourPage). */
 async function lireBrouillons(s) {
   const liste = await s.list({ prefix: "brouillon:" }).catch(() => ({ blobs: [] }));
   const out = [];
   for (const b of liste.blobs || []) {
-    const v = await s.get(b.key, { type: "json" }).catch(() => null);
-    if (v) out.push(v);
+    const v = B.normaliser(await s.get(b.key, { type: "json" }).catch(() => null));
+    if (v) out.push(Object.assign(v, { _cle: b.key }));
   }
-  return out.sort((a, b2) => a.n - b2.n);
+  return out;
 }
+const sansCle = (b) => { const x = Object.assign({}, b); delete x._cle; return x; };
+/* Ce qu'une page recoit : le numero courant, sans la cle interne, et sans les
+   brouillons dont la carte a disparu du jeu. */
+function pourPage(liste, cartes) {
+  return liste.map((b) => B.pourPage(sansCle(b), cartes))
+    .filter(Boolean).sort((a, b2) => a.n - b2.n);
+}
+/* Le calque stocke ne garde pas le numero : il change, l'identifiant non. */
+const sansNumero = (b) => { const x = Object.assign({}, b); delete x.n; return x; };
 
 exports.handler = async (event) => {
   try { connectLambda(event); } catch (e) { /* hors Lambda */ }
@@ -160,18 +177,21 @@ exports.handler = async (event) => {
     const publie = await lirePublie(s, source);
     let fresquePubliee = null;
     try { fresquePubliee = await lirePublieFresque(s, lireFresque()); } catch (e) { /* sans fichier, pas de calque */ }
-    return json(200, { ok: true, brouillons: brouillons, resume: B.resume(brouillons, source.cartes),
-      fresque: fresque ? fresque.tableau : null,
-      fresquePubliee: fresquePubliee,
+    return json(200, { ok: true, brouillons: pourPage(brouillons, source.cartes),
+      resume: B.resume(brouillons, source.cartes),
+      fresque: fresque ? I.planVersNumeros(fresque.tableau, source.cartes) : null,
+      fresquePubliee: fresquePubliee ? I.planVersNumeros(fresquePubliee, source.cartes) : null,
       publie: B.resume(publie, source.cartes) });
   }
   if (event.httpMethod !== "POST") return json(405, { erreur: "Méthode non autorisée." });
   if (!corps) return json(400, { erreur: "Requête illisible." });
 
   if (corps.action === "oublier") {
-    const n = B.numeroDeCarte(corps.n);
-    if (n === null) return json(400, { erreur: "Carte inconnue." });
-    await s.delete(cle(n)).catch(() => {});
+    const id = I.idDeNumero(B.numeroDeCarte(corps.n, source.cartes), source.cartes);
+    if (!id) return json(400, { erreur: "Carte inconnue." });
+    for (const b of await lireBrouillons(s)) {
+      if (b.id === id) await s.delete(b._cle).catch(() => {});
+    }
     return json(200, { ok: true });
   }
 
@@ -182,10 +202,11 @@ exports.handler = async (event) => {
     let publiee;
     try { publiee = lireFresque(); }
     catch (e) { console.error("[brouillons] " + e.message); return json(503, { erreur: "Le service est momentanément indisponible." }); }
-    const v = FB.valider(corps.tableau, publiee.plan);
+    const v = FB.valider(corps.tableau, publiee.plan, source.cartes);
     if (v.erreur) return json(400, { erreur: v.erreur });
-    await s.setJSON(CLE_FRESQUE, { quand: Date.now(), tableau: v.tableau });
-    return json(200, { ok: true, resume: FB.resume(publiee.tableau, v.tableau) });
+    const tableau = I.planVersIds(v.tableau, source.cartes);
+    await s.setJSON(CLE_FRESQUE, { quand: Date.now(), tableau: tableau });
+    return json(200, { ok: true, resume: FB.resume(publiee.tableau, tableau) });
   }
 
   if (corps.action === "fresque-oublier") {
@@ -205,8 +226,9 @@ exports.handler = async (event) => {
     if (!b || !b.tableau) return json(400, { erreur: "Aucune modification à publier." });
     /* ON REVALIDE AVANT DE PUBLIER. Le brouillon a pu etre enregistre par une
        version plus ancienne du code, ou la fresque publiee avoir change depuis. */
-    const v = FB.valider(b.tableau, publiee.plan);
+    const v = FB.valider(I.planVersNumeros(b.tableau, source.cartes), publiee.plan, source.cartes);
     if (v.erreur) return json(400, { erreur: v.erreur });
+    v.tableau = I.planVersIds(v.tableau, source.cartes);
     /* ON ARCHIVE CE QU'ON REMPLACE, pas ce qu'on pose : l'etat d'avant est le
        seul qui disparaitrait. Et on n'archive QUE s'il differe de ce qu'on
        pose : republier une ancienne version ramene le plan du depot en ligne,
@@ -233,7 +255,7 @@ exports.handler = async (event) => {
   if (corps.action === "fresque-version") {
     const v = await s.get(PREFIXE_VERSION + Number(corps.quand), { type: "json" }).catch(() => null);
     if (!v || !v.tableau) return json(404, { erreur: "Cette version n'existe plus." });
-    return json(200, { ok: true, tableau: v.tableau, quand: v.quand });
+    return json(200, { ok: true, tableau: I.planVersNumeros(v.tableau, source.cartes), quand: v.quand });
   }
 
   /* LE FICHIER DU PLAN, POUR LE DEPOT. Separe de la publication, et sans
@@ -247,10 +269,12 @@ exports.handler = async (event) => {
     const enLigne = await lirePublieFresque(s, publiee);
     const tableau = (b && b.tableau) || enLigne;
     if (!tableau) return json(400, { erreur: "Aucune modification à déposer." });
-    const v = FB.valider(tableau, publiee.plan);
+    const v = FB.valider(I.planVersNumeros(tableau, source.cartes), publiee.plan, source.cartes);
     if (v.erreur) return json(400, { erreur: v.erreur });
-    return json(200, { ok: true, fichier: FB.appliquer(publiee, v.tableau),
-      resume: FB.resume(publiee.tableau, v.tableau) });
+    // Le fichier du depot designe les cartes par identifiant.
+    const enIds = I.planVersIds(v.tableau, source.cartes);
+    return json(200, { ok: true, fichier: FB.appliquer(publiee, enIds),
+      resume: FB.resume(publiee.tableau, enIds) });
   }
 
   /* PUBLIER MET EN LIGNE, TOUT DE SUITE. Les corrections vont dans un calque
@@ -268,20 +292,18 @@ exports.handler = async (event) => {
     if (!brouillons.length) return json(400, { erreur: "Aucune modification à publier." });
 
     const avant = await lirePublie(s, source);
-    const parN = {};
-    avant.forEach((b) => { parN[b.n] = b; });
+    const parId = {};
+    avant.forEach((b) => { parId[b.id] = b; });
     /* Le brouillon ECRASE le calque champ par champ, il ne le remplace pas :
        une carte dont on ne corrige aujourd'hui que le titre doit garder
        l'explication publiee la semaine derniere. */
     brouillons.forEach((b) => {
-      const sortie = Object.assign({}, parN[b.n] || { n: b.n }, b);
-      parN[b.n] = sortie;
+      parId[b.id] = Object.assign({}, parId[b.id] || { id: b.id }, sansCle(b));
     });
-    const apres = B.residu(Object.keys(parN).map((k) => parN[k]), source.cartes);
-    await s.setJSON(CLE_PUBLIE, { quand: Date.now(), cartes: apres });
-
+    const apres = B.residu(Object.keys(parId).map((k) => parId[k]), source.cartes);
+    await s.setJSON(CLE_PUBLIE, { quand: Date.now(), cartes: apres.map(sansNumero) });
     // Les brouillons ont trouve leur place : les garder ferait publier deux fois.
-    for (const b of brouillons) await s.delete(cle(b.n)).catch(() => {});
+    for (const b of brouillons) await s.delete(b._cle).catch(() => {});
 
     return json(200, { ok: true, enLigne: true,
       resume: B.resume(brouillons, source.cartes),
@@ -293,7 +315,7 @@ exports.handler = async (event) => {
   if (corps.action === "telecharger") {
     const publie = await lirePublie(s, source);
     const brouillons = await lireBrouillons(s);
-    const tout = publie.concat(brouillons);
+    const tout = publie.concat(brouillons.map(sansCle));
     if (!tout.length) return json(400, { erreur: "Aucune modification à déposer." });
     return json(200, { ok: true, fichier: B.appliquer(source, tout),
       resume: B.resume(tout, source.cartes) });
@@ -302,29 +324,36 @@ exports.handler = async (event) => {
   /* RETIRER UNE CORRECTION DEJA EN LIGNE. Sans cela, une publication malheureuse
      ne se defait qu'en republiant le texte d'origine a la main. */
   if (corps.action === "depublier") {
-    const n = B.numeroDeCarte(corps.n);
-    if (n === null) return json(400, { erreur: "Carte inconnue." });
+    const id = I.idDeNumero(B.numeroDeCarte(corps.n, source.cartes), source.cartes);
+    if (!id) return json(400, { erreur: "Carte inconnue." });
     const publie = await lirePublie(s, source);
-    const reste = publie.filter((b) => b.n !== n);
-    await s.setJSON(CLE_PUBLIE, { quand: Date.now(), cartes: reste });
+    const reste = publie.filter((b) => b.id !== id);
+    await s.setJSON(CLE_PUBLIE, { quand: Date.now(), cartes: reste.map(sansNumero) });
     return json(200, { ok: true, publie: B.resume(reste, source.cartes) });
   }
 
   if (corps.action === "enregistrer") {
-    const n = B.numeroDeCarte(corps.n);
-    const origine = (source.cartes || []).find((c) => c.n === n) || null;
+    const n = B.numeroDeCarte(corps.n, source.cartes);
+    const origine = n === null ? null : (source.cartes || []).find((c) => c.n === n) || null;
     const v = B.valider(corps, origine, Date.now());
     if (v.erreur) return json(400, { erreur: v.erreur });
+    const id = origine.id;
     /* On FUSIONNE avec le brouillon deja en place : corriger le titre puis le
        verso, en deux fois, ne doit pas effacer la premiere correction. Et
        reecrire un champ comme l'original retire cette correction-la, sans
        toucher aux autres. */
-    const avant = await s.get(cle(n), { type: "json" }).catch(() => null);
+    const existants = (await lireBrouillons(s)).filter((b) => b.id === id);
+    const avant = existants.length ? sansCle(existants[0]) : null;
     const fusion = B.fusionner(avant, v);
-    if (!fusion) await s.delete(cle(n)).catch(() => {});
-    else await s.setJSON(cle(n), fusion);
+    /* Un brouillon d'avant les identifiants (« brouillon:14 ») est remplace par
+       sa forme courante : on efface l'ancienne cle pour ne pas le compter deux
+       fois. */
+    for (const b of existants) if (b._cle !== cle(id)) await s.delete(b._cle).catch(() => {});
+    if (!fusion) await s.delete(cle(id)).catch(() => {});
+    else await s.setJSON(cle(id), fusion);
     const brouillons = await lireBrouillons(s);
-    return json(200, { ok: true, brouillon: fusion, nombre: brouillons.length });
+    return json(200, { ok: true, brouillon: fusion ? B.pourPage(fusion, source.cartes) : null,
+      nombre: brouillons.length });
   }
 
   return json(400, { erreur: "Action inconnue." });

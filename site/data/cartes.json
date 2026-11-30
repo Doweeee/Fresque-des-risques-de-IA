@@ -1,9 +1,10 @@
 {
   "version": 1,
-  "_commentaire": "Source unique des contenus des cartes (A15.2 / B4.1). Modifiable a la main. 'verso' = tableau de paragraphes. Numerotation = ordre d'origine + insertions carte 13 (Capacites emergentes) et carte 21 (Cyberattaques). Textes repris du PDF officiel (set LIBRE de droit). Lots (1 a 5) non affiches dans l'outil (A11.8).",
+  "_commentaire": "Source unique des contenus des cartes (A15.2 / B4.1). Modifiable a la main. 'verso' = tableau de paragraphes. Numerotation = ordre d'origine + insertions carte 13 (Capacites emergentes) et carte 21 (Cyberattaques). Textes repris du PDF officiel (set LIBRE de droit). Lots (1 a 5) non affiches dans l'outil (A11.8). 'n' = numero imprime, qui peut changer ; 'id' = identifiant FIXE de la carte, que designent les retours, les corrections et la fresque de reference : ne jamais le modifier ni le reattribuer a une autre carte (voir serveur/src/identites.js).",
   "cartes": [
     {
       "n": 0,
+      "id": "intro",
       "intro": true,
       "lot": null,
       "titre": "Fresque des risques de l'IA",
@@ -26,6 +27,7 @@
     },
     {
       "n": 1,
+      "id": "modele-ia",
       "intro": false,
       "lot": 1,
       "titre": "Modèle d'Intelligence Artificielle (IA)",
@@ -47,6 +49,7 @@
     },
     {
       "n": 2,
+      "id": "donnees-entrainement",
       "intro": false,
       "lot": 1,
       "titre": "Données d'entraînement",
@@ -68,6 +71,7 @@
     },
     {
       "n": 3,
+      "id": "amelioration-capacites",
       "intro": false,
       "lot": 1,
       "titre": "Amélioration des capacités",
@@ -90,6 +94,7 @@
     },
     {
       "n": 4,
+      "id": "automatisation-travail",
       "intro": false,
       "lot": 1,
       "titre": "Automatisation du travail",
@@ -111,6 +116,7 @@
     },
     {
       "n": 5,
+      "id": "ia-cultivee",
       "intro": false,
       "lot": 1,
       "titre": "IA cultivée, pas programmée",
@@ -132,6 +138,7 @@
     },
     {
       "n": 6,
+      "id": "boite-noire",
       "intro": false,
       "lot": 1,
       "titre": "Boîte noire",
@@ -153,6 +160,7 @@
     },
     {
       "n": 7,
+      "id": "autonomie",
       "intro": false,
       "lot": 2,
       "titre": "Autonomie",
@@ -174,6 +182,7 @@
     },
     {
       "n": 8,
+      "id": "generation-images",
       "intro": false,
       "lot": 2,
       "titre": "Génération d'images",
@@ -195,6 +204,7 @@
     },
     {
       "n": 9,
+      "id": "recommandation-contenus",
       "intro": false,
       "lot": 2,
       "titre": "Recommandation personnalisée de contenus",
@@ -216,6 +226,7 @@
     },
     {
       "n": 10,
+      "id": "robotique",
       "intro": false,
       "lot": 2,
       "titre": "Robotique",
@@ -237,6 +248,7 @@
     },
     {
       "n": 11,
+      "id": "generation-texte-code",
       "intro": false,
       "lot": 2,
       "titre": "Génération de texte et de code",
@@ -258,6 +270,7 @@
     },
     {
       "n": 12,
+      "id": "strategies-recurrentes",
       "intro": false,
       "lot": 2,
       "titre": "Stratégies récurrentes",
@@ -279,6 +292,7 @@
     },
     {
       "n": 13,
+      "id": "capacites-emergentes",
       "intro": false,
       "lot": 2,
       "titre": "Capacités émergentes",
@@ -300,6 +314,7 @@
     },
     {
       "n": 14,
+      "id": "deepfake",
       "intro": false,
       "lot": 3,
       "titre": "Deepfake",
@@ -321,6 +336,7 @@
     },
     {
       "n": 15,
+      "id": "manque-fiabilite",
       "intro": false,
       "lot": 3,
       "titre": "Manque de fiabilité",
@@ -342,6 +358,7 @@
     },
     {
       "n": 16,
+      "id": "impact-environnemental",
       "intro": false,
       "lot": 3,
       "titre": "Impact environnemental",
@@ -363,6 +380,7 @@
     },
     {
       "n": 17,
+      "id": "affaiblissement-competences",
       "intro": false,
       "lot": 3,
       "titre": "Affaiblissement des compétences humaines",
@@ -384,6 +402,7 @@
     },
     {
       "n": 18,
+      "id": "sante-mentale",
       "intro": false,
       "lot": 3,
       "titre": "Dégradation de la santé mentale",
@@ -405,6 +424,7 @@
     },
     {
       "n": 19,
+      "id": "biais-discriminations",
       "intro": false,
       "lot": 3,
       "titre": "Perpétuation des biais et des discriminations",
@@ -426,6 +446,7 @@
     },
     {
       "n": 20,
+      "id": "usage-malveillant",
       "intro": false,
       "lot": 3,
       "titre": "Usage malveillant",
@@ -447,6 +468,7 @@
     },
     {
       "n": 21,
+      "id": "cyberattaques",
       "intro": false,
       "lot": 3,
       "titre": "Cyberattaques",
@@ -468,6 +490,7 @@
     },
     {
       "n": 22,
+      "id": "mesalignement",
       "intro": false,
       "lot": 3,
       "titre": "Risques de mésalignement",
@@ -489,6 +512,7 @@
     },
     {
       "n": 23,
+      "id": "risques-systemiques",
       "intro": false,
       "lot": 3,
       "titre": "Risques systémiques",
@@ -510,6 +534,7 @@
     },
     {
       "n": 24,
+      "id": "deluge-contenus",
       "intro": false,
       "lot": 3,
       "titre": "Déluge de contenus artificiels",
@@ -531,6 +556,7 @@
     },
     {
       "n": 25,
+      "id": "bioterrorisme",
       "intro": false,
       "lot": 3,
       "titre": "Bioterrorisme",
@@ -552,6 +578,7 @@
     },
     {
       "n": 26,
+      "id": "tromperie-strategique",
       "intro": false,
       "lot": 3,
       "titre": "Tromperie stratégique",
@@ -573,6 +600,7 @@
     },
     {
       "n": 27,
+      "id": "controle-oppression",
       "intro": false,
       "lot": 3,
       "titre": "Enracinement des systèmes de contrôle et d'oppression",
@@ -594,6 +622,7 @@
     },
     {
       "n": 28,
+      "id": "armes-letales-autonomes",
       "intro": false,
       "lot": 4,
       "titre": "Systèmes d'armes létales autonomes",
@@ -615,6 +644,7 @@
     },
     {
       "n": 29,
+      "id": "agi",
       "intro": false,
       "lot": 4,
       "titre": "Intelligence Artificielle Générale (AGI)",
@@ -636,6 +666,7 @@
     },
     {
       "n": 30,
+      "id": "course-en-avant",
       "intro": false,
       "lot": 3,
       "titre": "La course en avant",
@@ -657,6 +688,7 @@
     },
     {
       "n": 31,
+      "id": "risques-existentiels",
       "intro": false,
       "lot": 4,
       "titre": "Risques existentiels",
@@ -678,6 +710,7 @@
     },
     {
       "n": 32,
+      "id": "perte-controle",
       "intro": false,
       "lot": 4,
       "titre": "Perte de contrôle",
@@ -699,6 +732,7 @@
     },
     {
       "n": 33,
+      "id": "superintelligence",
       "intro": false,
       "lot": 4,
       "titre": "Superintelligence",
@@ -720,6 +754,7 @@
     },
     {
       "n": 34,
+      "id": "recherche-securite",
       "intro": false,
       "lot": 5,
       "titre": "Recherche en sécurité de l'IA",
@@ -741,6 +776,7 @@
     },
     {
       "n": 35,
+      "id": "lignes-rouges",
       "intro": false,
       "lot": 5,
       "titre": "Lignes rouges",
@@ -762,6 +798,7 @@
     },
     {
       "n": 36,
+      "id": "moratoire-international",
       "intro": false,
       "lot": 5,
       "titre": "Moratoire international sur les modèles frontières",
@@ -783,6 +820,7 @@
     },
     {
       "n": 37,
+      "id": "supervision-democratique",
       "intro": false,
       "lot": 5,
       "titre": "Supervision démocratique",
@@ -804,6 +842,7 @@
     },
     {
       "n": 38,
+      "id": "evaluations-independantes",
       "intro": false,
       "lot": 5,
       "titre": "Évaluations par des tiers indépendants",

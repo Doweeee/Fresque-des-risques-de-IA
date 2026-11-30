@@ -1,6 +1,6 @@
 {
  "version": 1,
- "_commentaire": "Fresque de reference : une disposition possible, pas un corrige. Meme modele de donnees que le tableau de la Fresque en ligne (cartes 160x150, fleches {de, vers, libelle}). Le plan est dimensionne sur le contenu, pas sur les 3200x2200 de l'outil en ligne, pour ne pas laisser de zone vide a l'ecran. Modifiable a la main ; chaque fleche porte le lien de cause a effet qu'elle exprime.",
+ "_commentaire": "Fresque de reference : une disposition possible, pas un corrige. Meme modele de donnees que le tableau de la Fresque en ligne (cartes 160x150, fleches {de, vers, libelle}). Le plan est dimensionne sur le contenu, pas sur les 3200x2200 de l'outil en ligne, pour ne pas laisser de zone vide a l'ecran. Modifiable a la main ; chaque fleche porte le lien de cause a effet qu'elle exprime. Les cartes et les extremites des fleches sont designees par l'IDENTIFIANT de la carte (champ id de cartes.json), pas par son numero : une renumerotation ne deplace ainsi aucune fleche. Les pages le traduisent en numeros (assets/js/calque-cartes.js).",
  "plan": {
   "largeur": 2840,
   "hauteur": 1750,
@@ -12,192 +12,192 @@
  "tableau": {
   "cartes": [
    {
-    "n": 3,
+    "id": "amelioration-capacites",
     "x": 100,
     "y": 140
    },
    {
-    "n": 2,
+    "id": "donnees-entrainement",
     "x": 100,
     "y": 370
    },
    {
-    "n": 1,
+    "id": "modele-ia",
     "x": 100,
     "y": 600
    },
    {
-    "n": 5,
+    "id": "ia-cultivee",
     "x": 100,
     "y": 830
    },
    {
-    "n": 6,
+    "id": "boite-noire",
     "x": 100,
     "y": 1060
    },
    {
-    "n": 4,
+    "id": "automatisation-travail",
     "x": 100,
     "y": 1290
    },
    {
-    "n": 13,
+    "id": "capacites-emergentes",
     "x": 500,
     "y": 140
    },
    {
-    "n": 11,
+    "id": "generation-texte-code",
     "x": 500,
     "y": 370
    },
    {
-    "n": 8,
+    "id": "generation-images",
     "x": 500,
     "y": 600
    },
    {
-    "n": 9,
+    "id": "recommandation-contenus",
     "x": 500,
     "y": 830
    },
    {
-    "n": 7,
+    "id": "autonomie",
     "x": 500,
     "y": 1060
    },
    {
-    "n": 10,
+    "id": "robotique",
     "x": 500,
     "y": 1290
    },
    {
-    "n": 12,
+    "id": "strategies-recurrentes",
     "x": 500,
     "y": 1520
    },
    {
-    "n": 16,
+    "id": "impact-environnemental",
     "x": 900,
     "y": 140
    },
    {
-    "n": 24,
+    "id": "deluge-contenus",
     "x": 900,
     "y": 370
    },
    {
-    "n": 14,
+    "id": "deepfake",
     "x": 900,
     "y": 600
    },
    {
-    "n": 20,
+    "id": "usage-malveillant",
     "x": 900,
     "y": 830
    },
    {
-    "n": 18,
+    "id": "sante-mentale",
     "x": 900,
     "y": 1060
    },
    {
-    "n": 17,
+    "id": "affaiblissement-competences",
     "x": 1300,
     "y": 140
    },
    {
-    "n": 19,
+    "id": "biais-discriminations",
     "x": 1300,
     "y": 370
    },
    {
-    "n": 15,
+    "id": "manque-fiabilite",
     "x": 1300,
     "y": 600
    },
    {
-    "n": 21,
+    "id": "cyberattaques",
     "x": 1300,
     "y": 830
    },
    {
-    "n": 25,
+    "id": "bioterrorisme",
     "x": 1300,
     "y": 1060
    },
    {
-    "n": 30,
+    "id": "course-en-avant",
     "x": 1700,
     "y": 140
    },
    {
-    "n": 22,
+    "id": "mesalignement",
     "x": 1700,
     "y": 370
    },
    {
-    "n": 26,
+    "id": "tromperie-strategique",
     "x": 1700,
     "y": 600
    },
    {
-    "n": 27,
+    "id": "controle-oppression",
     "x": 1700,
     "y": 830
    },
    {
-    "n": 23,
+    "id": "risques-systemiques",
     "x": 1700,
     "y": 1060
    },
    {
-    "n": 29,
+    "id": "agi",
     "x": 2150,
     "y": 200
    },
    {
-    "n": 33,
+    "id": "superintelligence",
     "x": 2150,
     "y": 430
    },
    {
-    "n": 32,
+    "id": "perte-controle",
     "x": 2150,
     "y": 660
    },
    {
-    "n": 28,
+    "id": "armes-letales-autonomes",
     "x": 2150,
     "y": 890
    },
    {
-    "n": 31,
+    "id": "risques-existentiels",
     "x": 2150,
     "y": 1120
    },
    {
-    "n": 34,
+    "id": "recherche-securite",
     "x": 2600,
     "y": 200
    },
    {
-    "n": 38,
+    "id": "evaluations-independantes",
     "x": 2600,
     "y": 430
    },
    {
-    "n": 35,
+    "id": "lignes-rouges",
     "x": 2600,
     "y": 660
    },
    {
-    "n": 36,
+    "id": "moratoire-international",
     "x": 2600,
     "y": 890
    },
    {
-    "n": 37,
+    "id": "supervision-democratique",
     "x": 2600,
     "y": 1120
    }
@@ -205,456 +205,456 @@
   "fleches": [
    {
     "id": "r1",
-    "de": 2,
-    "vers": 1,
+    "de": "donnees-entrainement",
+    "vers": "modele-ia",
     "bidir": false,
     "libelle": "entraînent"
    },
    {
     "id": "r2",
-    "de": 3,
-    "vers": 1,
+    "de": "amelioration-capacites",
+    "vers": "modele-ia",
     "bidir": false,
     "libelle": "rendent plus puissants"
    },
    {
     "id": "r3",
-    "de": 1,
-    "vers": 5,
+    "de": "modele-ia",
+    "vers": "ia-cultivee",
     "bidir": false,
     "libelle": "comment on l'obtient"
    },
    {
     "id": "r4",
-    "de": 5,
-    "vers": 6,
+    "de": "ia-cultivee",
+    "vers": "boite-noire",
     "bidir": false,
     "libelle": "d'où l'opacité"
    },
    {
     "id": "r5",
-    "de": 1,
-    "vers": 4,
+    "de": "modele-ia",
+    "vers": "automatisation-travail",
     "bidir": false,
     "libelle": "automatise des tâches"
    },
    {
     "id": "r6",
-    "de": 1,
-    "vers": 11,
+    "de": "modele-ia",
+    "vers": "generation-texte-code",
     "bidir": false,
     "libelle": "sait faire"
    },
    {
     "id": "r7",
-    "de": 1,
-    "vers": 8,
+    "de": "modele-ia",
+    "vers": "generation-images",
     "bidir": false,
     "libelle": "sait faire"
    },
    {
     "id": "r8",
-    "de": 1,
-    "vers": 9,
+    "de": "modele-ia",
+    "vers": "recommandation-contenus",
     "bidir": false,
     "libelle": "sait faire"
    },
    {
     "id": "r9",
-    "de": 1,
-    "vers": 7,
+    "de": "modele-ia",
+    "vers": "autonomie",
     "bidir": false,
     "libelle": "sait faire"
    },
    {
     "id": "r10",
-    "de": 7,
-    "vers": 10,
+    "de": "autonomie",
+    "vers": "robotique",
     "bidir": false,
     "libelle": "agir dans le monde réel"
    },
    {
     "id": "r11",
-    "de": 3,
-    "vers": 13,
+    "de": "amelioration-capacites",
+    "vers": "capacites-emergentes",
     "bidir": false,
     "libelle": "font apparaître"
    },
    {
     "id": "r12",
-    "de": 5,
-    "vers": 13,
+    "de": "ia-cultivee",
+    "vers": "capacites-emergentes",
     "bidir": false,
     "libelle": "capacités non programmées"
    },
    {
     "id": "r13",
-    "de": 7,
-    "vers": 12,
+    "de": "autonomie",
+    "vers": "strategies-recurrentes",
     "bidir": false,
     "libelle": "poursuivre un but implique"
    },
    {
     "id": "r14",
-    "de": 8,
-    "vers": 14,
+    "de": "generation-images",
+    "vers": "deepfake",
     "bidir": false,
     "libelle": "visages et voix crédibles"
    },
    {
     "id": "r15",
-    "de": 11,
-    "vers": 14,
+    "de": "generation-texte-code",
+    "vers": "deepfake",
     "bidir": false,
     "libelle": "textes crédibles"
    },
    {
     "id": "r16",
-    "de": 8,
-    "vers": 24,
+    "de": "generation-images",
+    "vers": "deluge-contenus",
     "bidir": false,
     "libelle": "produit en masse"
    },
    {
     "id": "r17",
-    "de": 11,
-    "vers": 24,
+    "de": "generation-texte-code",
+    "vers": "deluge-contenus",
     "bidir": false,
     "libelle": "produit en masse"
    },
    {
     "id": "r18",
-    "de": 14,
-    "vers": 20,
+    "de": "deepfake",
+    "vers": "usage-malveillant",
     "bidir": false,
     "libelle": "sert à"
    },
    {
     "id": "r19",
-    "de": 11,
-    "vers": 20,
+    "de": "generation-texte-code",
+    "vers": "usage-malveillant",
     "bidir": false,
     "libelle": "abaisse le niveau requis"
    },
    {
     "id": "r20",
-    "de": 20,
-    "vers": 21,
+    "de": "usage-malveillant",
+    "vers": "cyberattaques",
     "bidir": false,
     "libelle": "attaques informatiques"
    },
    {
     "id": "r21",
-    "de": 20,
-    "vers": 25,
+    "de": "usage-malveillant",
+    "vers": "bioterrorisme",
     "bidir": false,
     "libelle": "manipulation du vivant"
    },
    {
     "id": "r22",
-    "de": 9,
-    "vers": 18,
+    "de": "recommandation-contenus",
+    "vers": "sante-mentale",
     "bidir": false,
     "libelle": "capte l'attention"
    },
    {
     "id": "r23",
-    "de": 11,
-    "vers": 18,
+    "de": "generation-texte-code",
+    "vers": "sante-mentale",
     "bidir": false,
     "libelle": "chatbots compagnons"
    },
    {
     "id": "r24",
-    "de": 2,
-    "vers": 19,
+    "de": "donnees-entrainement",
+    "vers": "biais-discriminations",
     "bidir": false,
     "libelle": "reproduisent les préjugés"
    },
    {
     "id": "r25",
-    "de": 5,
-    "vers": 15,
+    "de": "ia-cultivee",
+    "vers": "manque-fiabilite",
     "bidir": false,
     "libelle": "d'où les erreurs"
    },
    {
     "id": "r26",
-    "de": 4,
-    "vers": 17,
+    "de": "automatisation-travail",
+    "vers": "affaiblissement-competences",
     "bidir": false,
     "libelle": "on délègue"
    },
    {
     "id": "r27",
-    "de": 3,
-    "vers": 16,
+    "de": "amelioration-capacites",
+    "vers": "impact-environnemental",
     "bidir": false,
     "libelle": "centres de données"
    },
    {
     "id": "r28",
-    "de": 6,
-    "vers": 22,
+    "de": "boite-noire",
+    "vers": "mesalignement",
     "bidir": false,
     "libelle": "impossible de vérifier"
    },
    {
     "id": "r29",
-    "de": 5,
-    "vers": 22,
+    "de": "ia-cultivee",
+    "vers": "mesalignement",
     "bidir": false,
     "libelle": "comportements imprévus"
    },
    {
     "id": "r30",
-    "de": 12,
-    "vers": 26,
+    "de": "strategies-recurrentes",
+    "vers": "tromperie-strategique",
     "bidir": false,
     "libelle": "mentir peut aider"
    },
    {
     "id": "r31",
-    "de": 22,
-    "vers": 26,
+    "de": "mesalignement",
+    "vers": "tromperie-strategique",
     "bidir": false,
     "libelle": "se manifeste par"
    },
    {
     "id": "r32",
-    "de": 4,
-    "vers": 23,
+    "de": "automatisation-travail",
+    "vers": "risques-systemiques",
     "bidir": false,
     "libelle": "concentre richesses et pouvoir"
    },
    {
     "id": "r33",
-    "de": 15,
-    "vers": 23,
+    "de": "manque-fiabilite",
+    "vers": "risques-systemiques",
     "bidir": false,
     "libelle": "infrastructures peu fiables"
    },
    {
     "id": "r34",
-    "de": 21,
-    "vers": 23,
+    "de": "cyberattaques",
+    "vers": "risques-systemiques",
     "bidir": false,
     "libelle": "hôpitaux, banques, réseaux"
    },
    {
     "id": "r35",
-    "de": 24,
-    "vers": 23,
+    "de": "deluge-contenus",
+    "vers": "risques-systemiques",
     "bidir": false,
     "libelle": "la confiance publique s'effondre"
    },
    {
     "id": "r36",
-    "de": 9,
-    "vers": 27,
+    "de": "recommandation-contenus",
+    "vers": "controle-oppression",
     "bidir": false,
     "libelle": "surveillance et censure"
    },
    {
     "id": "r37",
-    "de": 23,
-    "vers": 27,
+    "de": "risques-systemiques",
+    "vers": "controle-oppression",
     "bidir": false,
     "libelle": "verrouille les rapports de force"
    },
    {
     "id": "r38",
-    "de": 30,
-    "vers": 22,
+    "de": "course-en-avant",
+    "vers": "mesalignement",
     "bidir": false,
     "libelle": "déployer avant d'avoir vérifié"
    },
    {
     "id": "r39",
-    "de": 30,
-    "vers": 3,
+    "de": "course-en-avant",
+    "vers": "amelioration-capacites",
     "bidir": false,
     "libelle": "pousse à investir"
    },
    {
     "id": "r40",
-    "de": 7,
-    "vers": 28,
+    "de": "autonomie",
+    "vers": "armes-letales-autonomes",
     "bidir": false,
     "libelle": "armes sans contrôle humain"
    },
    {
     "id": "r41",
-    "de": 10,
-    "vers": 28,
+    "de": "robotique",
+    "vers": "armes-letales-autonomes",
     "bidir": false,
     "libelle": "drones et robots"
    },
    {
     "id": "r42",
-    "de": 13,
-    "vers": 29,
+    "de": "capacites-emergentes",
+    "vers": "agi",
     "bidir": false,
     "libelle": "capacités inattendues"
    },
    {
     "id": "r43",
-    "de": 3,
-    "vers": 29,
+    "de": "amelioration-capacites",
+    "vers": "agi",
     "bidir": false,
     "libelle": "objectif déclaré"
    },
    {
     "id": "r44",
-    "de": 30,
-    "vers": 29,
+    "de": "course-en-avant",
+    "vers": "agi",
     "bidir": false,
     "libelle": "course à l'AGI"
    },
    {
     "id": "r45",
-    "de": 29,
-    "vers": 33,
+    "de": "agi",
+    "vers": "superintelligence",
     "bidir": false,
     "libelle": "puis au-delà"
    },
    {
     "id": "r46",
-    "de": 29,
-    "vers": 32,
+    "de": "agi",
+    "vers": "perte-controle",
     "bidir": false,
     "libelle": "plus rapide que nous"
    },
    {
     "id": "r47",
-    "de": 33,
-    "vers": 32,
+    "de": "superintelligence",
+    "vers": "perte-controle",
     "bidir": false,
     "libelle": "hors de portée"
    },
    {
     "id": "r48",
-    "de": 22,
-    "vers": 32,
+    "de": "mesalignement",
+    "vers": "perte-controle",
     "bidir": false,
     "libelle": "des buts qui ne sont pas les nôtres"
    },
    {
     "id": "r49",
-    "de": 12,
-    "vers": 32,
+    "de": "strategies-recurrentes",
+    "vers": "perte-controle",
     "bidir": false,
     "libelle": "résiste à l'arrêt"
    },
    {
     "id": "r50",
-    "de": 26,
-    "vers": 32,
+    "de": "tromperie-strategique",
+    "vers": "perte-controle",
     "bidir": false,
     "libelle": "on ne voit pas venir"
    },
    {
     "id": "r51",
-    "de": 32,
-    "vers": 31,
+    "de": "perte-controle",
+    "vers": "risques-existentiels",
     "bidir": false,
     "libelle": "plus personne ne reprend la main"
    },
    {
     "id": "r52",
-    "de": 28,
-    "vers": 31,
+    "de": "armes-letales-autonomes",
+    "vers": "risques-existentiels",
     "bidir": false,
     "libelle": "conflits incontrôlables"
    },
    {
     "id": "r53",
-    "de": 25,
-    "vers": 31,
+    "de": "bioterrorisme",
+    "vers": "risques-existentiels",
     "bidir": false,
     "libelle": "pandémie artificielle"
    },
    {
     "id": "r54",
-    "de": 27,
-    "vers": 31,
+    "de": "controle-oppression",
+    "vers": "risques-existentiels",
     "bidir": false,
     "libelle": "verrouillage irréversible"
    },
    {
     "id": "r55",
-    "de": 33,
-    "vers": 31,
+    "de": "superintelligence",
+    "vers": "risques-existentiels",
     "bidir": false,
     "libelle": "dépasse l'humanité"
    },
    {
     "id": "r56",
-    "de": 34,
-    "vers": 22,
+    "de": "recherche-securite",
+    "vers": "mesalignement",
     "bidir": false,
     "libelle": "répond à"
    },
    {
     "id": "r57",
-    "de": 34,
-    "vers": 6,
+    "de": "recherche-securite",
+    "vers": "boite-noire",
     "bidir": false,
     "libelle": "rendre explicable"
    },
    {
     "id": "r58",
-    "de": 35,
-    "vers": 32,
+    "de": "lignes-rouges",
+    "vers": "perte-controle",
     "bidir": false,
     "libelle": "interdit d'y arriver"
    },
    {
     "id": "r59",
-    "de": 35,
-    "vers": 12,
+    "de": "lignes-rouges",
+    "vers": "strategies-recurrentes",
     "bidir": false,
     "libelle": "borne les stratégies"
    },
    {
     "id": "r60",
-    "de": 36,
-    "vers": 30,
+    "de": "moratoire-international",
+    "vers": "course-en-avant",
     "bidir": false,
     "libelle": "répond à"
    },
    {
     "id": "r61",
-    "de": 36,
-    "vers": 3,
+    "de": "moratoire-international",
+    "vers": "amelioration-capacites",
     "bidir": false,
     "libelle": "suspend l'escalade"
    },
    {
     "id": "r62",
-    "de": 37,
-    "vers": 23,
+    "de": "supervision-democratique",
+    "vers": "risques-systemiques",
     "bidir": false,
     "libelle": "répond à"
    },
    {
     "id": "r63",
-    "de": 37,
-    "vers": 27,
+    "de": "supervision-democratique",
+    "vers": "controle-oppression",
     "bidir": false,
     "libelle": "répond à"
    },
    {
     "id": "r64",
-    "de": 38,
-    "vers": 22,
+    "de": "evaluations-independantes",
+    "vers": "mesalignement",
     "bidir": false,
     "libelle": "vérifie avant déploiement"
    },
    {
     "id": "r65",
-    "de": 38,
-    "vers": 35,
+    "de": "evaluations-independantes",
+    "vers": "lignes-rouges",
     "bidir": false,
     "libelle": "contrôle le respect des"
    }

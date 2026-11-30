@@ -522,6 +522,14 @@
       }
     });
   }
+  /* Les numeros des cartes jouables, tires du jeu charge (hors intro). Le
+     nombre de cartes n'est pas fixe : aucune boucle ne s'arrete a 38. */
+  function numerosJouables() {
+    return Object.keys(etat.cartes).map(Number)
+      .filter(function (n) { return etat.cartes[n] && !etat.cartes[n].intro; })
+      .sort(function (a, b) { return a - b; });
+  }
+
   function chargerCartes() {
     /* LE CALQUE DES CORRECTIONS PUBLIEES, par-dessus le fichier. Un verso
        corrige depuis l'espace animateur·ices arrive dans l'atelier en cours
@@ -1521,8 +1529,8 @@
   var deckFait = false;
   function construireDeck() {
     var z = E["deck-cartes"]; if (!z || deckFait) return; deckFait = true;
-    for (var n = 1; n <= 38; n++) {
-      var c = etat.cartes[n]; if (!c) continue;
+    numerosJouables().forEach(function (n) {
+      var c = etat.cartes[n]; if (!c) return;
       var b = document.createElement("div"); b.className = "deck-carte"; b.dataset.n = n;
       b.setAttribute("role", "button"); b.tabIndex = 0;
       b.style.setProperty("--lot", LOT_COULEUR[c.lot] || "#8a857b");
@@ -1536,7 +1544,7 @@
       });
       b.addEventListener("pointerdown", function (e) { demarrerGlisseDeck(e, +this.dataset.n, this); });
       z.appendChild(b);
-    }
+    });
   }
   // Glisser une carte de la reserve vers le pool (ou directement sur le tableau,
   // ce qui la met au pool puis la pose).
@@ -2660,7 +2668,7 @@
       case "poolRetirer": horsPool(n); break;
       case "poolVider": v.pool = []; break;
       case "poolRemplir":
-        for (var k = 1; k <= 38 && v.pool.length < 8; k++) { if (libre(k)) v.pool.push(k); }
+        numerosJouables().forEach(function (k) { if (v.pool.length < 8 && libre(k)) v.pool.push(k); });
         break;
       case "poserCarte":
         horsPool(n);
