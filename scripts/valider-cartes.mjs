@@ -10,7 +10,7 @@
 //   - les cartes jouables sont reparties dans les 5 lots, aucun lot vide.
 // Sort en code 1 si invalide.
 
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { createRequire } from "node:module";
@@ -87,6 +87,23 @@ for (const c of cartes) {
   }
   if (c.n !== 0 && !(c.image && c.image.vignette && c.image.grand)) {
     erreurs.push(`${nom} : variantes d'image (vignette/grand) manquantes.`);
+  }
+
+  /* L'ILLUSTRATION ET SON CADRAGE, lus par le gabarit des cartes. L'original
+     doit exister : c'est lui qu'on imprime. La version web est verifiee par
+     scripts/fabriquer-illustrations.mjs --verifier. */
+  const il = c.illustration;
+  if (!il || typeof il.source !== "string" || !/^[a-z0-9-]+\.(png|jpg|webp)$/.test(il.source)) {
+    erreurs.push(`${nom} : illustration.source absente ou mal nommee (attendu « identifiant.png|jpg|webp »).`);
+  } else if (!existsSync(join(racine, "contenus", "illustrations", il.source))) {
+    erreurs.push(`${nom} : original introuvable : contenus/illustrations/${il.source}`);
+  }
+  const cad = c.cadrage;
+  if (!cad || !["plein", "sous-bandeau"].includes(cad.mode) || !["cover", "contain"].includes(cad.ajustement)
+    || typeof cad.echelle !== "number" || !(cad.echelle > 0)
+    || !cad.decalage || typeof cad.decalage.x !== "number" || typeof cad.decalage.y !== "number"
+    || (cad.fond !== undefined && !/^#[0-9a-fA-F]{6}$/.test(cad.fond))) {
+    erreurs.push(`${nom} : cadrage invalide : ${JSON.stringify(cad)}`);
   }
 }
 for (let i = 0; i < N; i++) if (!vus.has(i)) erreurs.push(`Numero de carte manquant : ${i} (les numeros doivent se suivre de 0 a ${N - 1}).`);

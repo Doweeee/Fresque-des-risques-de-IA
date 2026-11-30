@@ -25,7 +25,11 @@ import { execFileSync } from "node:child_process";
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GABARIT = "/contenus/Planche d'impression (20pages).html";
-const IMAGES = path.join(RACINE, "contenus", "cartes");
+/* Les originaux sont ranges par identifiant de carte (contenus/illustrations/,
+   voir scripts/fabriquer-illustrations.mjs) ; cartes.json dit lequel va avec
+   quelle carte. Ce script vit jusqu'a ce que la planche soit fabriquee depuis
+   le nouveau rendu des cartes. */
+const IMAGES = path.join(RACINE, "contenus", "illustrations");
 const args = process.argv.slice(2);
 const VERIFIER = args.includes("--verifier");
 /* ON NE REMPLACE PAS LE TELECHARGEMENT SANS LE DIRE. Le PDF publie pese 6 Mo,
@@ -137,14 +141,11 @@ const normaliser = (s) => s
   .normalize("NFD").replace(/[̀-ͯ]/g, "")
   .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
-const fichiers = fs.existsSync(IMAGES)
-  ? fs.readdirSync(IMAGES).filter((f) => /\.(png|jpe?g|webp)$/i.test(f))
-  : [];
-const index = fichiers.map((f) => {
-  const sansExt = f.replace(/\.[^.]+$/, "");
-  const m = /^(\d+)\s+(.*)$/.exec(sansExt);
-  return { f, num: m ? Number(m[1]) : null, titre: m ? normaliser(m[2]) : normaliser(sansExt) };
-});
+/* Le gabarit demande « 14 Deepfake.png » : on lui donne l'original de la carte
+   14, quel que soit son nom sur le disque. */
+const index = JSON.parse(fs.readFileSync(path.join(RACINE, "site", "data", "cartes.json"), "utf8")).cartes
+  .filter((c) => c.illustration && c.illustration.source)
+  .map((c) => ({ f: c.illustration.source, num: c.n, titre: normaliser(c.titre) }));
 
 function imagePour(demande) {
   // demande : « 14 Deepfake.png » ou « 14.png »
@@ -185,7 +186,7 @@ const serveur = http.createServer((req, res) => {
       res.writeHead(200, { "content-type": petite.endsWith(".png") ? "image/png" : "image/jpeg" });
       return fs.createReadStream(petite).pipe(res);
     }
-    p = "/contenus/cartes/" + trouve;
+    p = "/contenus/illustrations/" + trouve;
   }
   const f = path.join(RACINE, p);
   if (!f.startsWith(RACINE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) {

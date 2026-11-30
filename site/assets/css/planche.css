@@ -1,0 +1,35 @@
+/* PLANCHE D'IMPRESSION (assets/js/planche.js) : les feuilles, en millimetres
+   reels. A l'ecran, elles s'affichent comme des pages ; a l'impression, chaque
+   feuille fait une page, sans marge. */
+
+.feuilles { isolation:isolate; display:flex; flex-direction:column; align-items:center; gap:24px; padding:24px; }
+.feuille { position:relative; background:#fff; box-shadow:0 10px 30px rgba(0,0,0,.35); overflow:hidden; flex:0 0 auto; }
+.feuille-a6 { page:a6; width:148mm; height:105mm; }
+.feuille-a4 { page:a4; width:297mm; height:210mm; display:flex; align-items:center; justify-content:center; }
+
+/* Bloc 2 x 2 (une feuille = 4 cartes) avec 3 mm entre les cartes pour la
+   coupe, reduit a 93 % comme la planche historique : une marge de securite
+   entoure ainsi la planche, et une impression « taille reelle » ne rogne ni le
+   haut ni le bas. Le bloc est centre : recto et verso restent alignes en
+   recto-verso « bord long ». Chaque carte porte son trait de coupe. */
+.bloc { position:relative; width:299mm; height:213mm; transform:scale(.93); transform-origin:center;
+  display:grid; grid-template-columns:148mm 148mm; grid-template-rows:105mm 105mm; gap:3mm; }
+.bloc > * { outline:.3mm dashed #9aa0a6; outline-offset:0; }
+.bloc .vide { background:#fff; outline:0; }
+
+/* 420 x 298 pt : la mesure A6 arrondie au point, telle que le navigateur la
+   produit. Demander 148 x 105 mm laissait 0,2 mm de blanc a droite. */
+@page a6 { size:420pt 298pt; margin:0; }
+@page a4 { size:297mm 210mm; margin:0; }
+
+@media print {
+  .feuilles { display:block; padding:0; gap:0; }
+  .feuille { box-shadow:none; break-after:page; }
+  /* La page A6 fait 420 x 298 pt et la carte 148 x 105 mm, soit 0,2 mm de
+     moins : la carte est agrandie de 0,13 % pour la remplir. Rien ne depasse
+     de la page : sinon Chrome reduit tout. */
+  .feuille-a6 { width:420pt; height:298pt; }
+  .feuille-a6 > .carte { transform:scale(1.0013); transform-origin:0 0; }
+  .feuille-a4 { height:209mm; }
+  .feuille:last-child { break-after:auto; }
+}

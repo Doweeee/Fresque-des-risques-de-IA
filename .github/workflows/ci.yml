@@ -154,6 +154,12 @@ jobs:
       - name: Verifier que la planche d'impression est generable
         run: node scripts/generer-planche-pdf.mjs --verifier
 
+      # Le gabarit V2 des cartes et l'outil d'edition : chaque carte se dessine,
+      # chaque illustration se charge, la planche a le bon format, sous la meme
+      # politique de securite qu'en production.
+      - name: Verifier le rendu des cartes et l'outil d'edition
+        run: node scripts/verifier-rendu-cartes.mjs
+
       # Les brouillons de cartes : un texte non relu ne doit pas fuiter, et
       # publier ne doit rien perdre du fichier d'origine.
       - name: Verifier les brouillons de cartes

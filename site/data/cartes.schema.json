@@ -36,18 +36,31 @@
               "grand": { "type": "string" }
             }
           },
-          "cadrage": {
+          "illustration": {
+            "description": "L'illustration du recto. `source` : l'original, dans contenus/illustrations/ (sert a l'impression). `largeur`, `hauteur` et `web` sont ecrits par scripts/fabriquer-illustrations.mjs : ne pas les modifier a la main.",
             "type": "object",
+            "required": ["source", "largeur", "hauteur", "web"],
             "properties": {
-              "mode": { "enum": ["sous-bandeau", "zone-libre", "naturel"] },
+              "source": { "type": "string", "pattern": "^[a-z0-9-]+\\.(png|jpg|webp)$" },
+              "largeur": { "type": "integer", "minimum": 1 },
+              "hauteur": { "type": "integer", "minimum": 1 },
+              "web": { "type": "string", "pattern": "^assets/img/illustrations/[a-z0-9-]+-[0-9a-f]{10}\\.webp$" }
+            }
+          },
+          "cadrage": {
+            "description": "Placement de l'illustration au recto (assets/js/carte-rendu.js). mode : « plein » (toute la carte, sous le bandeau) ou « sous-bandeau » (a partir du bas du bandeau). decalage en millimetres.",
+            "type": "object",
+            "required": ["mode", "ajustement", "echelle", "decalage"],
+            "properties": {
+              "mode": { "enum": ["plein", "sous-bandeau"] },
               "ajustement": { "enum": ["contain", "cover"] },
-              "echelle": { "type": "number" },
+              "echelle": { "type": "number", "minimum": 0.1, "maximum": 5 },
               "decalage": {
                 "type": "object",
-                "properties": { "x": { "type": "string" }, "y": { "type": "string" } }
+                "required": ["x", "y"],
+                "properties": { "x": { "type": "number" }, "y": { "type": "number" } }
               },
-              "margeBas": { "type": "string" },
-              "fond": { "type": "string" }
+              "fond": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
             }
           }
         }
