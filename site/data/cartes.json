@@ -23,6 +23,21 @@
           "grand": "assets/img/cartes/00-verso-900.webp",
           "carte": "assets/img/cartes-verso/00.webp"
         }
+      },
+      "illustration": {
+        "source": "intro.png",
+        "largeur": 654,
+        "hauteur": 654,
+        "web": "assets/img/illustrations/intro-ab06401288.webp"
+      },
+      "cadrage": {
+        "mode": "plein",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
+        }
       }
     },
     {
@@ -45,6 +60,22 @@
           "grand": "assets/img/cartes/01-verso-900.webp",
           "carte": "assets/img/cartes-verso/01.webp"
         }
+      },
+      "illustration": {
+        "source": "modele-ia.png",
+        "largeur": 2000,
+        "hauteur": 1548,
+        "web": "assets/img/illustrations/modele-ia-13c7185768.webp"
+      },
+      "cadrage": {
+        "mode": "sous-bandeau",
+        "ajustement": "contain",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
+        },
+        "fond": "#000000"
       }
     },
     {
@@ -66,6 +97,21 @@
           "vignette": "assets/img/cartes/02-verso-560.webp",
           "grand": "assets/img/cartes/02-verso-900.webp",
           "carte": "assets/img/cartes-verso/02.webp"
+        }
+      },
+      "illustration": {
+        "source": "donnees-entrainement.jpg",
+        "largeur": 1920,
+        "hauteur": 1076,
+        "web": "assets/img/illustrations/donnees-entrainement-1410f42597.webp"
+      },
+      "cadrage": {
+        "mode": "plein",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
         }
       }
     },
@@ -90,6 +136,21 @@
           "grand": "assets/img/cartes/03-verso-900.webp",
           "carte": "assets/img/cartes-verso/03.webp"
         }
+      },
+      "illustration": {
+        "source": "amelioration-capacites.png",
+        "largeur": 528,
+        "hauteur": 547,
+        "web": "assets/img/illustrations/amelioration-capacites-fcac05fa9f.webp"
+      },
+      "cadrage": {
+        "mode": "sous-bandeau",
+        "ajustement": "contain",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
+        }
       }
     },
     {
@@ -111,6 +172,21 @@
           "vignette": "assets/img/cartes/04-verso-560.webp",
           "grand": "assets/img/cartes/04-verso-900.webp",
           "carte": "assets/img/cartes-verso/04.webp"
+        }
+      },
+      "illustration": {
+        "source": "automatisation-travail.png",
+        "largeur": 851,
+        "hauteur": 543,
+        "web": "assets/img/illustrations/automatisation-travail-e67002fb04.webp"
+      },
+      "cadrage": {
+        "mode": "plein",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
         }
       }
     },
@@ -134,6 +210,21 @@
           "grand": "assets/img/cartes/05-verso-900.webp",
           "carte": "assets/img/cartes-verso/05.webp"
         }
+      },
+      "illustration": {
+        "source": "ia-cultivee.png",
+        "largeur": 816,
+        "hauteur": 543,
+        "web": "assets/img/illustrations/ia-cultivee-c3c06dfdc8.webp"
+      },
+      "cadrage": {
+        "mode": "plein",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
+        }
       }
     },
     {
@@ -155,6 +246,21 @@
           "vignette": "assets/img/cartes/06-verso-560.webp",
           "grand": "assets/img/cartes/06-verso-900.webp",
           "carte": "assets/img/cartes-verso/06.webp"
+        }
+      },
+      "illustration": {
+        "source": "boite-noire.png",
+        "largeur": 1500,
+        "hauteur": 800,
+        "web": "assets/img/illustrations/boite-noire-eebdb83276.webp"
+      },
+      "cadrage": {
+        "mode": "sous-bandeau",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
         }
       }
     },
@@ -178,6 +284,21 @@
           "grand": "assets/img/cartes/07-verso-900.webp",
           "carte": "assets/img/cartes-verso/07.webp"
         }
+      },
+      "illustration": {
+        "source": "autonomie.jpg",
+        "largeur": 2549,
+        "hauteur": 3000,
+        "web": "assets/img/illustrations/autonomie-23d3bf8073.webp"
+      },
+      "cadrage": {
+        "mode": "sous-bandeau",
+        "ajustement": "contain",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": -7.1
+        }
       }
     },
     {
@@ -199,6 +320,21 @@
           "vignette": "assets/img/cartes/08-verso-560.webp",
           "grand": "assets/img/cartes/08-verso-900.webp",
           "carte": "assets/img/cartes-verso/08.webp"
+        }
+      },
+      "illustration": {
+        "source": "generation-images.jpg",
+        "largeur": 1024,
+        "hauteur": 1024,
+        "web": "assets/img/illustrations/generation-images-931026819c.webp"
+      },
+      "cadrage": {
+        "mode": "sous-bandeau",
+        "ajustement": "contain",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
         }
       }
     },
@@ -222,6 +358,21 @@
           "grand": "assets/img/cartes/09-verso-900.webp",
           "carte": "assets/img/cartes-verso/09.webp"
         }
+      },
+      "illustration": {
+        "source": "recommandation-contenus.jpg",
+        "largeur": 1920,
+        "hauteur": 1535,
+        "web": "assets/img/illustrations/recommandation-contenus-b29e582eb4.webp"
+      },
+      "cadrage": {
+        "mode": "sous-bandeau",
+        "ajustement": "contain",
+        "echelle": 0.75,
+        "decalage": {
+          "x": 0,
+          "y": 0
+        }
       }
     },
     {
@@ -243,6 +394,21 @@
           "vignette": "assets/img/cartes/10-verso-560.webp",
           "grand": "assets/img/cartes/10-verso-900.webp",
           "carte": "assets/img/cartes-verso/10.webp"
+        }
+      },
+      "illustration": {
+        "source": "robotique.png",
+        "largeur": 873,
+        "hauteur": 576,
+        "web": "assets/img/illustrations/robotique-ae15b3a01e.webp"
+      },
+      "cadrage": {
+        "mode": "sous-bandeau",
+        "ajustement": "cover",
+        "echelle": 1.1,
+        "decalage": {
+          "x": 0,
+          "y": 0
         }
       }
     },
@@ -266,6 +432,21 @@
           "grand": "assets/img/cartes/11-verso-900.webp",
           "carte": "assets/img/cartes-verso/11.webp"
         }
+      },
+      "illustration": {
+        "source": "generation-texte-code.jpg",
+        "largeur": 6000,
+        "hauteur": 4000,
+        "web": "assets/img/illustrations/generation-texte-code-8afddd70ba.webp"
+      },
+      "cadrage": {
+        "mode": "plein",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
+        }
       }
     },
     {
@@ -287,6 +468,21 @@
           "vignette": "assets/img/cartes/12-verso-560.webp",
           "grand": "assets/img/cartes/12-verso-900.webp",
           "carte": "assets/img/cartes-verso/12.webp"
+        }
+      },
+      "illustration": {
+        "source": "strategies-recurrentes.jpg",
+        "largeur": 1461,
+        "hauteur": 652,
+        "web": "assets/img/illustrations/strategies-recurrentes-ba64d4fd3a.webp"
+      },
+      "cadrage": {
+        "mode": "sous-bandeau",
+        "ajustement": "contain",
+        "echelle": 1.2,
+        "decalage": {
+          "x": 0,
+          "y": 0
         }
       }
     },
@@ -310,6 +506,21 @@
           "grand": "assets/img/cartes/13-verso-900.webp",
           "carte": "assets/img/cartes-verso/13.webp"
         }
+      },
+      "illustration": {
+        "source": "capacites-emergentes.jpg",
+        "largeur": 4000,
+        "hauteur": 6000,
+        "web": "assets/img/illustrations/capacites-emergentes-10ecb53abb.webp"
+      },
+      "cadrage": {
+        "mode": "plein",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
+        }
       }
     },
     {
@@ -331,6 +542,21 @@
           "vignette": "assets/img/cartes/14-verso-560.webp",
           "grand": "assets/img/cartes/14-verso-900.webp",
           "carte": "assets/img/cartes-verso/14.webp"
+        }
+      },
+      "illustration": {
+        "source": "deepfake.jpg",
+        "largeur": 1040,
+        "hauteur": 585,
+        "web": "assets/img/illustrations/deepfake-4736187a23.webp"
+      },
+      "cadrage": {
+        "mode": "sous-bandeau",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
         }
       }
     },
@@ -354,6 +580,21 @@
           "grand": "assets/img/cartes/15-verso-900.webp",
           "carte": "assets/img/cartes-verso/15.webp"
         }
+      },
+      "illustration": {
+        "source": "manque-fiabilite.png",
+        "largeur": 790,
+        "hauteur": 327,
+        "web": "assets/img/illustrations/manque-fiabilite-a51d943c67.webp"
+      },
+      "cadrage": {
+        "mode": "sous-bandeau",
+        "ajustement": "contain",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
+        }
       }
     },
     {
@@ -376,6 +617,22 @@
           "grand": "assets/img/cartes/16-verso-900.webp",
           "carte": "assets/img/cartes-verso/16.webp"
         }
+      },
+      "illustration": {
+        "source": "impact-environnemental.jpg",
+        "largeur": 2000,
+        "hauteur": 1125,
+        "web": "assets/img/illustrations/impact-environnemental-2428d87537.webp"
+      },
+      "cadrage": {
+        "mode": "sous-bandeau",
+        "ajustement": "contain",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
+        },
+        "fond": "#FAF7F2"
       }
     },
     {
@@ -397,6 +654,21 @@
           "vignette": "assets/img/cartes/17-verso-560.webp",
           "grand": "assets/img/cartes/17-verso-900.webp",
           "carte": "assets/img/cartes-verso/17.webp"
+        }
+      },
+      "illustration": {
+        "source": "affaiblissement-competences.jpg",
+        "largeur": 6240,
+        "hauteur": 4160,
+        "web": "assets/img/illustrations/affaiblissement-competences-8c7c09aca7.webp"
+      },
+      "cadrage": {
+        "mode": "plein",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
         }
       }
     },
@@ -420,6 +692,21 @@
           "grand": "assets/img/cartes/18-verso-900.webp",
           "carte": "assets/img/cartes-verso/18.webp"
         }
+      },
+      "illustration": {
+        "source": "sante-mentale.png",
+        "largeur": 816,
+        "hauteur": 545,
+        "web": "assets/img/illustrations/sante-mentale-98d48114c6.webp"
+      },
+      "cadrage": {
+        "mode": "plein",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
+        }
       }
     },
     {
@@ -441,6 +728,21 @@
           "vignette": "assets/img/cartes/19-verso-560.webp",
           "grand": "assets/img/cartes/19-verso-900.webp",
           "carte": "assets/img/cartes-verso/19.webp"
+        }
+      },
+      "illustration": {
+        "source": "biais-discriminations.jpg",
+        "largeur": 4368,
+        "hauteur": 2912,
+        "web": "assets/img/illustrations/biais-discriminations-5a7f18ae08.webp"
+      },
+      "cadrage": {
+        "mode": "plein",
+        "ajustement": "contain",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
         }
       }
     },
@@ -464,6 +766,21 @@
           "grand": "assets/img/cartes/20-verso-900.webp",
           "carte": "assets/img/cartes-verso/20.webp"
         }
+      },
+      "illustration": {
+        "source": "usage-malveillant.png",
+        "largeur": 1842,
+        "hauteur": 1186,
+        "web": "assets/img/illustrations/usage-malveillant-a74629ebc0.webp"
+      },
+      "cadrage": {
+        "mode": "plein",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
+        }
       }
     },
     {
@@ -485,6 +802,21 @@
           "vignette": "assets/img/cartes/21-verso-560.webp",
           "grand": "assets/img/cartes/21-verso-900.webp",
           "carte": "assets/img/cartes-verso/21.webp"
+        }
+      },
+      "illustration": {
+        "source": "cyberattaques.jpg",
+        "largeur": 8736,
+        "hauteur": 4896,
+        "web": "assets/img/illustrations/cyberattaques-acb10fd2ac.webp"
+      },
+      "cadrage": {
+        "mode": "plein",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
         }
       }
     },
@@ -508,6 +840,22 @@
           "grand": "assets/img/cartes/22-verso-900.webp",
           "carte": "assets/img/cartes-verso/22.webp"
         }
+      },
+      "illustration": {
+        "source": "mesalignement.png",
+        "largeur": 1008,
+        "hauteur": 690,
+        "web": "assets/img/illustrations/mesalignement-4d05e45914.webp"
+      },
+      "cadrage": {
+        "mode": "sous-bandeau",
+        "ajustement": "contain",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
+        },
+        "fond": "#FAF7F2"
       }
     },
     {
@@ -529,6 +877,21 @@
           "vignette": "assets/img/cartes/23-verso-560.webp",
           "grand": "assets/img/cartes/23-verso-900.webp",
           "carte": "assets/img/cartes-verso/23.webp"
+        }
+      },
+      "illustration": {
+        "source": "risques-systemiques.png",
+        "largeur": 1400,
+        "hauteur": 674,
+        "web": "assets/img/illustrations/risques-systemiques-8f28c31cf5.webp"
+      },
+      "cadrage": {
+        "mode": "sous-bandeau",
+        "ajustement": "contain",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
         }
       }
     },
@@ -552,6 +915,21 @@
           "grand": "assets/img/cartes/24-verso-900.webp",
           "carte": "assets/img/cartes-verso/24.webp"
         }
+      },
+      "illustration": {
+        "source": "deluge-contenus.jpg",
+        "largeur": 1900,
+        "hauteur": 1140,
+        "web": "assets/img/illustrations/deluge-contenus-ab00ca3c35.webp"
+      },
+      "cadrage": {
+        "mode": "sous-bandeau",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
+        }
       }
     },
     {
@@ -573,6 +951,21 @@
           "vignette": "assets/img/cartes/25-verso-560.webp",
           "grand": "assets/img/cartes/25-verso-900.webp",
           "carte": "assets/img/cartes-verso/25.webp"
+        }
+      },
+      "illustration": {
+        "source": "bioterrorisme.jpg",
+        "largeur": 4077,
+        "hauteur": 2620,
+        "web": "assets/img/illustrations/bioterrorisme-ad2cce0da8.webp"
+      },
+      "cadrage": {
+        "mode": "plein",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
         }
       }
     },
@@ -596,6 +989,21 @@
           "grand": "assets/img/cartes/26-verso-900.webp",
           "carte": "assets/img/cartes-verso/26.webp"
         }
+      },
+      "illustration": {
+        "source": "tromperie-strategique.png",
+        "largeur": 816,
+        "hauteur": 541,
+        "web": "assets/img/illustrations/tromperie-strategique-7695408d8a.webp"
+      },
+      "cadrage": {
+        "mode": "plein",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
+        }
       }
     },
     {
@@ -617,6 +1025,21 @@
           "vignette": "assets/img/cartes/27-verso-560.webp",
           "grand": "assets/img/cartes/27-verso-900.webp",
           "carte": "assets/img/cartes-verso/27.webp"
+        }
+      },
+      "illustration": {
+        "source": "controle-oppression.jpg",
+        "largeur": 800,
+        "hauteur": 557,
+        "web": "assets/img/illustrations/controle-oppression-bd5d0f2841.webp"
+      },
+      "cadrage": {
+        "mode": "plein",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
         }
       }
     },
@@ -640,6 +1063,21 @@
           "grand": "assets/img/cartes/28-verso-900.webp",
           "carte": "assets/img/cartes-verso/28.webp"
         }
+      },
+      "illustration": {
+        "source": "armes-letales-autonomes.png",
+        "largeur": 1200,
+        "hauteur": 675,
+        "web": "assets/img/illustrations/armes-letales-autonomes-d968831d32.webp"
+      },
+      "cadrage": {
+        "mode": "plein",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
+        }
       }
     },
     {
@@ -662,6 +1100,22 @@
           "grand": "assets/img/cartes/29-verso-900.webp",
           "carte": "assets/img/cartes-verso/29.webp"
         }
+      },
+      "illustration": {
+        "source": "agi.jpg",
+        "largeur": 1300,
+        "hauteur": 596,
+        "web": "assets/img/illustrations/agi-27b2b211ae.webp"
+      },
+      "cadrage": {
+        "mode": "sous-bandeau",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
+        },
+        "fond": "#000000"
       }
     },
     {
@@ -683,6 +1137,21 @@
           "vignette": "assets/img/cartes/30-verso-560.webp",
           "grand": "assets/img/cartes/30-verso-900.webp",
           "carte": "assets/img/cartes-verso/30.webp"
+        }
+      },
+      "illustration": {
+        "source": "course-en-avant.jpg",
+        "largeur": 4000,
+        "hauteur": 2466,
+        "web": "assets/img/illustrations/course-en-avant-bc1a02b6d7.webp"
+      },
+      "cadrage": {
+        "mode": "plein",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
         }
       }
     },
@@ -706,6 +1175,21 @@
           "grand": "assets/img/cartes/31-verso-900.webp",
           "carte": "assets/img/cartes-verso/31.webp"
         }
+      },
+      "illustration": {
+        "source": "risques-existentiels.png",
+        "largeur": 819,
+        "hauteur": 541,
+        "web": "assets/img/illustrations/risques-existentiels-5e6d878e4b.webp"
+      },
+      "cadrage": {
+        "mode": "sous-bandeau",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
+        }
       }
     },
     {
@@ -727,6 +1211,21 @@
           "vignette": "assets/img/cartes/32-verso-560.webp",
           "grand": "assets/img/cartes/32-verso-900.webp",
           "carte": "assets/img/cartes-verso/32.webp"
+        }
+      },
+      "illustration": {
+        "source": "perte-controle.png",
+        "largeur": 1280,
+        "hauteur": 720,
+        "web": "assets/img/illustrations/perte-controle-203ec0773a.webp"
+      },
+      "cadrage": {
+        "mode": "plein",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
         }
       }
     },
@@ -750,6 +1249,21 @@
           "grand": "assets/img/cartes/33-verso-900.webp",
           "carte": "assets/img/cartes-verso/33.webp"
         }
+      },
+      "illustration": {
+        "source": "superintelligence.png",
+        "largeur": 816,
+        "hauteur": 545,
+        "web": "assets/img/illustrations/superintelligence-ec012477b3.webp"
+      },
+      "cadrage": {
+        "mode": "plein",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
+        }
       }
     },
     {
@@ -772,6 +1286,22 @@
           "grand": "assets/img/cartes/34-verso-900.webp",
           "carte": "assets/img/cartes-verso/34.webp"
         }
+      },
+      "illustration": {
+        "source": "recherche-securite.png",
+        "largeur": 800,
+        "hauteur": 252,
+        "web": "assets/img/illustrations/recherche-securite-e83e957ff5.webp"
+      },
+      "cadrage": {
+        "mode": "sous-bandeau",
+        "ajustement": "contain",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
+        },
+        "fond": "#FAF7F2"
       }
     },
     {
@@ -793,6 +1323,21 @@
           "vignette": "assets/img/cartes/35-verso-560.webp",
           "grand": "assets/img/cartes/35-verso-900.webp",
           "carte": "assets/img/cartes-verso/35.webp"
+        }
+      },
+      "illustration": {
+        "source": "lignes-rouges.jpg",
+        "largeur": 4814,
+        "hauteur": 3209,
+        "web": "assets/img/illustrations/lignes-rouges-fae9e53fae.webp"
+      },
+      "cadrage": {
+        "mode": "sous-bandeau",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": -10.6
         }
       }
     },
@@ -816,6 +1361,22 @@
           "grand": "assets/img/cartes/36-verso-900.webp",
           "carte": "assets/img/cartes-verso/36.webp"
         }
+      },
+      "illustration": {
+        "source": "moratoire-international.png",
+        "largeur": 654,
+        "hauteur": 654,
+        "web": "assets/img/illustrations/moratoire-international-ab06401288.webp"
+      },
+      "cadrage": {
+        "mode": "sous-bandeau",
+        "ajustement": "contain",
+        "echelle": 0.9,
+        "decalage": {
+          "x": 0,
+          "y": 7.1
+        },
+        "fond": "#000000"
       }
     },
     {
@@ -838,6 +1399,21 @@
           "grand": "assets/img/cartes/37-verso-900.webp",
           "carte": "assets/img/cartes-verso/37.webp"
         }
+      },
+      "illustration": {
+        "source": "supervision-democratique.jpg",
+        "largeur": 4858,
+        "hauteur": 3238,
+        "web": "assets/img/illustrations/supervision-democratique-c6fbb39e70.webp"
+      },
+      "cadrage": {
+        "mode": "sous-bandeau",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
+        }
       }
     },
     {
@@ -859,6 +1435,21 @@
           "vignette": "assets/img/cartes/38-verso-560.webp",
           "grand": "assets/img/cartes/38-verso-900.webp",
           "carte": "assets/img/cartes-verso/38.webp"
+        }
+      },
+      "illustration": {
+        "source": "evaluations-independantes.jpg",
+        "largeur": 3872,
+        "hauteur": 2592,
+        "web": "assets/img/illustrations/evaluations-independantes-e80c05b40e.webp"
+      },
+      "cadrage": {
+        "mode": "plein",
+        "ajustement": "cover",
+        "echelle": 1,
+        "decalage": {
+          "x": 0,
+          "y": 0
         }
       }
     }

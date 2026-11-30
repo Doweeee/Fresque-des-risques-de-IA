@@ -303,6 +303,43 @@ générés : `serveur/tests/textes-cartes.test.mjs` les confronte à `cartes.jso
 et dit, fichier par fichier, quelle phrase mettre à jour. Le PDF du guide se
 régénère ensuite (`node scripts/generer-guide-pdf.mjs`).
 
+### 6.1 bis Le gabarit V2 des cartes et l'outil d'édition
+
+Le nouveau design des cartes (d'après l'essai InDesign) est **dessiné par le
+navigateur**, à partir des données. Il n'y a qu'une façon de dessiner une
+carte, partagée par l'outil d'édition, la planche d'impression et, bientôt, les
+images du site :
+
+| Fichier | Rôle |
+| --- | --- |
+| `site/data/gabarit.json` | Couleurs par lot et par rôle (bandeau, liseré, accent, texte, étiquette), tailles de texte. La carte d'introduction prend les couleurs du lot 1. |
+| `site/assets/css/carte.css` | La carte A6 (148 × 105 mm), en millimètres. Police IBM Plex Sans hébergée (`assets/fonts/`, licence OFL). |
+| `site/assets/js/carte-rendu.js` | `CarteRendu` : recto, verso, ajustement du titre, alertes. |
+| `site/assets/js/planche.js` + `assets/css/planche.css` | `Planche` : imposition A4 (4 cartes par feuille, versos en miroir pour le recto-verso « bord long », marge de sécurité) ou A6 carte par carte. |
+| `contenus/illustrations/` | Les originaux des illustrations, un par carte, nommés par identifiant (voir son README). |
+| `site/assets/img/illustrations/` | Leurs versions web (1 600 px, WebP), au nom portant l'empreinte de l'original. Fabriquées par `scripts/fabriquer-illustrations.mjs`. |
+
+Dans `cartes.json`, chaque carte porte `illustration` (`source`, et `largeur`,
+`hauteur`, `web` écrits par le script) et `cadrage` (`mode` « plein » ou
+« sous-bandeau », `ajustement` « cover » ou « contain », `echelle`, `decalage`
+en mm, `fond` facultatif).
+
+Règles du rendu :
+- le **titre** tient sur deux lignes : il descend de 22 à 17 pt s'il le faut ;
+- le **texte du verso** est en 15 pt. S'il ne tient pas, il est resserré puis
+  réduit automatiquement (jusqu'à 11 pt), **sans toucher au texte** et sans
+  alerte ; l'outil n'alerte que si le texte déborde encore à 11 pt ;
+- une **illustration** n'est signalée que si elle manque ou ne se lit pas.
+
+**L'outil d'édition `/edition/`** (non indexé, absent des menus) affiche les
+cartes au nouveau design, leurs alertes, et tire un PDF de vérification
+(« Aperçu PDF » : la carte en A6, ou la planche A4). Pour l'instant il est en
+lecture seule ; la modification et l'envoi d'une mise à jour s'y ajouteront.
+
+Vérifié par `scripts/verifier-rendu-cartes.mjs` (navigateur, sous la CSP de
+production) et `scripts/fabriquer-illustrations.mjs --verifier` (dans
+`npm test`).
+
 ### 6.2 Génération des visuels
 
 Les visuels web sont dérivés des cartes finales (PDF 2 pages recto/verso par

@@ -1,0 +1,108 @@
+/* RENDU D'UNE CARTE (gabarit V2, d'apres l'essai InDesign EssaisCartesV2).
+   Une seule feuille pour l'outil d'edition, la planche d'impression et les
+   images du site : ce qu'on voit a l'ecran est ce qui s'imprime. Toutes les
+   mesures sont en millimetres, sur une carte A6 paysage de 148 x 105 mm.
+   Les couleurs et les tailles de texte viennent de data/gabarit.json, posees en
+   variables par assets/js/carte-rendu.js : les valeurs ci-dessous ne sont que
+   des replis. Police : IBM Plex Sans (licence OFL, voir
+   assets/fonts/IBM-Plex-Sans-OFL.txt), hebergee sur le site. */
+
+@font-face { font-family:"IBM Plex Sans"; font-style:normal; font-weight:400; font-display:block; src:url("../fonts/ibm-plex-sans-400.woff2") format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:"IBM Plex Sans"; font-style:normal; font-weight:400; font-display:block; src:url("../fonts/ibm-plex-sans-400-ext.woff2") format("woff2"); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family:"IBM Plex Sans"; font-style:normal; font-weight:600; font-display:block; src:url("../fonts/ibm-plex-sans-600.woff2") format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:"IBM Plex Sans"; font-style:normal; font-weight:600; font-display:block; src:url("../fonts/ibm-plex-sans-600-ext.woff2") format("woff2"); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family:"IBM Plex Sans"; font-style:normal; font-weight:700; font-display:block; src:url("../fonts/ibm-plex-sans-700.woff2") format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:"IBM Plex Sans"; font-style:normal; font-weight:700; font-display:block; src:url("../fonts/ibm-plex-sans-700-ext.woff2") format("woff2"); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
+.carte {
+  --bandeau:#faa759; --lisere:#a3591c; --accent:#f79431; --texte:#231f20; --etiquette:#f79431;
+  --encre:#231f20; --nuit:#0c0116;
+  /* Fond derriere l'illustration, la ou elle ne couvre pas la carte (mode
+     « image entiere »). Le beige est celui avec lequel les cadrages ont ete
+     regles et valides ; une carte peut en choisir un autre (cadrage.fond).
+     Toutes les variables de la carte sont DECLAREES ICI : une variable
+     seulement lue, sans valeur sur .carte, heriterait de la page qui l'affiche
+     (c'est ce qui arrivait avec « --fond », que l'outil d'edition definit
+     pour lui-meme). */
+  --illu-fond:#f4f2ef;
+  --t-titre:22pt; --t-texte:15pt;
+  position:relative; width:148mm; height:105mm; overflow:hidden;
+  font-family:"IBM Plex Sans", system-ui, sans-serif; color:var(--encre);
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  box-sizing:border-box;
+}
+.carte *, .carte *::before, .carte *::after { box-sizing:border-box; }
+
+/* ---------- RECTO ---------- */
+/* Le dessous de la carte a la couleur du fond de l'illustration : un arrondi a
+   l'impression ne laisse ainsi jamais passer un filet d'une autre couleur. */
+.carte-recto { background:var(--illu-fond); }
+
+/* Illustration. « plein » : toute la carte, sous le bandeau.
+   « sous-bandeau » : de la pointe droite du bandeau jusqu'au bas. */
+.c-illu { position:absolute; left:0; right:0; bottom:0; top:0; overflow:hidden; background:var(--illu-fond); }
+.c-illu[data-mode="sous-bandeau"] { top:var(--haut-illu, 29mm); }
+.c-illu img { position:absolute; inset:0; width:100%; height:100%; object-fit:var(--ajustement, cover);
+  transform:translate(var(--dx, 0mm), var(--dy, 0mm)) scale(var(--echelle, 1)); transform-origin:center; }
+.c-illu.vide::after { content:"Pas d'illustration"; position:absolute; left:50%; top:60%; transform:translate(-50%,-50%);
+  color:rgba(0,0,0,.4); font-size:9pt; letter-spacing:.1em; text-transform:uppercase; }
+
+/* Bandeau en biais : 5,5 mm de pente, liseré de 2,1 mm parallele dessous. */
+.c-bandeau { position:absolute; top:0; left:0; right:0; z-index:2; }
+.c-bandeau-fond { position:relative; z-index:1; min-height:34.7mm; padding:4mm 11mm 9.5mm;
+  display:flex; align-items:center; justify-content:center; background:var(--bandeau);
+  clip-path:polygon(0 0, 100% 0, 100% calc(100% - 5.5mm), 0 100%); }
+.c-lisere { position:absolute; left:0; right:0; top:0; bottom:-2.1mm; background:var(--lisere);
+  clip-path:polygon(0 0, 100% 0, 100% calc(100% - 5.5mm), 0 100%); }
+.c-titre { margin:0; font-weight:700; font-size:var(--t-titre); line-height:1.2; text-align:center;
+  color:var(--texte); text-wrap:balance; }
+
+/* Pastille du numero, ombre portee franche couleur liseré. */
+.c-pastille { position:absolute; z-index:3; left:10mm; bottom:10mm; width:18mm; height:18mm; border-radius:50%;
+  background:var(--accent); box-shadow:1mm .75mm 0 var(--lisere);
+  display:flex; align-items:center; justify-content:center; }
+.c-pastille span { font-weight:700; font-size:30pt; line-height:1; color:var(--texte); }
+
+/* Mention « Lot N ». Au recto elle est posee sur l'illustration : une pastille
+   aux couleurs du lot, ombree comme celle du numero, la rend lisible sur toute
+   image, claire ou sombre. Centree sur la meme ligne que le numero. */
+.c-lot { position:absolute; z-index:3; right:10mm; bottom:9.6mm; font-weight:700; font-size:17pt; line-height:1;
+  color:var(--etiquette); }
+.carte-recto .c-lot { bottom:13.6mm; padding:2.4mm 4.2mm 2.6mm; border-radius:999px; background:var(--accent);
+  color:var(--texte); box-shadow:1mm .75mm 0 var(--lisere); }
+
+/* ---------- VERSO ---------- */
+.carte-verso { background:#fff; }
+.v-bande { position:absolute; top:0; left:0; right:0; height:6mm;
+  background:linear-gradient(var(--accent) 0 4mm, var(--lisere) 4mm 6mm); }
+.v-corps { position:absolute; top:8.3mm; left:13mm; right:13mm; bottom:22mm; display:flex; flex-direction:column; }
+.v-titre { margin:0; flex:0 0 auto; font-weight:700; font-size:var(--t-titre); line-height:1.2; text-align:center;
+  color:var(--encre); text-wrap:balance; }
+.v-filet { flex:0 0 auto; width:27.8mm; height:1.06mm; margin:3.6mm auto 5mm; background:var(--accent); }
+/* Texte centre verticalement dans la place qui reste : un texte court ne
+   laisse plus un grand vide au-dessus des numeros. Les marges automatiques du
+   bloc interieur centrent sans jamais rogner le haut d'un texte trop long. */
+.v-texte { flex:1 1 auto; min-height:0; overflow:hidden; display:flex; flex-direction:column;
+  font-weight:400; font-size:var(--t-texte); line-height:1.32; }
+.v-texte-int { margin-block:auto; }
+.v-texte p { margin:0 0 .55em; }
+.v-texte p:last-child { margin-bottom:0; }
+.v-numero { position:absolute; left:10mm; bottom:6.6mm; font-weight:700; font-size:30pt; line-height:1;
+  color:color-mix(in srgb, var(--accent) 45%, #fff); }
+.carte-verso .c-lot { bottom:8mm; }
+
+/* Debordement detecte par carte-rendu.js : signale a l'ecran, jamais imprime.
+   Un verso trop long est d'abord resserre et reduit (carte-rendu.js) ; seul un
+   texte qui deborde encore a la taille minimale est marque. */
+@media screen { .carte.deborde .v-texte { box-shadow:inset 0 -2mm 0 -1mm #e0245e; } }
+
+/* Mise a l'echelle pour l'ecran : la carte garde ses millimetres, le cadre la reduit. */
+/* `display:block` : le cadre peut etre un <span> (dans un bouton), et un
+   element en ligne ignore la largeur et la hauteur qu'on lui donne. */
+.carte-cadre { position:relative; display:block; overflow:hidden; }
+.carte-cadre > .carte { position:absolute; top:0; left:0; transform-origin:0 0; }
+
+/* Mesure hors de la vue (CarteRendu.alertes) : la carte est mise en page, donc
+   mesurable, mais ni visible ni imprimee. */
+.carte-mesure { position:absolute; left:-10000px; top:0; visibility:hidden; pointer-events:none; }
+@media print { .carte-mesure { display:none; } }

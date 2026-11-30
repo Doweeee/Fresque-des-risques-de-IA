@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr" data-racine="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Édition des cartes · La Fresque des risques de l'IA</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/img/social/favicon.png?v=3">
+  <link rel="stylesheet" href="../assets/css/carte.css">
+  <link rel="stylesheet" href="../assets/css/planche.css">
+  <link rel="stylesheet" href="edition.css">
+</head>
+<body>
+<header class="ed-entete">
+  <h1>Édition des cartes</h1>
+  <nav class="ed-onglets" aria-label="Vues">
+    <button type="button" id="onglet-cartes" aria-pressed="true">Une carte</button>
+    <button type="button" id="onglet-toutes" aria-pressed="false">Toutes les cartes</button>
+  </nav>
+  <div class="ed-actions">
+    <span id="etat" class="ed-etat" aria-live="polite">Chargement…</span>
+    <button type="button" id="btn-pdf" class="btn-principal" disabled>Aperçu PDF</button>
+  </div>
+</header>
+<p class="ed-bandeau">Lecture seule pour l'instant : on peut parcourir les cartes au nouveau design, voir les alertes et tirer un PDF de vérification. La modification et l'envoi arrivent à l'étape suivante.</p>
+
+<main id="contenu">
+  <section id="vue-cartes" class="ed-vue ed-cartes" aria-label="Une carte">
+    <nav class="ed-liste" aria-label="Liste des cartes"><div id="liste"></div></nav>
+
+    <div class="ed-apercu">
+      <div class="ed-faces">
+        <figure><figcaption>Recto</figcaption><div id="apercu-recto" aria-hidden="true"></div></figure>
+        <figure><figcaption>Verso</figcaption><div id="apercu-verso" aria-hidden="true"></div></figure>
+      </div>
+      <h2 class="ed-sous-titre">Alertes</h2>
+      <ul id="alertes" class="ed-alertes" aria-live="polite"></ul>
+    </div>
+
+    <aside class="ed-fiche" aria-label="Fiche de la carte">
+      <h2 id="fiche-titre" class="ed-fiche-titre"></h2>
+      <dl id="fiche" class="ed-fiche-liste"></dl>
+    </aside>
+  </section>
+
+  <section id="vue-toutes" class="ed-vue ed-toutes" aria-label="Toutes les cartes" hidden>
+    <h2 class="ed-sous-titre">Couleurs des lots</h2>
+    <div id="palettes" class="ed-palettes"></div>
+    <div class="ed-mur-entete">
+      <h2 class="ed-sous-titre">Le jeu complet</h2>
+      <label><input type="checkbox" id="mur-verso"> Afficher les versos</label>
+      <span id="mur-bilan" class="ed-etat"></span>
+    </div>
+    <div id="mur" class="ed-mur"></div>
+  </section>
+</main>
+
+<section id="vue-impression" class="ed-impression" hidden aria-label="Aperçu avant impression">
+  <div class="barre">
+    <button type="button" id="imp-fermer" class="btn-secondaire">← Revenir</button>
+    <fieldset class="choix-impression">
+      <legend>Que voir ?</legend>
+      <label><input type="radio" name="imp-quoi" value="carte" checked> Cette carte (A6, recto puis verso)</label>
+      <label><input type="radio" name="imp-quoi" value="planche"> Toutes les cartes (planche A4 recto/verso)</label>
+    </fieldset>
+    <button type="button" id="imp-imprimer" class="btn-principal">Enregistrer en PDF</button>
+    <p id="imp-aide">Dans la fenêtre d'impression : destination « Enregistrer au format PDF », marges « Aucune », graphiques d'arrière-plan cochés. Ce PDF sert à vérifier ; le PDF publié sera fabriqué par le dépôt, à partir du même rendu, et compressé.</p>
+  </div>
+  <div id="feuilles" class="feuilles"></div>
+</section>
+
+<script src="../assets/js/carte-rendu.js" defer></script>
+<script src="../assets/js/planche.js" defer></script>
+<script src="edition.js" defer></script>
+<script src="../assets/js/deploiement.js" defer></script>
+</body>
+</html>

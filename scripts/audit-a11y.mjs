@@ -26,6 +26,8 @@ const PAGES = [
   ["Espace : minuteur", "/animateurs/minuteur/"],
   ["Espace : kit d'annonce", "/animateurs/kit/"],
   ["Guide vu depuis l'espace", "/guide/?espace=1"],
+  // L'outil d'edition des cartes : interne, mais utilise par des benevoles.
+  ["Édition des cartes", "/edition/"],
   ["EN Home", "/en/"],
   ["EN About", "/en/about/"],
   ["EN Facilitate", "/en/facilitate/"],
@@ -49,9 +51,14 @@ let total = 0;
 for (const [nom, chemin] of PAGES) {
   const page = await ctx.newPage();
   await page.goto(BASE + chemin, { waitUntil: "networkidle" }).catch(() => {});
-  const r = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-    .analyze();
+  const audit = new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]);
+  /* LES CARTES DESSINEES DANS L'OUTIL D'EDITION sont l'image des cartes
+     imprimees : leurs couleurs sont celles du jeu (data/gabarit.json), un
+     choix de design qui se regle dans l'outil, pas un defaut de l'interface.
+     Leur texte est repris en clair dans la fiche a cote, qui, elle, est
+     auditee. On n'exclut que les cartes, et sur cette page seulement. */
+  if (chemin === "/edition/") audit.exclude(".carte");
+  const r = await audit.analyze();
   if (r.violations.length === 0) {
     console.log(`✅ ${nom} : aucune violation`);
   } else {

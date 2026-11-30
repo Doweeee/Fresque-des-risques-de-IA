@@ -1,3 +1,5 @@
+> **Les illustrations ont déménagé** dans `contenus/illustrations/`, nommées par identifiant de carte (voir son README). Ce dossier ne garde que les anciens PDF de cartes et quelques images inutilisées, qui partiront quand la planche sera fabriquée depuis le nouveau gabarit.
+
 # Visuels des cartes — dossier de dépôt
 
 Déposez ici les images **haute résolution** (impression) des cartes, telles que

@@ -5,5 +5,7 @@ Disallow: /admin/
 # l'atelier a qui la lirait avant d'y participer.
 Disallow: /animateurs/
 Disallow: /en/facilitators/
+# Outil d'edition des cartes : interne, en cours de construction.
+Disallow: /edition/
 
 Sitemap: https://fresquedesrisquesdelia.org/sitemap.xml
