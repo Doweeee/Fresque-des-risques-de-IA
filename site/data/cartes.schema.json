@@ -8,13 +8,18 @@
     "_commentaire": { "type": "string" },
     "cartes": {
       "type": "array",
-      "minItems": 39,
-      "maxItems": 39,
+      "description": "Le nombre de cartes n'est pas fixe. Les numeros se suivent de 0 a N-1 (0 = carte d'introduction) ; voir scripts/valider-cartes.mjs.",
+      "minItems": 10,
+      "maxItems": 100,
       "items": {
         "type": "object",
-        "required": ["n", "intro", "lot", "titre", "verso", "image"],
+        "required": ["n", "id", "intro", "lot", "titre", "verso", "image"],
         "properties": {
-          "n": { "type": "integer", "minimum": 0, "maximum": 38 },
+          "n": { "description": "Numero imprime sur la carte. Il peut changer d'une version du jeu a l'autre.", "type": "integer", "minimum": 0, "maximum": 99 },
+          "id": {
+            "description": "Identifiant FIXE de la carte, distinct de son numero. C'est lui que designent les retours, les corrections publiees et la fresque de reference : il ne change jamais, meme quand la carte change de numero. Voir serveur/src/identites.js.",
+            "type": "string", "pattern": "^(?=[a-z0-9-]*[a-z])[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 40
+          },
           "intro": { "type": "boolean" },
           "lot": { "type": ["integer", "null"], "minimum": 1, "maximum": 5 },
           "titre": { "type": "string", "minLength": 1 },

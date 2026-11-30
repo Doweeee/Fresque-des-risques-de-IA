@@ -122,17 +122,20 @@ const J = "jeton-de-banc-123456";
   console.log("\n--- La fresque de reference ---");
   const fs2 = require("fs");
   const ref = JSON.parse(fs2.readFileSync(path.join(RACINE, "site/data/fresque-reference.json"), "utf8"));
-  const bouge = JSON.parse(JSON.stringify(ref.tableau));
+  /* Le fichier designe les cartes par identifiant ; une page envoie des
+     numeros. On envoie donc ce qu'enverrait la page. */
+  const page = require(path.join(RACINE, "serveur/src/identites.js")).planVersNumeros(ref.tableau, SOURCE.cartes);
+  const bouge = JSON.parse(JSON.stringify(page));
   bouge.cartes[0].x += 40;
   r = lire(await post({ action: "fresque-enregistrer", tableau: bouge, jeton: J }));
   t("un deplacement de carte est enregistre", r.ok && r.resume.cartesDeplacees === 1, JSON.stringify(r));
 
-  const horsPlan = JSON.parse(JSON.stringify(ref.tableau));
+  const horsPlan = JSON.parse(JSON.stringify(page));
   horsPlan.cartes[0].x = ref.plan.largeur;
   r = lire(await post({ action: "fresque-enregistrer", tableau: horsPlan, jeton: J }));
   t("une carte hors du plan est refusee", /sort du plan/.test(r.erreur || ""), JSON.stringify(r));
 
-  const lienFantome = JSON.parse(JSON.stringify(ref.tableau));
+  const lienFantome = JSON.parse(JSON.stringify(page));
   lienFantome.cartes = lienFantome.cartes.filter((c) => c.n !== lienFantome.fleches[0].vers);
   r = lire(await post({ action: "fresque-enregistrer", tableau: lienFantome, jeton: J }));
   t("un lien vers une carte retiree est refuse", /absente/.test(r.erreur || ""), JSON.stringify(r));
@@ -180,7 +183,7 @@ const J = "jeton-de-banc-123456";
     JSON.stringify(v1.versions));
 
   // Une deuxieme publication, differente, pour avoir deux versions.
-  const bouge2 = JSON.parse(JSON.stringify(ref.tableau));
+  const bouge2 = JSON.parse(JSON.stringify(page));
   bouge2.cartes[1].y += 70;
   await post({ action: "fresque-enregistrer", tableau: bouge2, jeton: J });
   const p2f = lire(await post({ action: "fresque-publier", jeton: J }));
@@ -218,6 +221,39 @@ const J = "jeton-de-banc-123456";
   await faux().setJSON("publie", { quand: 1, cartes: [] });
   t("telecharger sans rien a deposer est refuse",
     !!lire(await post({ action: "telecharger", jeton: J })).erreur);
+
+  /* ── LES DONNEES D'AVANT LES IDENTIFIANTS ────────────────────
+     Le magasin de production contient des brouillons, des corrections publiees
+     et des plans ranges par NUMERO de carte. Ils doivent se relire sur la bonne
+     carte, et se convertir sans doublon a la premiere ecriture. */
+  console.log("\n--- Donnees stockees avant les identifiants ---");
+  m.clear();
+  await faux().setJSON("brouillon:14", { n: 14, quand: 1, par: "", titre: "Deepfake (ancien brouillon)" });
+  await faux().setJSON("publie", { quand: 1, cartes: [{ n: 22, quand: 1, par: "", titre: "Mésalignement (ancien calque)" }] });
+  await faux().setJSON("publie-fresque", { quand: 1, tableau: {
+    cartes: [{ n: 14, x: 10, y: 10 }, { n: 22, x: 400, y: 10 }],
+    fleches: [{ id: "f1", de: 14, vers: 22, libelle: "" }], textes: [] } });
+  let g = lire(await get({ jeton: J }));
+  t("un ancien brouillon se relit sur sa carte", g.brouillons.length === 1 && g.brouillons[0].n === 14
+    && g.brouillons[0].id === "deepfake", JSON.stringify(g.brouillons));
+  t("une ancienne correction publiee se relit sur sa carte",
+    g.publie.length === 1 && g.publie[0].n === 22 && g.publie[0].id === "mesalignement", JSON.stringify(g.publie));
+  t("un ancien plan publie se relit en numeros",
+    g.fresquePubliee && g.fresquePubliee.fleches[0].de === 14 && g.fresquePubliee.fleches[0].vers === 22);
+  const cq = lire(await calque.handler({ httpMethod: "GET", queryStringParameters: {} }));
+  t("le site recoit la correction avec l'identifiant de sa carte",
+    cq.cartes.length === 1 && cq.cartes[0].id === "mesalignement", JSON.stringify(cq.cartes));
+  t("le site recoit l'ancien plan en identifiants",
+    cq.fresque && cq.fresque.cartes[0].id === "deepfake" && cq.fresque.fleches[0].vers === "mesalignement");
+  await post({ action: "enregistrer", n: 14, verso: "Un nouveau verso.", jeton: J });
+  t("corriger reprend l'ancien brouillon et le range sous l'identifiant",
+    m.has("brouillon:deepfake") && !m.has("brouillon:14")
+    && m.get("brouillon:deepfake").titre === "Deepfake (ancien brouillon)", JSON.stringify([...m.keys()]));
+  t("sans doublon", lire(await get({ jeton: J })).brouillons.length === 1);
+  await post({ action: "publier", jeton: J });
+  const stocke = m.get("publie").cartes;
+  t("le calque publie ne stocke que des identifiants, jamais de numero",
+    stocke.length === 2 && stocke.every((b) => b.id && b.n === undefined), JSON.stringify(stocke));
 
   console.log("\n" + (ko ? "❌" : "✅") + " Brouillons : " + ok + " verifications, " + ko + " echouees.\n");
   process.exit(ko ? 1 : 0);

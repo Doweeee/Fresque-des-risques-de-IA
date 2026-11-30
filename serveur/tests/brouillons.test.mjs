@@ -11,7 +11,10 @@ const require = createRequire(import.meta.url);
 const B = require("../src/brouillons.js");
 
 const NOW = 1700000000000;
-const carte = (o = {}) => ({ n: 3, lot: 1, intro: false, titre: "Amélioration des capacités",
+/* Les identifiants suivent la numerotation initiale (identites.js) : les
+   corrections ecrites ici avec un ancien `n` sont donc lues comme celles
+   stockees avant l'arrivee des identifiants. */
+const carte = (o = {}) => ({ n: 3, id: "amelioration-capacites", lot: 1, intro: false, titre: "Amélioration des capacités",
   verso: ["Premier paragraphe.", "Second paragraphe."], image: { vignette: "a.webp", grand: "b.webp" }, ...o });
 
 test("un brouillon ne garde que les champs qui changent vraiment", () => {
@@ -51,7 +54,7 @@ test("le texte saisi en un bloc devient des paragraphes", () => {
 /* --- Publication --------------------------------------------------------- */
 
 const fichier = () => ({ version: 1, _commentaire: "source unique",
-  cartes: [carte({ n: 2, titre: "Données" }), carte(), carte({ n: 4, titre: "Automatisation" })] });
+  cartes: [carte({ n: 2, id: "donnees-entrainement", titre: "Données" }), carte(), carte({ n: 4, id: "automatisation-travail", titre: "Automatisation" })] });
 
 test("publier n'applique que les champs du brouillon", () => {
   const f = B.appliquer(fichier(), [{ n: 3, titre: "Corrigé" }]);
@@ -153,4 +156,32 @@ test("le menage se fait champ par champ, pas carte par carte", () => {
 
 test("une carte qui n'existe plus quitte le calque", () => {
   assert.deepEqual(B.residu([{ n: 99, titre: "Fantôme" }], [carte()]), []);
+});
+
+/* --- Identifiants ------------------------------------------------------- */
+
+test("un brouillon designe sa carte par son identifiant, pas par son numero", () => {
+  const v = B.valider({ n: 3, titre: "Corrigé" }, carte(), NOW);
+  assert.equal(v.brouillon.id, "amelioration-capacites");
+  assert.equal(v.brouillon.n, undefined);
+});
+
+/* LE CAS QUI A MOTIVE LES IDENTIFIANTS. Une correction publiee sur la carte 3
+   (stockee avec l'ancien numero) puis la carte change de numero : la
+   correction doit la suivre, et ne surtout pas passer sur la carte qui herite
+   du 3. */
+test("apres une renumerotation, une correction publiee suit sa carte", () => {
+  const renum = [carte({ n: 5 }), carte({ n: 3, id: "boite-noire", titre: "Boîte noire" })];
+  const r = B.residu([{ n: 3, titre: "Corrigé" }], renum);
+  assert.equal(r.length, 1);
+  assert.equal(r[0].id, "amelioration-capacites");
+  assert.equal(r[0].n, 5, "rendue avec le numero courant de sa carte");
+  const f = B.appliquer({ cartes: renum }, r);
+  assert.equal(f.cartes.find((c) => c.id === "amelioration-capacites").titre, "Corrigé");
+  assert.equal(f.cartes.find((c) => c.id === "boite-noire").titre, "Boîte noire", "l'heritiere du numero n'est pas touchee");
+  assert.deepEqual(B.resume(r, renum).map((x) => x.n), [5]);
+});
+
+test("une page qui vise un numero decale est refusee", () => {
+  assert.ok(B.valider({ n: 4, titre: "x" }, carte(), NOW).erreur);
 });

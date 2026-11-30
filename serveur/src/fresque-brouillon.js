@@ -12,12 +12,20 @@
    se verrait qu'a l'oeil, trop tard.
 */
 "use strict";
+var I = require("./identites.js");
+
+/* NUMEROS A LA FRONTIERE, IDENTIFIANTS AU STOCKAGE. Les pages posent des
+   cartes par numero ; le plan stocke (fichier du depot, calque, brouillon,
+   historique) les designe par identifiant fixe, pour qu'une renumerotation ne
+   fasse pas pointer les fleches vers d'autres cartes. `valider` travaille sur
+   le plan d'une page (numeros) ; la fonction le traduit ensuite avec
+   identites.planVersIds. `identique` et `resume` acceptent les deux formes. */
+function jeu(cartes) { return cartes || require("../../site/data/cartes.json").cartes; }
 
 var MAX_LIBELLE = 60, MAX_FLECHES = 300, MAX_TEXTES = 20, MAX_CONTENU = 80;
 // Ecart maximal du point de controle d'une fleche, en pixels du plan : la
 // meme borne que l'outil (site/animateurs/animateurs.js).
 var COURBE_MAX = 600;
-var CARTE_MIN = 1, CARTE_MAX = 38;
 
 function nombre(v) { var n = Number(v); return isFinite(n) ? Math.round(n) : null; }
 function tronque(v, n) { return String(v == null ? "" : v).slice(0, n).trim(); }
@@ -29,8 +37,9 @@ function dansLePlan(x, y, plan) {
   return x >= 0 && y >= 0 && x + w <= plan.largeur && y + h <= plan.hauteur;
 }
 
-function valider(tableau, plan) {
+function valider(tableau, plan, cartes) {
   tableau = tableau || {};
+  var jouables = I.jouables(jeu(cartes));
   var plan2 = plan || { largeur: 2840, hauteur: 1750, carte: { largeur: 160, hauteur: 150 } };
 
   var cartes = [], vues = {};
@@ -38,7 +47,7 @@ function valider(tableau, plan) {
   for (var i = 0; i < brutes.length; i++) {
     var c = brutes[i] || {};
     var n = nombre(c.n), x = nombre(c.x), y = nombre(c.y);
-    if (n === null || n < CARTE_MIN || n > CARTE_MAX) return { erreur: "Carte inconnue : " + c.n + "." };
+    if (n === null || jouables.indexOf(n) === -1) return { erreur: "Carte inconnue : " + c.n + "." };
     if (vues[n]) return { erreur: "La carte " + n + " est posée deux fois." };
     if (x === null || y === null) return { erreur: "La carte " + n + " n'a pas de position." };
     if (!dansLePlan(x, y, plan2)) return { erreur: "La carte " + n + " sort du plan." };
@@ -102,10 +111,10 @@ function appliquer(fichier, tableau) {
    On compare apres normalisation, pour qu'un ordre de cles different ou une
    coordonnee ecrite 100 contre 100.0 ne fasse pas croire a une difference. */
 function normaliser(t) {
-  t = t || {};
+  t = I.planEnIds(t || {});
   return JSON.stringify({
-    cartes: (t.cartes || []).map(function (c) { return [c.n, c.x, c.y]; })
-      .sort(function (a, b) { return a[0] - b[0]; }),
+    cartes: (t.cartes || []).map(function (c) { return [c.id, c.x, c.y]; })
+      .sort(function (a, b) { return a[0] < b[0] ? -1 : 1; }),
     fleches: (t.fleches || []).map(function (f) {
       var c = f.courbe || {};
       return [f.id, f.de, f.vers, !!f.bidir, f.libelle || "", c.x || 0, c.y || 0];
@@ -119,10 +128,11 @@ function identique(a, b) { return normaliser(a) === normaliser(b); }
 
 /* Ce qui a bouge par rapport au fichier publie, pour relire avant de deposer. */
 function resume(avant, apres) {
+  avant = I.planEnIds(avant); apres = I.planEnIds(apres);
   var a = {}, deplacees = 0;
-  ((avant && avant.cartes) || []).forEach(function (c) { a[c.n] = c; });
+  ((avant && avant.cartes) || []).forEach(function (c) { a[c.id] = c; });
   ((apres && apres.cartes) || []).forEach(function (c) {
-    var v = a[c.n];
+    var v = a[c.id];
     if (!v || v.x !== c.x || v.y !== c.y) deplacees++;
   });
   var idsAvant = ((avant && avant.fleches) || []).map(function (f) { return f.id; });
@@ -136,7 +146,7 @@ function resume(avant, apres) {
 }
 
 module.exports = {
-  MAX_LIBELLE: MAX_LIBELLE, CARTE_MIN: CARTE_MIN, CARTE_MAX: CARTE_MAX,
+  MAX_LIBELLE: MAX_LIBELLE,
   dansLePlan: dansLePlan, valider: valider, appliquer: appliquer, resume: resume,
   identique: identique
 };

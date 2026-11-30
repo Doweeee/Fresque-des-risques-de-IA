@@ -28,8 +28,10 @@ test("un sujet inconnu retombe sur « autre »", () => {
 
 test("un numero de carte valide impose le sujet « carte »", () => {
   const r = C.valider({ sujet: "jeu", carte: 22, texte: "mal comprise" }, T).retour;
-  assert.equal(r.carte, 22);
+  // Stocke par son identifiant fixe, rendu aux pages par son numero.
+  assert.equal(r.carte, "mesalignement");
   assert.equal(r.sujet, "carte");
+  assert.equal(C.public(r, "k").carte, 22);
 });
 
 test("une carte hors jeu est ignoree plutot que de perdre le retour", () => {
@@ -42,8 +44,8 @@ test("une carte hors jeu est ignoree plutot que de perdre le retour", () => {
 });
 
 test("les bornes du jeu sont acceptees", () => {
-  assert.equal(C.valider({ carte: 1, texte: "x y z" }, T).retour.carte, 1);
-  assert.equal(C.valider({ carte: 38, texte: "x y z" }, T).retour.carte, 38);
+  assert.equal(C.valider({ carte: 1, texte: "x y z" }, T).retour.carte, "modele-ia");
+  assert.equal(C.valider({ carte: 38, texte: "x y z" }, T).retour.carte, "evaluations-independantes");
 });
 
 test("les champs trop longs sont tronques, jamais refuses", () => {
@@ -61,9 +63,9 @@ test("une adresse invalide est effacee, le retour est garde", () => {
   assert.equal(C.valider({ texte: "un retour", email: "lea@ex.org" }, T).retour.email, "lea@ex.org");
 });
 
-test("la cle porte le numero de carte, ce qui permet le comptage", () => {
+test("la cle porte l'identifiant de la carte, ce qui permet le comptage", () => {
   const r = C.valider({ carte: 14, texte: "un retour" }, T).retour;
-  assert.match(C.cle(r, "abc"), /^carte:14:abc$/);
+  assert.match(C.cle(r, "abc"), /^carte:deepfake:abc$/);
   const g = C.valider({ sujet: "deroule", texte: "un retour" }, T).retour;
   assert.match(C.cle(g, "abc"), /^general:deroule:abc$/);
 });
@@ -75,6 +77,39 @@ test("le comptage n'additionne que les retours par carte", () => {
   assert.deepEqual(compte, { 14: 2, 3: 1 });
   assert.deepEqual(C.compter([]), {});
   assert.deepEqual(C.compter(null), {});
+  // Anciennes cles (numero) et nouvelles (identifiant) se cumulent.
+  assert.deepEqual(C.compter(["carte:14:a", "carte:deepfake:b"]), { 14: 2 });
+});
+
+/* LE CAS QUI A MOTIVE LES IDENTIFIANTS. On renumerote : « Deepfake » passe du
+   14 au 15, « Manque de fiabilite » du 15 au 14. Les retours deposes avant
+   (cle a numero) comme apres (cle a identifiant) doivent suivre LEUR carte. */
+const renumerote = require("../../site/data/cartes.json").cartes.map((c) => {
+  if (c.id === "deepfake") return { ...c, n: 15 };
+  if (c.id === "manque-fiabilite") return { ...c, n: 14 };
+  return c;
+});
+
+test("apres une renumerotation, un retour suit sa carte", () => {
+  // Un ancien retour, depose quand Deepfake portait le 14.
+  const ancien = { sujet: "carte", carte: 14, lien: 22, texte: "vieux retour" };
+  const p = C.public(ancien, "carte:14:abc", renumerote);
+  assert.equal(p.carte, 15, "l'ancien retour sur Deepfake doit afficher son nouveau numero");
+  assert.equal(p.carteId, "deepfake");
+  assert.equal(p.lien, 22);
+  assert.deepEqual(C.compter(["carte:14:abc", "carte:deepfake:def"], renumerote), { 15: 2 });
+  // Un nouveau retour, depose sur « la carte 14 » du jeu renumerote.
+  const r = C.valider({ carte: 14, texte: "nouveau retour" }, T, renumerote).retour;
+  assert.equal(r.carte, "manque-fiabilite");
+});
+
+test("un retour sur une carte retiree du jeu reste lisible", () => {
+  const sansDeepfake = renumerote.filter((c) => c.id !== "deepfake");
+  const p = C.public({ sujet: "carte", carte: "deepfake", texte: "x y z" }, "carte:deepfake:a", sansDeepfake);
+  assert.equal(p.carte, null);
+  assert.equal(p.carteRetiree, "deepfake");
+  assert.equal(p.texte, "x y z");
+  assert.deepEqual(C.compter(["carte:deepfake:a"], sansDeepfake), {});
 });
 
 test("un retour naît en attente de relecture", () => {
@@ -94,7 +129,8 @@ test("la vue publique ne laisse jamais fuiter l'adresse e-mail", () => {
 });
 
 test("seules les clés de la forme attendue sont modérables", () => {
-  for (const k of ["carte:14:ab12", "carte:3:z", "general:jeu:ab12", "general:reference:x1"]) {
+  for (const k of ["carte:14:ab12", "carte:3:z", "carte:deepfake:ab12", "carte:modele-ia:z",
+                   "general:jeu:ab12", "general:reference:x1"]) {
     assert.ok(C.cleValide(k), `${k} aurait dû être acceptée`);
   }
   // Une clé forgée ne doit pas pouvoir désigner autre chose dans le magasin.
@@ -115,8 +151,8 @@ test("une clé fabriquée par cle() est toujours modérable", () => {
    sens que sur un retour qui vise deja une carte. */
 test("le lien avec une autre carte est retenu quand il est valide", () => {
   const r = C.valider({ carte: 14, lien: 22, texte: "il manque ce lien" }, T).retour;
-  assert.equal(r.carte, 14);
-  assert.equal(r.lien, 22);
+  assert.equal(r.carte, "deepfake");
+  assert.equal(r.lien, "mesalignement");
 });
 
 test("le lien est effacé quand il ne désigne pas une carte jouable", () => {
@@ -156,7 +192,7 @@ test("le sujet « atelier » est accepté tel quel", () => {
    enfin ressortir : il etait enregistre depuis le debut, et jamais rendu. */
 test("le texte du lien est garde quand un lien est designe", () => {
   const v = C.valider({ sujet: "carte", carte: 3, lien: 12, lienTexte: "la cause est inversee", texte: "un retour assez long pour passer" }, T);
-  assert.equal(v.retour.lien, 12);
+  assert.equal(v.retour.lien, "strategies-recurrentes");
   assert.equal(v.retour.lienTexte, "la cause est inversee");
 });
 

@@ -19,11 +19,12 @@
 
    Usage : node scripts/verifier-espace.mjs
    Le site est servi par le banc lui-meme : rien a lancer a cote. */
+import { fileURLToPath } from "node:url";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 
-const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 /* Un serveur de fichiers qui ne trouve pas le site ne tombe pas : il repond 404
    a tout, la page se charge vide, et l'on cherche la panne dans le navigateur. */
 if (!fs.existsSync(path.join(RACINE, "site", "index.html"))) {

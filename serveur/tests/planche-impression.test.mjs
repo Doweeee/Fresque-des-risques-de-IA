@@ -12,12 +12,13 @@
    revienne dans le gabarit, et qu'aucune carte ne se retrouve sans reglage de
    mise en page -- auquel cas elle manquerait purement et simplement de la
    planche. */
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 
-const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..");
+const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const lire = (p) => fs.readFileSync(path.join(RACINE, p), "utf8");
 
 const JSON_CARTES = JSON.parse(lire("site/data/cartes.json")).cartes;

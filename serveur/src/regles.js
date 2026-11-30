@@ -8,7 +8,13 @@ var MAX_PARTICIPANTS = 8;
 var MAX_POOL = 8;          // cartes maximum dans le pool commun (pour ne pas surcharger)
 var SEUIL_PRESENCE_MS = 15000; // au-dela, on considere la personne deconnectee
 var RESERV_MS = 6000;      // duree d'une reservation de carte (prise en cours) avant expiration
-var NB_CARTES = 38;        // cartes jouables 1..38 (la 0 est l'intro, hors jeu)
+/* LE NOMBRE DE CARTES VIENT DU JEU, pas d'une constante : une version du jeu
+   peut ajouter ou retirer des cartes. Les cartes jouables sont numerotees de 1
+   a NB_CARTES sans trou (la 0 est l'intro, hors jeu) : scripts/valider-cartes.mjs
+   le garantit. `require` et non une lecture de fichier : esbuild embarque ainsi
+   la source dans la fonction. Les sessions en cours designent les cartes par
+   leur numero, ce qui ne pose pas de probleme : une session dure un atelier. */
+var NB_CARTES = require("../../site/data/cartes.json").cartes.filter(function (c) { return !c.intro; }).length;
 var LIMITE_TEXTES = 200, LIMITE_FLECHES = 300;
 var LEN_PRENOM = 24, LEN_TEXTE = 280, LEN_LIBELLE = 40, LEN_VOCAL = 200;
 /* CONVERSATION ET MAINS LEVEES. Deux besoins que la visioconference couvre

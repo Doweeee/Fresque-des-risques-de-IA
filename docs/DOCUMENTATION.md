@@ -242,7 +242,8 @@ validé par un schéma (`cartes.schema.json`) et par la CI. Structure d'une cart
 
 ```json
 {
-  "n": 14,                     // numéro (0..38 ; 0 = carte d'introduction)
+  "n": 14,                     // numéro imprimé (0..N-1 ; 0 = carte d'introduction)
+  "id": "deepfake",            // identifiant FIXE (voir « Numéro et identifiant »)
   "intro": false,              // true seulement pour la carte 0
   "lot": 3,                    // lot de distribution (1 à 5)
   "titre": "Deepfake",
@@ -260,10 +261,47 @@ validé par un schéma (`cartes.schema.json`) et par la CI. Structure d'une cart
 }
 ```
 
-- **39 cartes au total** : 1 carte d'introduction (n° 0) + 38 cartes de jeu.
-- **5 lots** de distribution, qui rythment l'atelier.
-- Validation : `node scripts/valider-cartes.mjs` (39 entrées, numéros 0..38
-  uniques, exactement une carte `intro`).
+- **39 cartes aujourd'hui** : 1 carte d'introduction (n° 0) + 38 cartes de jeu.
+  Ce nombre **n'est pas figé** : une version du jeu peut ajouter ou retirer des
+  cartes. Le code le lit dans `cartes.json` (tableau en ligne, retours,
+  fresque de référence, règles des sessions).
+- **5 lots** de distribution, qui rythment l'atelier. Ce nombre-là est figé.
+- Validation : `node scripts/valider-cartes.mjs` (numéros 0..N-1 sans trou,
+  exactement une carte `intro` portant le 0, identifiants uniques, aucun lot
+  vide).
+
+#### Numéro et identifiant
+
+Une carte a deux noms : son **numéro** `n`, imprimé dessus, qui peut changer
+d'une version du jeu à l'autre, et son **identifiant** `id`, qui ne change
+jamais. Tout ce qui est **stocké** désigne une carte par son identifiant :
+retours des animateur·ices, corrections publiées (calque), brouillons, plan de
+la fresque de référence (`fresque-reference.json`) et son historique. Les
+pages, elles, parlent en numéros ; on traduit à la frontière
+(`serveur/src/identites.js` côté serveur, `assets/js/calque-cartes.js` côté
+navigateur).
+
+Pourquoi : quand tout passait par le numéro, renuméroter rangeait en silence
+les retours sur « Deepfake » sous la carte qui héritait de son ancien numéro,
+et faisait pointer les flèches de la fresque de référence vers d'autres cartes.
+
+Règles :
+- **ne jamais modifier l'`id` d'une carte**, ni le réattribuer à une autre
+  carte (une carte remplacée par une autre reçoit un nouvel identifiant) ;
+- un identifiant contient au moins une lettre (minuscules, chiffres, tirets) ;
+- les données stockées **avant** les identifiants portent un numéro : elles
+  sont relues avec la numérotation de l'époque (`NUMEROTATION_INITIALE`, figée
+  dans `identites.js` et verrouillée par un test), jamais avec la numérotation
+  courante. Rien n'est à migrer à la main : une donnée ancienne est réécrite
+  sous sa forme nouvelle à sa prochaine modification ;
+- les sessions de la Fresque en ligne gardent le numéro : elles durent le temps
+  d'un atelier.
+
+Les textes écrits à la main qui citent des numéros, des lots ou le nombre de
+cartes (minuteur, antisèche, guide FR/EN, pages d'accueil, e-mails) ne sont pas
+générés : `serveur/tests/textes-cartes.test.mjs` les confronte à `cartes.json`
+et dit, fichier par fichier, quelle phrase mettre à jour. Le PDF du guide se
+régénère ensuite (`node scripts/generer-guide-pdf.mjs`).
 
 ### 6.2 Génération des visuels
 
@@ -996,7 +1034,9 @@ Toutes les positions passent par le CSSOM, et un test le verrouille.
 ### La fresque de référence
 
 `site/data/fresque-reference.json` : 38 cartes placées et 65 flèches, chacune
-portant le lien de cause à effet qu'elle exprime. Même modèle de données que le
+portant le lien de cause à effet qu'elle exprime. Les cartes et les extrémités
+des flèches y sont désignées par **identifiant** (`"id": "deepfake"`), pas par
+numéro : voir « Numéro et identifiant » (section 6.1). Même modèle de données que le
 tableau de la Fresque en ligne (`{cartes:[{n,x,y}], fleches:[{de,vers,libelle}],
 textes:[]}`), à ceci près que le plan est dimensionné sur le contenu.
 

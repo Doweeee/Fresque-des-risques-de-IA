@@ -29,6 +29,7 @@ const { connectLambda } = require("@netlify/blobs");
 const { magasin } = require("./lib/magasin.js");
 const B = require("../../serveur/src/brouillons.js");
 const FB = require("../../serveur/src/fresque-brouillon.js");
+const I = require("../../serveur/src/identites.js");
 const fs = require("fs");
 const path = require("path");
 
@@ -83,7 +84,11 @@ exports.handler = async (event) => {
     let fresque = null;
     if (fichierFresque) {
       const w = await s.get(CLE_PUBLIE_FRESQUE, { type: "json" }).catch(() => null);
-      if (w && w.tableau && !FB.identique(w.tableau, fichierFresque.tableau)) fresque = w.tableau;
+      /* Toujours rendu en IDENTIFIANTS, comme le fichier du depot : un plan
+         publie avant les identifiants porte des numeros d'epoque, que seul le
+         serveur sait relire (voir identites.js). La page n'a ainsi qu'une
+         forme a traduire. */
+      if (w && w.tableau && !FB.identique(w.tableau, fichierFresque.tableau)) fresque = I.planEnIds(w.tableau);
     }
     return json(200, { ok: true, quand: (v && v.quand) || 0,
       cartes: B.residu((v && v.cartes) || [], source.cartes), fresque: fresque });
