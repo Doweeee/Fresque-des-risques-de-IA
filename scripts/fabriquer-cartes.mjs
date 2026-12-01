@@ -53,6 +53,8 @@ const CODE = [
   "site/assets/css/carte.css", "site/assets/js/carte-rendu.js",
   "site/assets/css/planche.css", "site/assets/js/planche.js",
   "site/edition/fabrique/index.html", "site/edition/fabrique/fabrique.js", "site/edition/fabrique/fabrique.css",
+  // Ce script aussi : sa facon de capturer et de compresser change le resultat.
+  "scripts/fabriquer-cartes.mjs",
   ...fs.readdirSync(path.join(SITE, "assets/fonts")).filter((f) => f.startsWith("ibm-plex-sans")).map((f) => "site/assets/fonts/" + f)
 ];
 const h = (x) => crypto.createHash("sha256").update(x).digest("hex");
@@ -209,7 +211,14 @@ if (aFaire.some((x) => x.refaire)) {
     for (const face of ["recto", "verso"]) {
       const alertes = await page.evaluate(([id, f]) => Fabrique.carte(id, f), [c.id, face]);
       if (alertes.some((a) => /illustration/i.test(a))) erreurs.push(`carte ${c.n} (${c.id}) : ${alertes.join(", ")}`);
-      const png = await page.locator("#seule .carte").screenshot({ type: "png" });
+      /* LE RECTANGLE EXACT DE LA CARTE. Une carte fait 148 mm, soit 559,37 px :
+         la capture d'un element s'arrondit a 560 px et embarquait un filet du
+         fond blanc de la page sur le bord droit (3 px en HD). On capture la
+         zone mesuree, au dixieme de pixel, puis on retaille a la largeur voulue. */
+      const r = await page.locator("#seule .carte").boundingBox();
+      // 0,4 px de moins a droite et en bas (0,1 mm) : le dernier pixel n'est
+      // plus a moitie fait du fond de la page.
+      const png = await page.screenshot({ type: "png", clip: { x: r.x, y: r.y, width: r.width - 0.4, height: r.height - 0.4 } });
       const cible = face === "verso" ? img.verso : img;
       fs.mkdirSync(path.dirname(path.join(SITE, cible.carte)), { recursive: true });
       await sharp(png).resize({ width: HD_PX }).webp({ quality: 90, effort: 5 }).toFile(path.join(SITE, cible.carte));
