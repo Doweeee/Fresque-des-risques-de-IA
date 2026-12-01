@@ -24,28 +24,12 @@ const JOUABLES = CARTES.filter((c) => !c.intro);
 const PAR_N = new Map(CARTES.map((c) => [c.n, c]));
 const LOT = (l) => JOUABLES.filter((c) => c.lot === l).map((c) => c.n).sort((a, b) => a - b);
 
-/* « cartes 14 à 27 et 30 », « Cartes 28, 29, 31, 32 et 33 », « cards 1 to 6 »
-   -> l'ensemble des numeros. */
-function numeros(texte) {
-  const t = texte.replace(/^\s*(cartes|cards)\s+/i, "");
-  const out = [];
-  for (const morceau of t.split(/\s*(?:,|\bet\b|\band\b)\s*/)) {
-    const m = /^(\d+)\s*(?:à|to|-|–)\s*(\d+)$/.exec(morceau.trim());
-    if (m) { for (let i = +m[1]; i <= +m[2]; i++) out.push(i); continue; }
-    const s = /^(\d+)$/.exec(morceau.trim());
-    if (s) out.push(+s[1]);
-  }
-  return out.sort((a, b) => a - b);
-}
+/* Ou sont les descriptions de lots, et comment lire « cartes 14 a 27 et 30 » :
+   serveur/src/textes-cartes.js, partage avec le script qui les remet a jour
+   (scripts/maj-textes-cartes.mjs). */
+import { createRequire } from "node:module";
+const { DESCRIPTIONS_DE_LOTS, numeros } = createRequire(import.meta.url)("../src/textes-cartes.js");
 const dire = (l) => l.join(", ");
-
-/* Chaque endroit qui annonce le contenu des lots, avec la facon de l'y lire. */
-const DESCRIPTIONS_DE_LOTS = [
-  { fichier: "site/animateurs/minuteur/minuteur.js", motif: /lot: (\d),\s*quoi: '((?:Cartes) [^.]*)\./g },
-  { fichier: "site/animateurs/antiseche/index.html", motif: /data-lot="(\d)">[\s\S]*?<td>(Cartes [^.<]*)/g },
-  { fichier: "site/guide/index.html", motif: /Lot (\d) ·[^<]*<span class="cartes">(cartes [^<]*)</g },
-  { fichier: "site/en/guide/index.html", motif: /Set (\d) ·[^<]*<span class="cartes">(cards [^<]*)</g }
-];
 
 for (const { fichier, motif } of DESCRIPTIONS_DE_LOTS) {
   test(`${fichier} : chaque lot annonce les bonnes cartes`, () => {
