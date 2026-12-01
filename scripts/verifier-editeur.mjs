@@ -108,6 +108,18 @@ await page.click("#form-code button[type=submit]");
 await pret();
 t("le bon code ouvre l'outil", await page.isVisible("#outil"));
 t("39 cartes, aucune modification", (await jeu()).liste.length === 39 && /Aucune/.test((await jeu()).compteur));
+/* L'ergonomie : le formulaire s'ouvre sur « Texte, n° et lot », et la liste
+   des cartes defile seule, sans emmener la carte affichee. */
+const ergo = await page.evaluate(() => {
+  const l = document.querySelector(".ed-liste");
+  const avant = document.getElementById("apercu-recto").getBoundingClientRect().top;
+  l.scrollTop = l.scrollHeight;
+  return { texte: !document.getElementById("panneau-texte").hidden, image: !document.getElementById("panneau-image").hidden,
+    defile: l.scrollTop > 0, carteImmobile: document.getElementById("apercu-recto").getBoundingClientRect().top === avant };
+});
+t("le formulaire s'ouvre sur l'onglet texte", ergo.texte && !ergo.image, JSON.stringify(ergo));
+t("la liste des cartes defile seule, la carte reste a l'ecran", ergo.defile && ergo.carteImmobile, JSON.stringify(ergo));
+await page.evaluate(() => { document.querySelector(".ed-liste").scrollTop = 0; });
 
 console.log("\n--- Modifier ---");
 await ouvrir("14. Deepfake");

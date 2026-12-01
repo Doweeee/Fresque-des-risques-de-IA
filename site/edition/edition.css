@@ -172,3 +172,22 @@ body.impression-ouverte { overflow:hidden; }
   .ed-cartes { grid-template-columns:220px minmax(0,1fr); }
   .ed-formulaire { grid-column:1 / -1; border-left:0; border-top:1px solid var(--trait); }
 }
+
+/* --- Onglets du formulaire : « Texte, n° et lot » / « Image et cadrage » --- */
+.ed-form-onglets { display:flex; gap:4px; border-bottom:1px solid var(--trait); }
+.ed-form-onglets [role="tab"] { border:0; background:none; padding:8px 12px; margin-bottom:-1px; cursor:pointer;
+  color:var(--doux); font-weight:600; font-size:14px; border-bottom:3px solid transparent; }
+.ed-form-onglets [role="tab"][aria-selected="true"] { color:var(--encre); border-bottom-color:var(--orange); }
+.ed-form-onglets [role="tab"]:hover { color:var(--encre); }
+.ed-panneau { display:flex; flex-direction:column; gap:12px; }
+
+/* --- La liste des cartes et le formulaire defilent chacun de leur cote ---
+   Sous l'en-tete, qui reste en haut (--haut-entete est mesure par
+   edition.js). On choisit une carte ou on regle un champ sans que la carte
+   quitte l'ecran. Sur un ecran etroit, les colonnes s'empilent : rien ne
+   change. */
+@media (min-width: 1101px) {
+  .ed-cartes { align-items:start; min-height:0; }
+  .ed-liste, .ed-formulaire { position:sticky; top:var(--haut-entete, 60px);
+    max-height:calc(100vh - var(--haut-entete, 60px)); overflow-y:auto; overscroll-behavior:contain; }
+}

@@ -649,10 +649,50 @@
       apresModif(true);
     });
 
+    brancherOngletsFormulaire();
+    suivreHauteurEntete();
     brancherGlisser();
     brancherImpression();
     brancherEnvoi();
     window.addEventListener('beforeunload', function () { sauver(); });
+  }
+
+  /* DEUX ONGLETS DANS LE FORMULAIRE : « Texte, n° et lot » (ouvert par
+     defaut) et « Image et cadrage ». Les reglages tenaient en une seule
+     colonne si longue que le cadrage passait sous la ligne de flottaison :
+     on ne voyait plus la carte en le reglant. Clavier : fleches gauche et
+     droite, comme tout groupe d'onglets. */
+  function brancherOngletsFormulaire() {
+    var onglets = [$('tab-texte'), $('tab-image')];
+    var choisir = function (o, focus) {
+      onglets.forEach(function (x) {
+        var actif = x === o;
+        x.setAttribute('aria-selected', String(actif));
+        x.tabIndex = actif ? 0 : -1;
+        $(x.getAttribute('aria-controls')).hidden = !actif;
+      });
+      if (focus) o.focus();
+    };
+    onglets.forEach(function (o, i) {
+      o.addEventListener('click', function () { choisir(o); });
+      o.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        choisir(onglets[(i + (e.key === 'ArrowRight' ? 1 : onglets.length - 1)) % onglets.length], true);
+      });
+    });
+  }
+
+  /* LA LISTE DES CARTES ET LE FORMULAIRE DEFILENT CHACUN DE LEUR COTE, sous
+     l'en-tete qui reste en haut : on descend dans la liste ou dans les
+     reglages sans perdre la carte de vue. Leur hauteur depend de celle de
+     l'en-tete, qui passe sur deux lignes sur un ecran etroit : on la mesure. */
+  function suivreHauteurEntete() {
+    var entete = document.querySelector('.ed-entete');
+    var poser = function () { document.documentElement.style.setProperty('--haut-entete', entete.offsetHeight + 'px'); };
+    poser();
+    if (window.ResizeObserver) new ResizeObserver(poser).observe(entete);
+    else window.addEventListener('resize', poser);
   }
 
   /* GLISSER L'IMAGE SUR LE RECTO la deplace ; la molette la grossit. Pendant le

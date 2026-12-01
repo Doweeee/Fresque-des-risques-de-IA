@@ -62,6 +62,12 @@
     <form id="formulaire" class="ed-formulaire" autocomplete="off" aria-labelledby="form-titre">
       <h2 id="form-titre" class="ed-form-titre"></h2>
 
+      <div class="ed-form-onglets" role="tablist" aria-label="Réglages de la carte">
+        <button type="button" role="tab" id="tab-texte" aria-controls="panneau-texte" aria-selected="true">Texte, n° et lot</button>
+        <button type="button" role="tab" id="tab-image" aria-controls="panneau-image" aria-selected="false" tabindex="-1">Image et cadrage</button>
+      </div>
+
+      <div id="panneau-texte" class="ed-panneau" role="tabpanel" aria-labelledby="tab-texte">
       <fieldset>
         <legend>Place dans le jeu</legend>
         <div class="ligne2">
@@ -90,6 +96,9 @@
         <textarea id="f-verso" rows="9"></textarea>
       </fieldset>
 
+      </div>
+
+      <div id="panneau-image" class="ed-panneau" role="tabpanel" aria-labelledby="tab-image" hidden>
       <fieldset>
         <legend>Illustration</legend>
         <p id="f-illu-info" class="ed-aide"></p>
@@ -120,6 +129,8 @@
         </div>
         <button type="button" id="btn-recadrer" class="lien">Réinitialiser le cadrage</button>
       </fieldset>
+
+      </div>
 
       <div class="ed-actions-carte">
         <button type="button" id="btn-annuler-carte" class="btn-secondaire" disabled>Annuler les modifications de cette carte</button>
