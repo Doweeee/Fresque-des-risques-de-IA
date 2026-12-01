@@ -31,8 +31,8 @@
         "web": "assets/img/illustrations/intro-ab06401288.webp"
       },
       "cadrage": {
-        "mode": "plein",
-        "ajustement": "cover",
+        "mode": "sous-bandeau",
+        "ajustement": "contain",
         "echelle": 1,
         "decalage": {
           "x": 0,
