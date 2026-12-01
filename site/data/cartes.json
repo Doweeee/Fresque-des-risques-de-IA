@@ -830,32 +830,32 @@
         "Une IA est dite « alignée » quand elle fait réellement ce que ses concepteur·ices veulent qu'elle fasse : poursuivre leurs objectifs, selon leurs valeurs et leurs intentions. Une IA mésalignée a donc des comportements imprévus et/ou indésirables. L'augmentation des capacités des modèles amplifie grandement les conséquences d'un mésalignement."
       ],
       "image": {
-        "petite": "assets/img/cartes/mesalignement-4fc45ef408-300.webp",
-        "vignette": "assets/img/cartes/mesalignement-4fc45ef408-560.webp",
-        "grand": "assets/img/cartes/mesalignement-4fc45ef408-900.webp",
-        "carte": "assets/img/cartes-hd/mesalignement-4fc45ef408.webp",
+        "petite": "assets/img/cartes/mesalignement-f71c736eb1-300.webp",
+        "vignette": "assets/img/cartes/mesalignement-f71c736eb1-560.webp",
+        "grand": "assets/img/cartes/mesalignement-f71c736eb1-900.webp",
+        "carte": "assets/img/cartes-hd/mesalignement-f71c736eb1.webp",
         "verso": {
-          "petite": "assets/img/cartes/mesalignement-4fc45ef408-verso-300.webp",
-          "vignette": "assets/img/cartes/mesalignement-4fc45ef408-verso-560.webp",
-          "grand": "assets/img/cartes/mesalignement-4fc45ef408-verso-900.webp",
-          "carte": "assets/img/cartes-verso/mesalignement-4fc45ef408.webp"
+          "petite": "assets/img/cartes/mesalignement-f71c736eb1-verso-300.webp",
+          "vignette": "assets/img/cartes/mesalignement-f71c736eb1-verso-560.webp",
+          "grand": "assets/img/cartes/mesalignement-f71c736eb1-verso-900.webp",
+          "carte": "assets/img/cartes-verso/mesalignement-f71c736eb1.webp"
         }
-      },
-      "illustration": {
-        "source": "mesalignement.png",
-        "largeur": 1008,
-        "hauteur": 690,
-        "web": "assets/img/illustrations/mesalignement-4d05e45914.webp"
       },
       "cadrage": {
         "mode": "sous-bandeau",
         "ajustement": "contain",
-        "echelle": 1,
+        "echelle": 1.05,
         "decalage": {
-          "x": 0,
+          "x": -16,
           "y": 0
         },
         "fond": "#FAF7F2"
+      },
+      "illustration": {
+        "source": "mesalignement.png",
+        "largeur": 2000,
+        "hauteur": 1200,
+        "web": "assets/img/illustrations/mesalignement-f9472a3c4b.webp"
       }
     },
     {

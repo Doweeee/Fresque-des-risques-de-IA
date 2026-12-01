@@ -1,12 +1,12 @@
 {
   "_commentaire": "Ecrit par scripts/fabriquer-cartes.mjs : empreinte du jeu a la derniere fabrication du PDF et des images. Ne pas modifier a la main.",
-  "empreinte": "674461341eb4a5fe",
+  "empreinte": "f18dec8d00cc216f",
   "compte": {
     "total": 39,
     "jouables": 38
   },
   "pdf": {
-    "octets": 4910350,
+    "octets": 4875537,
     "pages": 20,
     "qualite": 82
   }
