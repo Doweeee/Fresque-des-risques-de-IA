@@ -9,7 +9,7 @@
       "lot": null,
       "titre": "Fresque des risques de l'IA",
       "verso": [
-        "La Fresque des risques de l'IA par Pause IA est un atelier collaboratif pour comprendre ensemble les enjeux de l'IA, sans prérequis technique.",
+        "Adaptée de la Fresque de la sécurité de l'IA du Centre pour la Sécurité de l'IA (CeSIA), elle-même inspirée de la Fresque du Climat, La Fresque des Risques de l'IA par Pause IA est un atelier collaboratif pour comprendre ensemble les enjeux de l'IA, sans prérequis technique.",
         "Les participant·es relient les cartes pour dresser une vue d'ensemble : comment l'IA fonctionne, ce qu'elle sait faire, ses impacts, ses risques et les solutions disponibles."
       ],
       "image": {
@@ -31,8 +31,8 @@
         "web": "assets/img/illustrations/intro-ab06401288.webp"
       },
       "cadrage": {
-        "mode": "plein",
-        "ajustement": "cover",
+        "mode": "sous-bandeau",
+        "ajustement": "contain",
         "echelle": 1,
         "decalage": {
           "x": 0,
@@ -294,10 +294,10 @@
       "cadrage": {
         "mode": "sous-bandeau",
         "ajustement": "contain",
-        "echelle": 1,
+        "echelle": 2.4,
         "decalage": {
-          "x": 0,
-          "y": -7.1
+          "x": -0.2,
+          "y": 28.7
         }
       }
     },
@@ -329,12 +329,12 @@
         "web": "assets/img/illustrations/generation-images-931026819c.webp"
       },
       "cadrage": {
-        "mode": "sous-bandeau",
+        "mode": "plein",
         "ajustement": "contain",
-        "echelle": 1,
+        "echelle": 1.45,
         "decalage": {
           "x": 0,
-          "y": 0
+          "y": 40.5
         }
       }
     },
@@ -368,10 +368,10 @@
       "cadrage": {
         "mode": "sous-bandeau",
         "ajustement": "contain",
-        "echelle": 0.75,
+        "echelle": 1.6,
         "decalage": {
           "x": 0,
-          "y": 0
+          "y": 18.5
         }
       }
     },
@@ -479,10 +479,10 @@
       "cadrage": {
         "mode": "sous-bandeau",
         "ajustement": "contain",
-        "echelle": 1.2,
+        "echelle": 1,
         "decalage": {
           "x": 0,
-          "y": 0
+          "y": 3
         }
       }
     },
@@ -627,10 +627,10 @@
       "cadrage": {
         "mode": "sous-bandeau",
         "ajustement": "contain",
-        "echelle": 1,
+        "echelle": 1.05,
         "decalage": {
           "x": 0,
-          "y": 0
+          "y": -1
         },
         "fond": "#FAF7F2"
       }
@@ -742,7 +742,7 @@
         "echelle": 1,
         "decalage": {
           "x": 0,
-          "y": 0
+          "y": 6.5
         }
       }
     },
@@ -1071,7 +1071,7 @@
         "web": "assets/img/illustrations/armes-letales-autonomes-d968831d32.webp"
       },
       "cadrage": {
-        "mode": "plein",
+        "mode": "sous-bandeau",
         "ajustement": "cover",
         "echelle": 1,
         "decalage": {
@@ -1146,7 +1146,7 @@
         "web": "assets/img/illustrations/course-en-avant-bc1a02b6d7.webp"
       },
       "cadrage": {
-        "mode": "plein",
+        "mode": "sous-bandeau",
         "ajustement": "cover",
         "echelle": 1,
         "decalage": {
@@ -1183,12 +1183,12 @@
         "web": "assets/img/illustrations/risques-existentiels-5e6d878e4b.webp"
       },
       "cadrage": {
-        "mode": "sous-bandeau",
-        "ajustement": "cover",
+        "mode": "plein",
+        "ajustement": "contain",
         "echelle": 1,
         "decalage": {
           "x": 0,
-          "y": 0
+          "y": 26
         }
       }
     },
@@ -1257,7 +1257,7 @@
         "web": "assets/img/illustrations/superintelligence-ec012477b3.webp"
       },
       "cadrage": {
-        "mode": "plein",
+        "mode": "sous-bandeau",
         "ajustement": "cover",
         "echelle": 1,
         "decalage": {
@@ -1296,10 +1296,10 @@
       "cadrage": {
         "mode": "sous-bandeau",
         "ajustement": "contain",
-        "echelle": 1,
+        "echelle": 0.85,
         "decalage": {
           "x": 0,
-          "y": 0
+          "y": -9.5
         },
         "fond": "#FAF7F2"
       }
@@ -1337,7 +1337,7 @@
         "echelle": 1,
         "decalage": {
           "x": 0,
-          "y": -10.6
+          "y": 0
         }
       }
     },
@@ -1374,7 +1374,7 @@
         "echelle": 0.9,
         "decalage": {
           "x": 0,
-          "y": 7.1
+          "y": 0
         },
         "fond": "#000000"
       }
