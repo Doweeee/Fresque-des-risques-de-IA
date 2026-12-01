@@ -282,8 +282,9 @@ async function envoyer(gh, cfg, corps) {
   const corpsPr = "## " + motif + "\n\nProposée par **" + auteur + "** depuis l'outil d'édition des cartes.\n\n"
     + "### Ce qui change\n\n" + lignes.map((l) => "- " + l).join("\n")
     + "\n\n### Avant de fusionner\n\n"
-    + "- [ ] Les cartes concernées sont justes sur l'aperçu Netlify de cette proposition (`/edition/`).\n"
-    + "- [ ] La CI est verte. Si elle signale des textes à mettre à jour (minuteur, guide, antisèche…), les corriger dans cette proposition.\n"
+    + "- [ ] Attendre le commit « Fabrication : PDF, images et textes des cartes », ajouté automatiquement quelques minutes après l'ouverture (Action « Fabrication des cartes »).\n"
+    + "- [ ] Sur l'aperçu Netlify de cette proposition : le PDF des cartes (bouton Télécharger), la galerie et `/edition/` sont justes.\n"
+    + "- [ ] La CI est verte sur le dernier commit.\n"
     + (refApres.aPlacer ? "- [ ] Nouvelle(s) carte(s) à placer dans la fresque de référence : " + refApres.aPlacer.join(", ") + ".\n" : "");
   const pr = await gh.appel("POST", `/repos/${cfg.cible}/pulls`, {
     title: "Cartes : " + motif,

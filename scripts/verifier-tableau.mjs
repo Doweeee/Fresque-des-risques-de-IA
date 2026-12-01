@@ -1211,7 +1211,9 @@ await bloc("Tactile et export", async () => {
           const vx = Math.round((c1.x - minx) * ech), vy = Math.round((c1.y - miny) * ech);
           const vw = Math.round(c1.w * ech), vh = Math.round((c1.w / 1.6) * ech);
           const obtenu = grille(cx, vx + 2, vy + 2, vw - 4, vh - 4);
-          const src = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = "../../assets/img/cartes/01-900.webp"; });
+          // Le chemin de l'image vient de cartes.json : son nom change a chaque fabrication.
+          const imageCarte1 = (await (await fetch("../../data/cartes.json")).json()).cartes.find((c) => c.n === 1).image.grand;
+          const src = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = "../../" + imageCarte1; });
           const cv2 = document.createElement("canvas"); cv2.width = vw; cv2.height = vh;
           const cx2 = cv2.getContext("2d");
           const ir = src.naturalWidth / src.naturalHeight, dr = vw / vh;

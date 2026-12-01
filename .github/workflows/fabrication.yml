@@ -1,0 +1,74 @@
+name: Fabrication des cartes
+
+# Une mise a jour envoyee depuis l'outil d'edition (/edition/) arrive sur une
+# branche « edition/... » : les donnees changent (cartes.json, gabarit.json,
+# illustrations). Cette Action en tire, dans la meme proposition :
+#   - les textes qui citent les cartes (lots, nombre de cartes, guides) ;
+#   - le PDF a imprimer et les images des cartes du site ;
+#   - les PDF des guides, si leur page a change.
+# Puis elle relance la CI sur ce dernier etat. La personne qui relit voit
+# donc, sur l'apercu Netlify de la proposition, le jeu tel qu'il sera publie.
+#
+# Lancer a la main (onglet Actions -> Fabrication des cartes -> Run workflow)
+# sur n'importe quelle branche fait la meme chose.
+
+on:
+  push:
+    branches: ["edition/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # pousser le commit de fabrication sur la branche
+  actions: write    # relancer la CI sur ce commit
+
+# Deux envois rapproches sur la meme branche : le second attend le premier.
+concurrency:
+  group: fabrication-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fabriquer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Installer les dependances
+        run: npm ci --no-audit --no-fund
+      - name: Installer Playwright et Chromium
+        run: |
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+
+      - name: Textes qui citent les cartes
+        run: node scripts/maj-textes-cartes.mjs
+      - name: PDF a imprimer et images des cartes
+        run: node scripts/fabriquer-cartes.mjs
+      - name: PDF des guides (si leur page a change)
+        run: node scripts/generer-guide-pdf.mjs --verifier || node scripts/generer-guide-pdf.mjs
+
+      # Avant de pousser : le jeu fabrique passe-t-il les controles ? Sinon on
+      # ne pousse rien, et la proposition garde le verdict de la CI.
+      - name: Controles
+        run: npm test
+
+      - name: Ajouter la fabrication a la proposition
+        id: commit
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Rien a fabriquer : tout etait deja a jour."
+            exit 0
+          fi
+          git config user.name "Fabrique des cartes"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Fabrication : PDF, images et textes des cartes" -m "Fabrique par .github/workflows/fabrication.yml a partir des donnees du jeu."
+          git push
+          echo "pousse=1" >> "$GITHUB_OUTPUT"
+
+      - name: Relancer la CI sur le commit fabrique
+        if: steps.commit.outputs.pousse == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ci.yml --ref "$GITHUB_REF_NAME"

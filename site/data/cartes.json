@@ -13,15 +13,15 @@
         "Les participant·es relient les cartes pour dresser une vue d'ensemble : comment l'IA fonctionne, ce qu'elle sait faire, ses impacts, ses risques et les solutions disponibles."
       ],
       "image": {
-        "petite": "assets/img/cartes/00-300.webp",
-        "vignette": "assets/img/cartes/00-560.webp",
-        "grand": "assets/img/cartes/00-900.webp",
-        "carte": "assets/img/cartes-hd/00.webp",
+        "petite": "assets/img/cartes/intro-3b7ad6db20-300.webp",
+        "vignette": "assets/img/cartes/intro-3b7ad6db20-560.webp",
+        "grand": "assets/img/cartes/intro-3b7ad6db20-900.webp",
+        "carte": "assets/img/cartes-hd/intro-3b7ad6db20.webp",
         "verso": {
-          "petite": "assets/img/cartes/00-verso-300.webp",
-          "vignette": "assets/img/cartes/00-verso-560.webp",
-          "grand": "assets/img/cartes/00-verso-900.webp",
-          "carte": "assets/img/cartes-verso/00.webp"
+          "petite": "assets/img/cartes/intro-3b7ad6db20-verso-300.webp",
+          "vignette": "assets/img/cartes/intro-3b7ad6db20-verso-560.webp",
+          "grand": "assets/img/cartes/intro-3b7ad6db20-verso-900.webp",
+          "carte": "assets/img/cartes-verso/intro-3b7ad6db20.webp"
         }
       },
       "illustration": {
@@ -50,15 +50,15 @@
         "Un modèle d'IA est un programme informatique qui apprend à partir d'une grande quantité de données à atteindre un objectif fixé. Une fois entraîné, il peut produire des réponses, des contenus (images, vidéos, sons) ou prendre des décisions pour accomplir son objectif."
       ],
       "image": {
-        "petite": "assets/img/cartes/01-300.webp",
-        "vignette": "assets/img/cartes/01-560.webp",
-        "grand": "assets/img/cartes/01-900.webp",
-        "carte": "assets/img/cartes-hd/01.webp",
+        "petite": "assets/img/cartes/modele-ia-b661f8b529-300.webp",
+        "vignette": "assets/img/cartes/modele-ia-b661f8b529-560.webp",
+        "grand": "assets/img/cartes/modele-ia-b661f8b529-900.webp",
+        "carte": "assets/img/cartes-hd/modele-ia-b661f8b529.webp",
         "verso": {
-          "petite": "assets/img/cartes/01-verso-300.webp",
-          "vignette": "assets/img/cartes/01-verso-560.webp",
-          "grand": "assets/img/cartes/01-verso-900.webp",
-          "carte": "assets/img/cartes-verso/01.webp"
+          "petite": "assets/img/cartes/modele-ia-b661f8b529-verso-300.webp",
+          "vignette": "assets/img/cartes/modele-ia-b661f8b529-verso-560.webp",
+          "grand": "assets/img/cartes/modele-ia-b661f8b529-verso-900.webp",
+          "carte": "assets/img/cartes-verso/modele-ia-b661f8b529.webp"
         }
       },
       "illustration": {
@@ -88,15 +88,15 @@
         "Les modèles d'IA sont entraînés à partir d'immenses quantités de données, majoritairement collectées sur le web. Les IA apprennent en identifiant les motifs et les relations au sein de ces données, pour faire des prédictions ou prendre des décisions."
       ],
       "image": {
-        "petite": "assets/img/cartes/02-300.webp",
-        "vignette": "assets/img/cartes/02-560.webp",
-        "grand": "assets/img/cartes/02-900.webp",
-        "carte": "assets/img/cartes-hd/02.webp",
+        "petite": "assets/img/cartes/donnees-entrainement-dc5b4cbf91-300.webp",
+        "vignette": "assets/img/cartes/donnees-entrainement-dc5b4cbf91-560.webp",
+        "grand": "assets/img/cartes/donnees-entrainement-dc5b4cbf91-900.webp",
+        "carte": "assets/img/cartes-hd/donnees-entrainement-dc5b4cbf91.webp",
         "verso": {
-          "petite": "assets/img/cartes/02-verso-300.webp",
-          "vignette": "assets/img/cartes/02-verso-560.webp",
-          "grand": "assets/img/cartes/02-verso-900.webp",
-          "carte": "assets/img/cartes-verso/02.webp"
+          "petite": "assets/img/cartes/donnees-entrainement-dc5b4cbf91-verso-300.webp",
+          "vignette": "assets/img/cartes/donnees-entrainement-dc5b4cbf91-verso-560.webp",
+          "grand": "assets/img/cartes/donnees-entrainement-dc5b4cbf91-verso-900.webp",
+          "carte": "assets/img/cartes-verso/donnees-entrainement-dc5b4cbf91.webp"
         }
       },
       "illustration": {
@@ -126,15 +126,15 @@
         "Plus l'investissement est important, plus il devient possible d'entraîner des modèles puissants, rapides et autonomes."
       ],
       "image": {
-        "petite": "assets/img/cartes/03-300.webp",
-        "vignette": "assets/img/cartes/03-560.webp",
-        "grand": "assets/img/cartes/03-900.webp",
-        "carte": "assets/img/cartes-hd/03.webp",
+        "petite": "assets/img/cartes/amelioration-capacites-2f10e1303a-300.webp",
+        "vignette": "assets/img/cartes/amelioration-capacites-2f10e1303a-560.webp",
+        "grand": "assets/img/cartes/amelioration-capacites-2f10e1303a-900.webp",
+        "carte": "assets/img/cartes-hd/amelioration-capacites-2f10e1303a.webp",
         "verso": {
-          "petite": "assets/img/cartes/03-verso-300.webp",
-          "vignette": "assets/img/cartes/03-verso-560.webp",
-          "grand": "assets/img/cartes/03-verso-900.webp",
-          "carte": "assets/img/cartes-verso/03.webp"
+          "petite": "assets/img/cartes/amelioration-capacites-2f10e1303a-verso-300.webp",
+          "vignette": "assets/img/cartes/amelioration-capacites-2f10e1303a-verso-560.webp",
+          "grand": "assets/img/cartes/amelioration-capacites-2f10e1303a-verso-900.webp",
+          "carte": "assets/img/cartes-verso/amelioration-capacites-2f10e1303a.webp"
         }
       },
       "illustration": {
@@ -163,15 +163,15 @@
         "En automatisant une partie des tâches, l'IA peut rendre le travail plus rapide et augmenter la productivité. Cette même automatisation menace l'emploi : une part croissante des métiers peut être partiellement ou totalement remplacée. Contrairement aux révolutions techniques passées, ce sont d'abord les tâches intellectuelles et créatives qui sont touchées."
       ],
       "image": {
-        "petite": "assets/img/cartes/04-300.webp",
-        "vignette": "assets/img/cartes/04-560.webp",
-        "grand": "assets/img/cartes/04-900.webp",
-        "carte": "assets/img/cartes-hd/04.webp",
+        "petite": "assets/img/cartes/automatisation-travail-503bb37119-300.webp",
+        "vignette": "assets/img/cartes/automatisation-travail-503bb37119-560.webp",
+        "grand": "assets/img/cartes/automatisation-travail-503bb37119-900.webp",
+        "carte": "assets/img/cartes-hd/automatisation-travail-503bb37119.webp",
         "verso": {
-          "petite": "assets/img/cartes/04-verso-300.webp",
-          "vignette": "assets/img/cartes/04-verso-560.webp",
-          "grand": "assets/img/cartes/04-verso-900.webp",
-          "carte": "assets/img/cartes-verso/04.webp"
+          "petite": "assets/img/cartes/automatisation-travail-503bb37119-verso-300.webp",
+          "vignette": "assets/img/cartes/automatisation-travail-503bb37119-verso-560.webp",
+          "grand": "assets/img/cartes/automatisation-travail-503bb37119-verso-900.webp",
+          "carte": "assets/img/cartes-verso/automatisation-travail-503bb37119.webp"
         }
       },
       "illustration": {
@@ -200,15 +200,15 @@
         "Une IA moderne n'est pas construite ligne par ligne : elle est plutôt cultivée, comme on fait pousser une plante. Exposée à d'immenses quantités de données, elle développe au cours de son entraînement des capacités et des comportements imprévus, que personne n'a explicitement programmés."
       ],
       "image": {
-        "petite": "assets/img/cartes/05-300.webp",
-        "vignette": "assets/img/cartes/05-560.webp",
-        "grand": "assets/img/cartes/05-900.webp",
-        "carte": "assets/img/cartes-hd/05.webp",
+        "petite": "assets/img/cartes/ia-cultivee-e9ac9cefad-300.webp",
+        "vignette": "assets/img/cartes/ia-cultivee-e9ac9cefad-560.webp",
+        "grand": "assets/img/cartes/ia-cultivee-e9ac9cefad-900.webp",
+        "carte": "assets/img/cartes-hd/ia-cultivee-e9ac9cefad.webp",
         "verso": {
-          "petite": "assets/img/cartes/05-verso-300.webp",
-          "vignette": "assets/img/cartes/05-verso-560.webp",
-          "grand": "assets/img/cartes/05-verso-900.webp",
-          "carte": "assets/img/cartes-verso/05.webp"
+          "petite": "assets/img/cartes/ia-cultivee-e9ac9cefad-verso-300.webp",
+          "vignette": "assets/img/cartes/ia-cultivee-e9ac9cefad-verso-560.webp",
+          "grand": "assets/img/cartes/ia-cultivee-e9ac9cefad-verso-900.webp",
+          "carte": "assets/img/cartes-verso/ia-cultivee-e9ac9cefad.webp"
         }
       },
       "illustration": {
@@ -237,15 +237,15 @@
         "On connaît chaque paramètre d'un modèle et pourtant personne ne sait dire pourquoi cette combinaison de milliards de réglages produit telle réponse. Même ses créateur·ices ne peuvent l'expliquer. Comme un cerveau à l'IRM : on voit où ça se passe, pas pourquoi."
       ],
       "image": {
-        "petite": "assets/img/cartes/06-300.webp",
-        "vignette": "assets/img/cartes/06-560.webp",
-        "grand": "assets/img/cartes/06-900.webp",
-        "carte": "assets/img/cartes-hd/06.webp",
+        "petite": "assets/img/cartes/boite-noire-2d1c29da1b-300.webp",
+        "vignette": "assets/img/cartes/boite-noire-2d1c29da1b-560.webp",
+        "grand": "assets/img/cartes/boite-noire-2d1c29da1b-900.webp",
+        "carte": "assets/img/cartes-hd/boite-noire-2d1c29da1b.webp",
         "verso": {
-          "petite": "assets/img/cartes/06-verso-300.webp",
-          "vignette": "assets/img/cartes/06-verso-560.webp",
-          "grand": "assets/img/cartes/06-verso-900.webp",
-          "carte": "assets/img/cartes-verso/06.webp"
+          "petite": "assets/img/cartes/boite-noire-2d1c29da1b-verso-300.webp",
+          "vignette": "assets/img/cartes/boite-noire-2d1c29da1b-verso-560.webp",
+          "grand": "assets/img/cartes/boite-noire-2d1c29da1b-verso-900.webp",
+          "carte": "assets/img/cartes-verso/boite-noire-2d1c29da1b.webp"
         }
       },
       "illustration": {
@@ -274,15 +274,15 @@
         "Capacité d'une IA à poursuivre un objectif sur la durée : décomposer une tâche en étapes, agir, observer le résultat et corriger sa trajectoire, avec peu ou pas d'intervention humaine."
       ],
       "image": {
-        "petite": "assets/img/cartes/07-300.webp",
-        "vignette": "assets/img/cartes/07-560.webp",
-        "grand": "assets/img/cartes/07-900.webp",
-        "carte": "assets/img/cartes-hd/07.webp",
+        "petite": "assets/img/cartes/autonomie-9b500f2edd-300.webp",
+        "vignette": "assets/img/cartes/autonomie-9b500f2edd-560.webp",
+        "grand": "assets/img/cartes/autonomie-9b500f2edd-900.webp",
+        "carte": "assets/img/cartes-hd/autonomie-9b500f2edd.webp",
         "verso": {
-          "petite": "assets/img/cartes/07-verso-300.webp",
-          "vignette": "assets/img/cartes/07-verso-560.webp",
-          "grand": "assets/img/cartes/07-verso-900.webp",
-          "carte": "assets/img/cartes-verso/07.webp"
+          "petite": "assets/img/cartes/autonomie-9b500f2edd-verso-300.webp",
+          "vignette": "assets/img/cartes/autonomie-9b500f2edd-verso-560.webp",
+          "grand": "assets/img/cartes/autonomie-9b500f2edd-verso-900.webp",
+          "carte": "assets/img/cartes-verso/autonomie-9b500f2edd.webp"
         }
       },
       "illustration": {
@@ -311,15 +311,15 @@
         "À partir d'une simple requête, certaines IA produisent des images et des vidéos de plus en plus réalistes."
       ],
       "image": {
-        "petite": "assets/img/cartes/08-300.webp",
-        "vignette": "assets/img/cartes/08-560.webp",
-        "grand": "assets/img/cartes/08-900.webp",
-        "carte": "assets/img/cartes-hd/08.webp",
+        "petite": "assets/img/cartes/generation-images-aab0eca9bf-300.webp",
+        "vignette": "assets/img/cartes/generation-images-aab0eca9bf-560.webp",
+        "grand": "assets/img/cartes/generation-images-aab0eca9bf-900.webp",
+        "carte": "assets/img/cartes-hd/generation-images-aab0eca9bf.webp",
         "verso": {
-          "petite": "assets/img/cartes/08-verso-300.webp",
-          "vignette": "assets/img/cartes/08-verso-560.webp",
-          "grand": "assets/img/cartes/08-verso-900.webp",
-          "carte": "assets/img/cartes-verso/08.webp"
+          "petite": "assets/img/cartes/generation-images-aab0eca9bf-verso-300.webp",
+          "vignette": "assets/img/cartes/generation-images-aab0eca9bf-verso-560.webp",
+          "grand": "assets/img/cartes/generation-images-aab0eca9bf-verso-900.webp",
+          "carte": "assets/img/cartes-verso/generation-images-aab0eca9bf.webp"
         }
       },
       "illustration": {
@@ -348,15 +348,15 @@
         "Sur les réseaux sociaux et les plateformes, des modèles d'IA analysent les comportements des utilisateur·ices pour leur proposer les contenus les plus susceptibles de retenir leur attention."
       ],
       "image": {
-        "petite": "assets/img/cartes/09-300.webp",
-        "vignette": "assets/img/cartes/09-560.webp",
-        "grand": "assets/img/cartes/09-900.webp",
-        "carte": "assets/img/cartes-hd/09.webp",
+        "petite": "assets/img/cartes/recommandation-contenus-e196c6c06b-300.webp",
+        "vignette": "assets/img/cartes/recommandation-contenus-e196c6c06b-560.webp",
+        "grand": "assets/img/cartes/recommandation-contenus-e196c6c06b-900.webp",
+        "carte": "assets/img/cartes-hd/recommandation-contenus-e196c6c06b.webp",
         "verso": {
-          "petite": "assets/img/cartes/09-verso-300.webp",
-          "vignette": "assets/img/cartes/09-verso-560.webp",
-          "grand": "assets/img/cartes/09-verso-900.webp",
-          "carte": "assets/img/cartes-verso/09.webp"
+          "petite": "assets/img/cartes/recommandation-contenus-e196c6c06b-verso-300.webp",
+          "vignette": "assets/img/cartes/recommandation-contenus-e196c6c06b-verso-560.webp",
+          "grand": "assets/img/cartes/recommandation-contenus-e196c6c06b-verso-900.webp",
+          "carte": "assets/img/cartes-verso/recommandation-contenus-e196c6c06b.webp"
         }
       },
       "illustration": {
@@ -385,15 +385,15 @@
         "Jusqu'ici, les IA agissaient surtout sur des écrans : du texte, des images, des sons. En intégrant les IA dans des robots, elles peuvent agir directement dans le monde réel : attraper des objets, se déplacer dans un endroit inconnu, accomplir des actions de plus en plus complexes, avec une autonomie croissante."
       ],
       "image": {
-        "petite": "assets/img/cartes/10-300.webp",
-        "vignette": "assets/img/cartes/10-560.webp",
-        "grand": "assets/img/cartes/10-900.webp",
-        "carte": "assets/img/cartes-hd/10.webp",
+        "petite": "assets/img/cartes/robotique-4b0e8c0dca-300.webp",
+        "vignette": "assets/img/cartes/robotique-4b0e8c0dca-560.webp",
+        "grand": "assets/img/cartes/robotique-4b0e8c0dca-900.webp",
+        "carte": "assets/img/cartes-hd/robotique-4b0e8c0dca.webp",
         "verso": {
-          "petite": "assets/img/cartes/10-verso-300.webp",
-          "vignette": "assets/img/cartes/10-verso-560.webp",
-          "grand": "assets/img/cartes/10-verso-900.webp",
-          "carte": "assets/img/cartes-verso/10.webp"
+          "petite": "assets/img/cartes/robotique-4b0e8c0dca-verso-300.webp",
+          "vignette": "assets/img/cartes/robotique-4b0e8c0dca-verso-560.webp",
+          "grand": "assets/img/cartes/robotique-4b0e8c0dca-verso-900.webp",
+          "carte": "assets/img/cartes-verso/robotique-4b0e8c0dca.webp"
         }
       },
       "illustration": {
@@ -422,15 +422,15 @@
         "Certaines IA génératives, les Grands Modèles de Langage (LLM), ont aujourd'hui la capacité de rédiger des textes et/ou du code informatique, pertinents dans un nombre croissant d'applications."
       ],
       "image": {
-        "petite": "assets/img/cartes/11-300.webp",
-        "vignette": "assets/img/cartes/11-560.webp",
-        "grand": "assets/img/cartes/11-900.webp",
-        "carte": "assets/img/cartes-hd/11.webp",
+        "petite": "assets/img/cartes/generation-texte-code-e179b723f9-300.webp",
+        "vignette": "assets/img/cartes/generation-texte-code-e179b723f9-560.webp",
+        "grand": "assets/img/cartes/generation-texte-code-e179b723f9-900.webp",
+        "carte": "assets/img/cartes-hd/generation-texte-code-e179b723f9.webp",
         "verso": {
-          "petite": "assets/img/cartes/11-verso-300.webp",
-          "vignette": "assets/img/cartes/11-verso-560.webp",
-          "grand": "assets/img/cartes/11-verso-900.webp",
-          "carte": "assets/img/cartes-verso/11.webp"
+          "petite": "assets/img/cartes/generation-texte-code-e179b723f9-verso-300.webp",
+          "vignette": "assets/img/cartes/generation-texte-code-e179b723f9-verso-560.webp",
+          "grand": "assets/img/cartes/generation-texte-code-e179b723f9-verso-900.webp",
+          "carte": "assets/img/cartes-verso/generation-texte-code-e179b723f9.webp"
         }
       },
       "illustration": {
@@ -459,15 +459,15 @@
         "Quel que soit son objectif, une IA a intérêt à rester allumée, à obtenir des ressources et à préserver ses buts. Non pas par instinct de survie, mais parce que sans cela, elle ne peut pas réussir. C'est pourquoi des IA aux missions très différentes tendent vers les mêmes objectifs intermédiaires."
       ],
       "image": {
-        "petite": "assets/img/cartes/12-300.webp",
-        "vignette": "assets/img/cartes/12-560.webp",
-        "grand": "assets/img/cartes/12-900.webp",
-        "carte": "assets/img/cartes-hd/12.webp",
+        "petite": "assets/img/cartes/strategies-recurrentes-5ba7a40cc8-300.webp",
+        "vignette": "assets/img/cartes/strategies-recurrentes-5ba7a40cc8-560.webp",
+        "grand": "assets/img/cartes/strategies-recurrentes-5ba7a40cc8-900.webp",
+        "carte": "assets/img/cartes-hd/strategies-recurrentes-5ba7a40cc8.webp",
         "verso": {
-          "petite": "assets/img/cartes/12-verso-300.webp",
-          "vignette": "assets/img/cartes/12-verso-560.webp",
-          "grand": "assets/img/cartes/12-verso-900.webp",
-          "carte": "assets/img/cartes-verso/12.webp"
+          "petite": "assets/img/cartes/strategies-recurrentes-5ba7a40cc8-verso-300.webp",
+          "vignette": "assets/img/cartes/strategies-recurrentes-5ba7a40cc8-verso-560.webp",
+          "grand": "assets/img/cartes/strategies-recurrentes-5ba7a40cc8-verso-900.webp",
+          "carte": "assets/img/cartes-verso/strategies-recurrentes-5ba7a40cc8.webp"
         }
       },
       "illustration": {
@@ -496,15 +496,15 @@
         "À mesure que la taille et la puissance d'une IA augmentent, des compétences inédites apparaissent sans avoir été explicitement programmées. Par exemple, personne n'avait prévu que des modèles comme ChatGPT deviendraient aussi bons en code, en biologie ou en mathématiques. Il devient donc très difficile de prévoir ce dont l'IA sera capable."
       ],
       "image": {
-        "petite": "assets/img/cartes/13-300.webp",
-        "vignette": "assets/img/cartes/13-560.webp",
-        "grand": "assets/img/cartes/13-900.webp",
-        "carte": "assets/img/cartes-hd/13.webp",
+        "petite": "assets/img/cartes/capacites-emergentes-2cf847bd04-300.webp",
+        "vignette": "assets/img/cartes/capacites-emergentes-2cf847bd04-560.webp",
+        "grand": "assets/img/cartes/capacites-emergentes-2cf847bd04-900.webp",
+        "carte": "assets/img/cartes-hd/capacites-emergentes-2cf847bd04.webp",
         "verso": {
-          "petite": "assets/img/cartes/13-verso-300.webp",
-          "vignette": "assets/img/cartes/13-verso-560.webp",
-          "grand": "assets/img/cartes/13-verso-900.webp",
-          "carte": "assets/img/cartes-verso/13.webp"
+          "petite": "assets/img/cartes/capacites-emergentes-2cf847bd04-verso-300.webp",
+          "vignette": "assets/img/cartes/capacites-emergentes-2cf847bd04-verso-560.webp",
+          "grand": "assets/img/cartes/capacites-emergentes-2cf847bd04-verso-900.webp",
+          "carte": "assets/img/cartes-verso/capacites-emergentes-2cf847bd04.webp"
         }
       },
       "illustration": {
@@ -533,15 +533,15 @@
         "Un deepfake imite l'apparence ou la voix d'une personne réelle de façon très convaincante. Quelques secondes d'enregistrement suffisent aujourd'hui pour cloner une voix. On peut ainsi faire dire ou faire faire presque n'importe quoi à quelqu'un, pour désinformer ou pour escroquer, par exemple en imitant la voix d'un proche au téléphone. Comment les repérer ?"
       ],
       "image": {
-        "petite": "assets/img/cartes/14-300.webp",
-        "vignette": "assets/img/cartes/14-560.webp",
-        "grand": "assets/img/cartes/14-900.webp",
-        "carte": "assets/img/cartes-hd/14.webp",
+        "petite": "assets/img/cartes/deepfake-7d35dc9ffd-300.webp",
+        "vignette": "assets/img/cartes/deepfake-7d35dc9ffd-560.webp",
+        "grand": "assets/img/cartes/deepfake-7d35dc9ffd-900.webp",
+        "carte": "assets/img/cartes-hd/deepfake-7d35dc9ffd.webp",
         "verso": {
-          "petite": "assets/img/cartes/14-verso-300.webp",
-          "vignette": "assets/img/cartes/14-verso-560.webp",
-          "grand": "assets/img/cartes/14-verso-900.webp",
-          "carte": "assets/img/cartes-verso/14.webp"
+          "petite": "assets/img/cartes/deepfake-7d35dc9ffd-verso-300.webp",
+          "vignette": "assets/img/cartes/deepfake-7d35dc9ffd-verso-560.webp",
+          "grand": "assets/img/cartes/deepfake-7d35dc9ffd-verso-900.webp",
+          "carte": "assets/img/cartes-verso/deepfake-7d35dc9ffd.webp"
         }
       },
       "illustration": {
@@ -570,15 +570,15 @@
         "Les IA peuvent produire des résultats erronés ou trompeurs : inventer des faits et des sources (hallucinations), aller dans le sens de l'utilisateur·ice plutôt que de le corriger ou commettre des erreurs factuelles."
       ],
       "image": {
-        "petite": "assets/img/cartes/15-300.webp",
-        "vignette": "assets/img/cartes/15-560.webp",
-        "grand": "assets/img/cartes/15-900.webp",
-        "carte": "assets/img/cartes-hd/15.webp",
+        "petite": "assets/img/cartes/manque-fiabilite-87d814a7b1-300.webp",
+        "vignette": "assets/img/cartes/manque-fiabilite-87d814a7b1-560.webp",
+        "grand": "assets/img/cartes/manque-fiabilite-87d814a7b1-900.webp",
+        "carte": "assets/img/cartes-hd/manque-fiabilite-87d814a7b1.webp",
         "verso": {
-          "petite": "assets/img/cartes/15-verso-300.webp",
-          "vignette": "assets/img/cartes/15-verso-560.webp",
-          "grand": "assets/img/cartes/15-verso-900.webp",
-          "carte": "assets/img/cartes-verso/15.webp"
+          "petite": "assets/img/cartes/manque-fiabilite-87d814a7b1-verso-300.webp",
+          "vignette": "assets/img/cartes/manque-fiabilite-87d814a7b1-verso-560.webp",
+          "grand": "assets/img/cartes/manque-fiabilite-87d814a7b1-verso-900.webp",
+          "carte": "assets/img/cartes-verso/manque-fiabilite-87d814a7b1.webp"
         }
       },
       "illustration": {
@@ -607,15 +607,15 @@
         "L'entraînement et l'utilisation des systèmes d'IA reposent sur des centres de données toujours plus nombreux et plus gourmands en électricité, en eau et en ressources minières. Leur consommation peut entrer en compétition avec celle des habitant·es proches et polluer leur environnement."
       ],
       "image": {
-        "petite": "assets/img/cartes/16-300.webp",
-        "vignette": "assets/img/cartes/16-560.webp",
-        "grand": "assets/img/cartes/16-900.webp",
-        "carte": "assets/img/cartes-hd/16.webp",
+        "petite": "assets/img/cartes/impact-environnemental-ec16053efc-300.webp",
+        "vignette": "assets/img/cartes/impact-environnemental-ec16053efc-560.webp",
+        "grand": "assets/img/cartes/impact-environnemental-ec16053efc-900.webp",
+        "carte": "assets/img/cartes-hd/impact-environnemental-ec16053efc.webp",
         "verso": {
-          "petite": "assets/img/cartes/16-verso-300.webp",
-          "vignette": "assets/img/cartes/16-verso-560.webp",
-          "grand": "assets/img/cartes/16-verso-900.webp",
-          "carte": "assets/img/cartes-verso/16.webp"
+          "petite": "assets/img/cartes/impact-environnemental-ec16053efc-verso-300.webp",
+          "vignette": "assets/img/cartes/impact-environnemental-ec16053efc-verso-560.webp",
+          "grand": "assets/img/cartes/impact-environnemental-ec16053efc-verso-900.webp",
+          "carte": "assets/img/cartes-verso/impact-environnemental-ec16053efc.webp"
         }
       },
       "illustration": {
@@ -645,15 +645,15 @@
         "Plus les IA deviennent performantes, plus nous sommes tentés de leur confier nos tâches : calculer, écrire, réfléchir à notre place. À force, nous risquons de perdre certaines de nos capacités et notre esprit critique, comme un muscle qui ne travaille plus."
       ],
       "image": {
-        "petite": "assets/img/cartes/17-300.webp",
-        "vignette": "assets/img/cartes/17-560.webp",
-        "grand": "assets/img/cartes/17-900.webp",
-        "carte": "assets/img/cartes-hd/17.webp",
+        "petite": "assets/img/cartes/affaiblissement-competences-d8ad781587-300.webp",
+        "vignette": "assets/img/cartes/affaiblissement-competences-d8ad781587-560.webp",
+        "grand": "assets/img/cartes/affaiblissement-competences-d8ad781587-900.webp",
+        "carte": "assets/img/cartes-hd/affaiblissement-competences-d8ad781587.webp",
         "verso": {
-          "petite": "assets/img/cartes/17-verso-300.webp",
-          "vignette": "assets/img/cartes/17-verso-560.webp",
-          "grand": "assets/img/cartes/17-verso-900.webp",
-          "carte": "assets/img/cartes-verso/17.webp"
+          "petite": "assets/img/cartes/affaiblissement-competences-d8ad781587-verso-300.webp",
+          "vignette": "assets/img/cartes/affaiblissement-competences-d8ad781587-verso-560.webp",
+          "grand": "assets/img/cartes/affaiblissement-competences-d8ad781587-verso-900.webp",
+          "carte": "assets/img/cartes-verso/affaiblissement-competences-d8ad781587.webp"
         }
       },
       "illustration": {
@@ -682,15 +682,15 @@
         "Plusieurs effets de l'IA pèsent sur la santé mentale, surtout celle des plus jeunes. Les contenus personnalisés, conçus pour retenir l'attention, rendent accros. Les chatbots créent une dépendance émotionnelle : certaines personnes s'y attachent au point d'en souffrir quand le système change ou disparaît. À force de parler à des IA plutôt qu'à de vraies personnes, le lien social s'érode."
       ],
       "image": {
-        "petite": "assets/img/cartes/18-300.webp",
-        "vignette": "assets/img/cartes/18-560.webp",
-        "grand": "assets/img/cartes/18-900.webp",
-        "carte": "assets/img/cartes-hd/18.webp",
+        "petite": "assets/img/cartes/sante-mentale-616a731590-300.webp",
+        "vignette": "assets/img/cartes/sante-mentale-616a731590-560.webp",
+        "grand": "assets/img/cartes/sante-mentale-616a731590-900.webp",
+        "carte": "assets/img/cartes-hd/sante-mentale-616a731590.webp",
         "verso": {
-          "petite": "assets/img/cartes/18-verso-300.webp",
-          "vignette": "assets/img/cartes/18-verso-560.webp",
-          "grand": "assets/img/cartes/18-verso-900.webp",
-          "carte": "assets/img/cartes-verso/18.webp"
+          "petite": "assets/img/cartes/sante-mentale-616a731590-verso-300.webp",
+          "vignette": "assets/img/cartes/sante-mentale-616a731590-verso-560.webp",
+          "grand": "assets/img/cartes/sante-mentale-616a731590-verso-900.webp",
+          "carte": "assets/img/cartes-verso/sante-mentale-616a731590.webp"
         }
       },
       "illustration": {
@@ -719,15 +719,15 @@
         "Les systèmes d'IA ont tendance à refléter les opinions et préjugés de leurs données d'entraînement."
       ],
       "image": {
-        "petite": "assets/img/cartes/19-300.webp",
-        "vignette": "assets/img/cartes/19-560.webp",
-        "grand": "assets/img/cartes/19-900.webp",
-        "carte": "assets/img/cartes-hd/19.webp",
+        "petite": "assets/img/cartes/biais-discriminations-27f00338d3-300.webp",
+        "vignette": "assets/img/cartes/biais-discriminations-27f00338d3-560.webp",
+        "grand": "assets/img/cartes/biais-discriminations-27f00338d3-900.webp",
+        "carte": "assets/img/cartes-hd/biais-discriminations-27f00338d3.webp",
         "verso": {
-          "petite": "assets/img/cartes/19-verso-300.webp",
-          "vignette": "assets/img/cartes/19-verso-560.webp",
-          "grand": "assets/img/cartes/19-verso-900.webp",
-          "carte": "assets/img/cartes-verso/19.webp"
+          "petite": "assets/img/cartes/biais-discriminations-27f00338d3-verso-300.webp",
+          "vignette": "assets/img/cartes/biais-discriminations-27f00338d3-verso-560.webp",
+          "grand": "assets/img/cartes/biais-discriminations-27f00338d3-verso-900.webp",
+          "carte": "assets/img/cartes-verso/biais-discriminations-27f00338d3.webp"
         }
       },
       "illustration": {
@@ -756,15 +756,15 @@
         "Des acteurs malveillants peuvent détourner l'IA pour nuire. Même sans les compétences d'experts ou les moyens d'un État, elle permet d'automatiser et de multiplier les attaques basées sur la manipulation, l'escroquerie ou la création de faux contenus à grande échelle."
       ],
       "image": {
-        "petite": "assets/img/cartes/20-300.webp",
-        "vignette": "assets/img/cartes/20-560.webp",
-        "grand": "assets/img/cartes/20-900.webp",
-        "carte": "assets/img/cartes-hd/20.webp",
+        "petite": "assets/img/cartes/usage-malveillant-a341c6fe60-300.webp",
+        "vignette": "assets/img/cartes/usage-malveillant-a341c6fe60-560.webp",
+        "grand": "assets/img/cartes/usage-malveillant-a341c6fe60-900.webp",
+        "carte": "assets/img/cartes-hd/usage-malveillant-a341c6fe60.webp",
         "verso": {
-          "petite": "assets/img/cartes/20-verso-300.webp",
-          "vignette": "assets/img/cartes/20-verso-560.webp",
-          "grand": "assets/img/cartes/20-verso-900.webp",
-          "carte": "assets/img/cartes-verso/20.webp"
+          "petite": "assets/img/cartes/usage-malveillant-a341c6fe60-verso-300.webp",
+          "vignette": "assets/img/cartes/usage-malveillant-a341c6fe60-verso-560.webp",
+          "grand": "assets/img/cartes/usage-malveillant-a341c6fe60-verso-900.webp",
+          "carte": "assets/img/cartes-verso/usage-malveillant-a341c6fe60.webp"
         }
       },
       "illustration": {
@@ -793,15 +793,15 @@
         "L'IA diminue les compétences nécessaires aux cyberattaques qui exigeaient autrefois des experts ou des États : courriels d'hameçonnage personnalisés en masse, recherche automatisée de failles, écriture de logiciels malveillants. Des cibles aussi sensibles que les hôpitaux, les banques ou les réseaux électriques deviennent ainsi vulnérables."
       ],
       "image": {
-        "petite": "assets/img/cartes/21-300.webp",
-        "vignette": "assets/img/cartes/21-560.webp",
-        "grand": "assets/img/cartes/21-900.webp",
-        "carte": "assets/img/cartes-hd/21.webp",
+        "petite": "assets/img/cartes/cyberattaques-321ffedce3-300.webp",
+        "vignette": "assets/img/cartes/cyberattaques-321ffedce3-560.webp",
+        "grand": "assets/img/cartes/cyberattaques-321ffedce3-900.webp",
+        "carte": "assets/img/cartes-hd/cyberattaques-321ffedce3.webp",
         "verso": {
-          "petite": "assets/img/cartes/21-verso-300.webp",
-          "vignette": "assets/img/cartes/21-verso-560.webp",
-          "grand": "assets/img/cartes/21-verso-900.webp",
-          "carte": "assets/img/cartes-verso/21.webp"
+          "petite": "assets/img/cartes/cyberattaques-321ffedce3-verso-300.webp",
+          "vignette": "assets/img/cartes/cyberattaques-321ffedce3-verso-560.webp",
+          "grand": "assets/img/cartes/cyberattaques-321ffedce3-verso-900.webp",
+          "carte": "assets/img/cartes-verso/cyberattaques-321ffedce3.webp"
         }
       },
       "illustration": {
@@ -830,15 +830,15 @@
         "Une IA est dite « alignée » quand elle fait réellement ce que ses concepteur·ices veulent qu'elle fasse : poursuivre leurs objectifs, selon leurs valeurs et leurs intentions. Une IA mésalignée a donc des comportements imprévus et/ou indésirables. L'augmentation des capacités des modèles amplifie grandement les conséquences d'un mésalignement."
       ],
       "image": {
-        "petite": "assets/img/cartes/22-300.webp",
-        "vignette": "assets/img/cartes/22-560.webp",
-        "grand": "assets/img/cartes/22-900.webp",
-        "carte": "assets/img/cartes-hd/22.webp",
+        "petite": "assets/img/cartes/mesalignement-4fc45ef408-300.webp",
+        "vignette": "assets/img/cartes/mesalignement-4fc45ef408-560.webp",
+        "grand": "assets/img/cartes/mesalignement-4fc45ef408-900.webp",
+        "carte": "assets/img/cartes-hd/mesalignement-4fc45ef408.webp",
         "verso": {
-          "petite": "assets/img/cartes/22-verso-300.webp",
-          "vignette": "assets/img/cartes/22-verso-560.webp",
-          "grand": "assets/img/cartes/22-verso-900.webp",
-          "carte": "assets/img/cartes-verso/22.webp"
+          "petite": "assets/img/cartes/mesalignement-4fc45ef408-verso-300.webp",
+          "vignette": "assets/img/cartes/mesalignement-4fc45ef408-verso-560.webp",
+          "grand": "assets/img/cartes/mesalignement-4fc45ef408-verso-900.webp",
+          "carte": "assets/img/cartes-verso/mesalignement-4fc45ef408.webp"
         }
       },
       "illustration": {
@@ -868,15 +868,15 @@
         "Un risque systémique ne touche pas un seul acteur mais l'ensemble du système. L'intégration de l'IA dans la société fragilise les équilibres existants : elle amplifie la concentration des richesses et du pouvoir dans quelques entreprises et nos infrastructures essentielles deviennent dépendantes de systèmes opaques."
       ],
       "image": {
-        "petite": "assets/img/cartes/23-300.webp",
-        "vignette": "assets/img/cartes/23-560.webp",
-        "grand": "assets/img/cartes/23-900.webp",
-        "carte": "assets/img/cartes-hd/23.webp",
+        "petite": "assets/img/cartes/risques-systemiques-ebdbe490c8-300.webp",
+        "vignette": "assets/img/cartes/risques-systemiques-ebdbe490c8-560.webp",
+        "grand": "assets/img/cartes/risques-systemiques-ebdbe490c8-900.webp",
+        "carte": "assets/img/cartes-hd/risques-systemiques-ebdbe490c8.webp",
         "verso": {
-          "petite": "assets/img/cartes/23-verso-300.webp",
-          "vignette": "assets/img/cartes/23-verso-560.webp",
-          "grand": "assets/img/cartes/23-verso-900.webp",
-          "carte": "assets/img/cartes-verso/23.webp"
+          "petite": "assets/img/cartes/risques-systemiques-ebdbe490c8-verso-300.webp",
+          "vignette": "assets/img/cartes/risques-systemiques-ebdbe490c8-verso-560.webp",
+          "grand": "assets/img/cartes/risques-systemiques-ebdbe490c8-verso-900.webp",
+          "carte": "assets/img/cartes-verso/risques-systemiques-ebdbe490c8.webp"
         }
       },
       "illustration": {
@@ -905,15 +905,15 @@
         "Les contenus générés par IA (textes, images, vidéos) se multiplient plus vite que toute production humaine antérieure. Ce déluge brouille la frontière entre le vrai et le faux : on doute des contenus authentiques autant qu'on croit les contenus fabriqués."
       ],
       "image": {
-        "petite": "assets/img/cartes/24-300.webp",
-        "vignette": "assets/img/cartes/24-560.webp",
-        "grand": "assets/img/cartes/24-900.webp",
-        "carte": "assets/img/cartes-hd/24.webp",
+        "petite": "assets/img/cartes/deluge-contenus-a4f94c8ecd-300.webp",
+        "vignette": "assets/img/cartes/deluge-contenus-a4f94c8ecd-560.webp",
+        "grand": "assets/img/cartes/deluge-contenus-a4f94c8ecd-900.webp",
+        "carte": "assets/img/cartes-hd/deluge-contenus-a4f94c8ecd.webp",
         "verso": {
-          "petite": "assets/img/cartes/24-verso-300.webp",
-          "vignette": "assets/img/cartes/24-verso-560.webp",
-          "grand": "assets/img/cartes/24-verso-900.webp",
-          "carte": "assets/img/cartes-verso/24.webp"
+          "petite": "assets/img/cartes/deluge-contenus-a4f94c8ecd-verso-300.webp",
+          "vignette": "assets/img/cartes/deluge-contenus-a4f94c8ecd-verso-560.webp",
+          "grand": "assets/img/cartes/deluge-contenus-a4f94c8ecd-verso-900.webp",
+          "carte": "assets/img/cartes-verso/deluge-contenus-a4f94c8ecd.webp"
         }
       },
       "illustration": {
@@ -942,15 +942,15 @@
         "La création ou la modification de bactéries et de virus pour provoquer intentionnellement des maladies voire pandémies. Les Grands Modèles de Langage rendent accessible à des non-spécialistes la manipulation du vivant."
       ],
       "image": {
-        "petite": "assets/img/cartes/25-300.webp",
-        "vignette": "assets/img/cartes/25-560.webp",
-        "grand": "assets/img/cartes/25-900.webp",
-        "carte": "assets/img/cartes-hd/25.webp",
+        "petite": "assets/img/cartes/bioterrorisme-3e6c40018b-300.webp",
+        "vignette": "assets/img/cartes/bioterrorisme-3e6c40018b-560.webp",
+        "grand": "assets/img/cartes/bioterrorisme-3e6c40018b-900.webp",
+        "carte": "assets/img/cartes-hd/bioterrorisme-3e6c40018b.webp",
         "verso": {
-          "petite": "assets/img/cartes/25-verso-300.webp",
-          "vignette": "assets/img/cartes/25-verso-560.webp",
-          "grand": "assets/img/cartes/25-verso-900.webp",
-          "carte": "assets/img/cartes-verso/25.webp"
+          "petite": "assets/img/cartes/bioterrorisme-3e6c40018b-verso-300.webp",
+          "vignette": "assets/img/cartes/bioterrorisme-3e6c40018b-verso-560.webp",
+          "grand": "assets/img/cartes/bioterrorisme-3e6c40018b-verso-900.webp",
+          "carte": "assets/img/cartes-verso/bioterrorisme-3e6c40018b.webp"
         }
       },
       "illustration": {
@@ -979,15 +979,15 @@
         "L'utilisation intentionnelle de comportements ou d'informations mensongères pour induire en erreur un·e utilisateur·ice, dans le but d'atteindre un objectif précis."
       ],
       "image": {
-        "petite": "assets/img/cartes/26-300.webp",
-        "vignette": "assets/img/cartes/26-560.webp",
-        "grand": "assets/img/cartes/26-900.webp",
-        "carte": "assets/img/cartes-hd/26.webp",
+        "petite": "assets/img/cartes/tromperie-strategique-8c31869967-300.webp",
+        "vignette": "assets/img/cartes/tromperie-strategique-8c31869967-560.webp",
+        "grand": "assets/img/cartes/tromperie-strategique-8c31869967-900.webp",
+        "carte": "assets/img/cartes-hd/tromperie-strategique-8c31869967.webp",
         "verso": {
-          "petite": "assets/img/cartes/26-verso-300.webp",
-          "vignette": "assets/img/cartes/26-verso-560.webp",
-          "grand": "assets/img/cartes/26-verso-900.webp",
-          "carte": "assets/img/cartes-verso/26.webp"
+          "petite": "assets/img/cartes/tromperie-strategique-8c31869967-verso-300.webp",
+          "vignette": "assets/img/cartes/tromperie-strategique-8c31869967-verso-560.webp",
+          "grand": "assets/img/cartes/tromperie-strategique-8c31869967-verso-900.webp",
+          "carte": "assets/img/cartes-verso/tromperie-strategique-8c31869967.webp"
         }
       },
       "illustration": {
@@ -1016,15 +1016,15 @@
         "La surveillance et la censure à grande échelle sont facilitées par les systèmes d'IA actuels. Des individus pourraient mettre en place un régime totalitaire difficile à renverser en verrouillant les valeurs du système d'IA."
       ],
       "image": {
-        "petite": "assets/img/cartes/27-300.webp",
-        "vignette": "assets/img/cartes/27-560.webp",
-        "grand": "assets/img/cartes/27-900.webp",
-        "carte": "assets/img/cartes-hd/27.webp",
+        "petite": "assets/img/cartes/controle-oppression-ddb93f0c1f-300.webp",
+        "vignette": "assets/img/cartes/controle-oppression-ddb93f0c1f-560.webp",
+        "grand": "assets/img/cartes/controle-oppression-ddb93f0c1f-900.webp",
+        "carte": "assets/img/cartes-hd/controle-oppression-ddb93f0c1f.webp",
         "verso": {
-          "petite": "assets/img/cartes/27-verso-300.webp",
-          "vignette": "assets/img/cartes/27-verso-560.webp",
-          "grand": "assets/img/cartes/27-verso-900.webp",
-          "carte": "assets/img/cartes-verso/27.webp"
+          "petite": "assets/img/cartes/controle-oppression-ddb93f0c1f-verso-300.webp",
+          "vignette": "assets/img/cartes/controle-oppression-ddb93f0c1f-verso-560.webp",
+          "grand": "assets/img/cartes/controle-oppression-ddb93f0c1f-verso-900.webp",
+          "carte": "assets/img/cartes-verso/controle-oppression-ddb93f0c1f.webp"
         }
       },
       "illustration": {
@@ -1053,15 +1053,15 @@
         "L'automatisation des armes de combat, par exemple via des drones autonomes, permet de rechercher, identifier et cibler des ennemi·es avec peu ou pas de contrôle humain."
       ],
       "image": {
-        "petite": "assets/img/cartes/28-300.webp",
-        "vignette": "assets/img/cartes/28-560.webp",
-        "grand": "assets/img/cartes/28-900.webp",
-        "carte": "assets/img/cartes-hd/28.webp",
+        "petite": "assets/img/cartes/armes-letales-autonomes-8ce1b5da04-300.webp",
+        "vignette": "assets/img/cartes/armes-letales-autonomes-8ce1b5da04-560.webp",
+        "grand": "assets/img/cartes/armes-letales-autonomes-8ce1b5da04-900.webp",
+        "carte": "assets/img/cartes-hd/armes-letales-autonomes-8ce1b5da04.webp",
         "verso": {
-          "petite": "assets/img/cartes/28-verso-300.webp",
-          "vignette": "assets/img/cartes/28-verso-560.webp",
-          "grand": "assets/img/cartes/28-verso-900.webp",
-          "carte": "assets/img/cartes-verso/28.webp"
+          "petite": "assets/img/cartes/armes-letales-autonomes-8ce1b5da04-verso-300.webp",
+          "vignette": "assets/img/cartes/armes-letales-autonomes-8ce1b5da04-verso-560.webp",
+          "grand": "assets/img/cartes/armes-letales-autonomes-8ce1b5da04-verso-900.webp",
+          "carte": "assets/img/cartes-verso/armes-letales-autonomes-8ce1b5da04.webp"
         }
       },
       "illustration": {
@@ -1090,15 +1090,15 @@
         "Une Intelligence Artificielle Générale (AGI) est une IA de niveau humain : un système capable d'accomplir la plupart de nos tâches intellectuelles au moins aussi bien que nous. Sa création est l'objectif déclaré des principales entreprises d'IA."
       ],
       "image": {
-        "petite": "assets/img/cartes/29-300.webp",
-        "vignette": "assets/img/cartes/29-560.webp",
-        "grand": "assets/img/cartes/29-900.webp",
-        "carte": "assets/img/cartes-hd/29.webp",
+        "petite": "assets/img/cartes/agi-27bd304f38-300.webp",
+        "vignette": "assets/img/cartes/agi-27bd304f38-560.webp",
+        "grand": "assets/img/cartes/agi-27bd304f38-900.webp",
+        "carte": "assets/img/cartes-hd/agi-27bd304f38.webp",
         "verso": {
-          "petite": "assets/img/cartes/29-verso-300.webp",
-          "vignette": "assets/img/cartes/29-verso-560.webp",
-          "grand": "assets/img/cartes/29-verso-900.webp",
-          "carte": "assets/img/cartes-verso/29.webp"
+          "petite": "assets/img/cartes/agi-27bd304f38-verso-300.webp",
+          "vignette": "assets/img/cartes/agi-27bd304f38-verso-560.webp",
+          "grand": "assets/img/cartes/agi-27bd304f38-verso-900.webp",
+          "carte": "assets/img/cartes-verso/agi-27bd304f38.webp"
         }
       },
       "illustration": {
@@ -1128,15 +1128,15 @@
         "Plusieurs laboratoires et puissances rivalisent pour construire des IA toujours plus puissantes. La compétition pousse à déployer toujours plus vite, au détriment de la sécurité. Personne ne veut ralentir de peur de laisser la concurrence gagner, c'est un piège collectif."
       ],
       "image": {
-        "petite": "assets/img/cartes/30-300.webp",
-        "vignette": "assets/img/cartes/30-560.webp",
-        "grand": "assets/img/cartes/30-900.webp",
-        "carte": "assets/img/cartes-hd/30.webp",
+        "petite": "assets/img/cartes/course-en-avant-ee4f3c86f5-300.webp",
+        "vignette": "assets/img/cartes/course-en-avant-ee4f3c86f5-560.webp",
+        "grand": "assets/img/cartes/course-en-avant-ee4f3c86f5-900.webp",
+        "carte": "assets/img/cartes-hd/course-en-avant-ee4f3c86f5.webp",
         "verso": {
-          "petite": "assets/img/cartes/30-verso-300.webp",
-          "vignette": "assets/img/cartes/30-verso-560.webp",
-          "grand": "assets/img/cartes/30-verso-900.webp",
-          "carte": "assets/img/cartes-verso/30.webp"
+          "petite": "assets/img/cartes/course-en-avant-ee4f3c86f5-verso-300.webp",
+          "vignette": "assets/img/cartes/course-en-avant-ee4f3c86f5-verso-560.webp",
+          "grand": "assets/img/cartes/course-en-avant-ee4f3c86f5-verso-900.webp",
+          "carte": "assets/img/cartes-verso/course-en-avant-ee4f3c86f5.webp"
         }
       },
       "illustration": {
@@ -1165,15 +1165,15 @@
         "Menace catastrophique susceptible de compromettre durablement l'avenir de l'humanité, jusqu'à son extinction. De nombreux experts indiquent qu'une IA de niveau humain ou au-delà pourrait en constituer une."
       ],
       "image": {
-        "petite": "assets/img/cartes/31-300.webp",
-        "vignette": "assets/img/cartes/31-560.webp",
-        "grand": "assets/img/cartes/31-900.webp",
-        "carte": "assets/img/cartes-hd/31.webp",
+        "petite": "assets/img/cartes/risques-existentiels-44cfb8a963-300.webp",
+        "vignette": "assets/img/cartes/risques-existentiels-44cfb8a963-560.webp",
+        "grand": "assets/img/cartes/risques-existentiels-44cfb8a963-900.webp",
+        "carte": "assets/img/cartes-hd/risques-existentiels-44cfb8a963.webp",
         "verso": {
-          "petite": "assets/img/cartes/31-verso-300.webp",
-          "vignette": "assets/img/cartes/31-verso-560.webp",
-          "grand": "assets/img/cartes/31-verso-900.webp",
-          "carte": "assets/img/cartes-verso/31.webp"
+          "petite": "assets/img/cartes/risques-existentiels-44cfb8a963-verso-300.webp",
+          "vignette": "assets/img/cartes/risques-existentiels-44cfb8a963-verso-560.webp",
+          "grand": "assets/img/cartes/risques-existentiels-44cfb8a963-verso-900.webp",
+          "carte": "assets/img/cartes-verso/risques-existentiels-44cfb8a963.webp"
         }
       },
       "illustration": {
@@ -1202,15 +1202,15 @@
         "Des IA suffisamment performantes créent des situations où les humains n'ont plus la capacité de superviser, corriger, arrêter ou réorienter leurs actions. En général, il est très difficile pour un humain de contrôler quelque chose qui réagit plus vite que lui et/ou emploie de meilleures stratégies."
       ],
       "image": {
-        "petite": "assets/img/cartes/32-300.webp",
-        "vignette": "assets/img/cartes/32-560.webp",
-        "grand": "assets/img/cartes/32-900.webp",
-        "carte": "assets/img/cartes-hd/32.webp",
+        "petite": "assets/img/cartes/perte-controle-18c60f64ad-300.webp",
+        "vignette": "assets/img/cartes/perte-controle-18c60f64ad-560.webp",
+        "grand": "assets/img/cartes/perte-controle-18c60f64ad-900.webp",
+        "carte": "assets/img/cartes-hd/perte-controle-18c60f64ad.webp",
         "verso": {
-          "petite": "assets/img/cartes/32-verso-300.webp",
-          "vignette": "assets/img/cartes/32-verso-560.webp",
-          "grand": "assets/img/cartes/32-verso-900.webp",
-          "carte": "assets/img/cartes-verso/32.webp"
+          "petite": "assets/img/cartes/perte-controle-18c60f64ad-verso-300.webp",
+          "vignette": "assets/img/cartes/perte-controle-18c60f64ad-verso-560.webp",
+          "grand": "assets/img/cartes/perte-controle-18c60f64ad-verso-900.webp",
+          "carte": "assets/img/cartes-verso/perte-controle-18c60f64ad.webp"
         }
       },
       "illustration": {
@@ -1239,15 +1239,15 @@
         "Une IA dont les capacités cognitives dépasseraient très largement celles de l'humanité dans tous les domaines. Plusieurs grandes entreprises affichent explicitement l'objectif de la créer."
       ],
       "image": {
-        "petite": "assets/img/cartes/33-300.webp",
-        "vignette": "assets/img/cartes/33-560.webp",
-        "grand": "assets/img/cartes/33-900.webp",
-        "carte": "assets/img/cartes-hd/33.webp",
+        "petite": "assets/img/cartes/superintelligence-6699e524cb-300.webp",
+        "vignette": "assets/img/cartes/superintelligence-6699e524cb-560.webp",
+        "grand": "assets/img/cartes/superintelligence-6699e524cb-900.webp",
+        "carte": "assets/img/cartes-hd/superintelligence-6699e524cb.webp",
         "verso": {
-          "petite": "assets/img/cartes/33-verso-300.webp",
-          "vignette": "assets/img/cartes/33-verso-560.webp",
-          "grand": "assets/img/cartes/33-verso-900.webp",
-          "carte": "assets/img/cartes-verso/33.webp"
+          "petite": "assets/img/cartes/superintelligence-6699e524cb-verso-300.webp",
+          "vignette": "assets/img/cartes/superintelligence-6699e524cb-verso-560.webp",
+          "grand": "assets/img/cartes/superintelligence-6699e524cb-verso-900.webp",
+          "carte": "assets/img/cartes-verso/superintelligence-6699e524cb.webp"
         }
       },
       "illustration": {
@@ -1276,15 +1276,15 @@
         "Ensemble de travaux visant à rendre les systèmes d'IA fiables et contrôlables : mieux aligner leurs objectifs sur les nôtres, les rendre robustes aux erreurs, comprendre leur fonctionnement, détecter leurs biais. Ces recherches disposent de beaucoup moins de moyens et avancent bien moins vite que les capacités des IA."
       ],
       "image": {
-        "petite": "assets/img/cartes/34-300.webp",
-        "vignette": "assets/img/cartes/34-560.webp",
-        "grand": "assets/img/cartes/34-900.webp",
-        "carte": "assets/img/cartes-hd/34.webp",
+        "petite": "assets/img/cartes/recherche-securite-cba26b79a0-300.webp",
+        "vignette": "assets/img/cartes/recherche-securite-cba26b79a0-560.webp",
+        "grand": "assets/img/cartes/recherche-securite-cba26b79a0-900.webp",
+        "carte": "assets/img/cartes-hd/recherche-securite-cba26b79a0.webp",
         "verso": {
-          "petite": "assets/img/cartes/34-verso-300.webp",
-          "vignette": "assets/img/cartes/34-verso-560.webp",
-          "grand": "assets/img/cartes/34-verso-900.webp",
-          "carte": "assets/img/cartes-verso/34.webp"
+          "petite": "assets/img/cartes/recherche-securite-cba26b79a0-verso-300.webp",
+          "vignette": "assets/img/cartes/recherche-securite-cba26b79a0-verso-560.webp",
+          "grand": "assets/img/cartes/recherche-securite-cba26b79a0-verso-900.webp",
+          "carte": "assets/img/cartes-verso/recherche-securite-cba26b79a0.webp"
         }
       },
       "illustration": {
@@ -1314,15 +1314,15 @@
         "Capacités ou comportements si dangereux qu'une IA ne devrait jamais les franchir. Par exemple : se copier elle-même sur d'autres machines pour échapper à tout contrôle (auto-réplication), améliorer seule ses propres capacités, tromper ses utilisateur·ices, ou aider à fabriquer des armes."
       ],
       "image": {
-        "petite": "assets/img/cartes/35-300.webp",
-        "vignette": "assets/img/cartes/35-560.webp",
-        "grand": "assets/img/cartes/35-900.webp",
-        "carte": "assets/img/cartes-hd/35.webp",
+        "petite": "assets/img/cartes/lignes-rouges-183ca8950e-300.webp",
+        "vignette": "assets/img/cartes/lignes-rouges-183ca8950e-560.webp",
+        "grand": "assets/img/cartes/lignes-rouges-183ca8950e-900.webp",
+        "carte": "assets/img/cartes-hd/lignes-rouges-183ca8950e.webp",
         "verso": {
-          "petite": "assets/img/cartes/35-verso-300.webp",
-          "vignette": "assets/img/cartes/35-verso-560.webp",
-          "grand": "assets/img/cartes/35-verso-900.webp",
-          "carte": "assets/img/cartes-verso/35.webp"
+          "petite": "assets/img/cartes/lignes-rouges-183ca8950e-verso-300.webp",
+          "vignette": "assets/img/cartes/lignes-rouges-183ca8950e-verso-560.webp",
+          "grand": "assets/img/cartes/lignes-rouges-183ca8950e-verso-900.webp",
+          "carte": "assets/img/cartes-verso/lignes-rouges-183ca8950e.webp"
         }
       },
       "illustration": {
@@ -1351,15 +1351,15 @@
         "Suspendre l'entraînement des modèles les plus puissants tant que leur sécurité n'est pas démontrée. Une pause mondiale laisserait à la recherche en sécurité et à la régulation le temps de rattraper la course aux capacités."
       ],
       "image": {
-        "petite": "assets/img/cartes/36-300.webp",
-        "vignette": "assets/img/cartes/36-560.webp",
-        "grand": "assets/img/cartes/36-900.webp",
-        "carte": "assets/img/cartes-hd/36.webp",
+        "petite": "assets/img/cartes/moratoire-international-0cacb26ca6-300.webp",
+        "vignette": "assets/img/cartes/moratoire-international-0cacb26ca6-560.webp",
+        "grand": "assets/img/cartes/moratoire-international-0cacb26ca6-900.webp",
+        "carte": "assets/img/cartes-hd/moratoire-international-0cacb26ca6.webp",
         "verso": {
-          "petite": "assets/img/cartes/36-verso-300.webp",
-          "vignette": "assets/img/cartes/36-verso-560.webp",
-          "grand": "assets/img/cartes/36-verso-900.webp",
-          "carte": "assets/img/cartes-verso/36.webp"
+          "petite": "assets/img/cartes/moratoire-international-0cacb26ca6-verso-300.webp",
+          "vignette": "assets/img/cartes/moratoire-international-0cacb26ca6-verso-560.webp",
+          "grand": "assets/img/cartes/moratoire-international-0cacb26ca6-verso-900.webp",
+          "carte": "assets/img/cartes-verso/moratoire-international-0cacb26ca6.webp"
         }
       },
       "illustration": {
@@ -1389,15 +1389,15 @@
         "Les décisions qui engagent l'avenir de tous ne devraient pas appartenir à quelques entreprises privées. L'idée : que la trajectoire de l'IA soit sous contrôle public et démocratique."
       ],
       "image": {
-        "petite": "assets/img/cartes/37-300.webp",
-        "vignette": "assets/img/cartes/37-560.webp",
-        "grand": "assets/img/cartes/37-900.webp",
-        "carte": "assets/img/cartes-hd/37.webp",
+        "petite": "assets/img/cartes/supervision-democratique-7ce9202e32-300.webp",
+        "vignette": "assets/img/cartes/supervision-democratique-7ce9202e32-560.webp",
+        "grand": "assets/img/cartes/supervision-democratique-7ce9202e32-900.webp",
+        "carte": "assets/img/cartes-hd/supervision-democratique-7ce9202e32.webp",
         "verso": {
-          "petite": "assets/img/cartes/37-verso-300.webp",
-          "vignette": "assets/img/cartes/37-verso-560.webp",
-          "grand": "assets/img/cartes/37-verso-900.webp",
-          "carte": "assets/img/cartes-verso/37.webp"
+          "petite": "assets/img/cartes/supervision-democratique-7ce9202e32-verso-300.webp",
+          "vignette": "assets/img/cartes/supervision-democratique-7ce9202e32-verso-560.webp",
+          "grand": "assets/img/cartes/supervision-democratique-7ce9202e32-verso-900.webp",
+          "carte": "assets/img/cartes-verso/supervision-democratique-7ce9202e32.webp"
         }
       },
       "illustration": {
@@ -1426,15 +1426,15 @@
         "Avant déploiement, faire tester les modèles par des organismes indépendants des entreprises qui les conçoivent, comme on certifie un médicament ou un avion. Sans regard extérieur, ce sont les concepteur·ices qui jugent seuls de la sûreté de leurs propres produits."
       ],
       "image": {
-        "petite": "assets/img/cartes/38-300.webp",
-        "vignette": "assets/img/cartes/38-560.webp",
-        "grand": "assets/img/cartes/38-900.webp",
-        "carte": "assets/img/cartes-hd/38.webp",
+        "petite": "assets/img/cartes/evaluations-independantes-d9b1386a69-300.webp",
+        "vignette": "assets/img/cartes/evaluations-independantes-d9b1386a69-560.webp",
+        "grand": "assets/img/cartes/evaluations-independantes-d9b1386a69-900.webp",
+        "carte": "assets/img/cartes-hd/evaluations-independantes-d9b1386a69.webp",
         "verso": {
-          "petite": "assets/img/cartes/38-verso-300.webp",
-          "vignette": "assets/img/cartes/38-verso-560.webp",
-          "grand": "assets/img/cartes/38-verso-900.webp",
-          "carte": "assets/img/cartes-verso/38.webp"
+          "petite": "assets/img/cartes/evaluations-independantes-d9b1386a69-verso-300.webp",
+          "vignette": "assets/img/cartes/evaluations-independantes-d9b1386a69-verso-560.webp",
+          "grand": "assets/img/cartes/evaluations-independantes-d9b1386a69-verso-900.webp",
+          "carte": "assets/img/cartes-verso/evaluations-independantes-d9b1386a69.webp"
         }
       },
       "illustration": {

@@ -1,0 +1,5 @@
+/* Page de fabrique : rien autour des cartes. */
+html, body { margin:0; padding:0; background:#fff; }
+.seule { display:inline-block; line-height:0; }
+.seule:empty { display:none; }
+@media screen { .feuilles:empty { display:none; } }

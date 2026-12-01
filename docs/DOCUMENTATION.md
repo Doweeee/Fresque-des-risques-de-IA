@@ -142,10 +142,10 @@ Fonctions serverless Netlify (/.netlify/functions/*)
 │   └── tests/                # node --test
 │
 ├── scripts/
-│   ├── valider-cartes.mjs    # Valide cartes.json (39 entrées, 0..38, 1 intro)
-│   ├── generer-cartes-web.py # Génère les WebP des cartes depuis les PDF (ghostscript + Pillow)
-│   ├── generer-planche.py    # Planche d'impression A4 (pikepdf + compression)
-│   ├── generer-images.py     # Ancien générateur WebP (sources image, Pillow)
+│   ├── valider-cartes.mjs    # Valide cartes.json et gabarit.json (règles : serveur/src/jeu.js)
+│   ├── fabriquer-cartes.mjs  # PDF à imprimer + images des cartes, depuis le rendu de l'outil
+│   ├── maj-textes-cartes.mjs # Remet à jour les textes qui citent les cartes
+│   ├── fabriquer-illustrations.mjs # Versions web des illustrations
 │   └── audit-a11y.mjs        # Audit accessibilité (axe-core + Playwright)
 │
 ├── contenus/                 # Sources des cartes (PDF, illustrations) - non publié
@@ -389,28 +389,54 @@ Vérifié par `scripts/verifier-rendu-cartes.mjs` (navigateur, sous la CSP de
 production) et `scripts/fabriquer-illustrations.mjs --verifier` (dans
 `npm test`).
 
-### 6.2 Génération des visuels
+### 6.2 Fabrication du PDF et des images des cartes
 
-Les visuels web sont dérivés des cartes finales (PDF 2 pages recto/verso par
-carte, dans `contenus/cartes/`). Pour chaque carte on produit, en WebP :
+Tout sort du **même rendu que l'outil d'édition** (`carte-rendu.js`), piloté
+dans Chromium par `scripts/fabriquer-cartes.mjs` via la page interne
+`site/edition/fabrique/` :
 
-- recto/verso `560` et `900` px (`assets/img/cartes/`),
-- recto HD (`assets/img/cartes-hd/`),
-- verso HD (`assets/img/cartes-verso/`).
+- **le PDF à imprimer** `site/telechargements/fresque-des-risques-de-l-ia-cartes.pdf` :
+  planche A4 paysage, 4 cartes par feuille, versos en miroir pour le
+  recto-verso « bord long », marge de sécurité ; police embarquée ;
+  **6 Mo au plus**. Les illustrations y sont préparées depuis les originaux à
+  300 points par pouce pour la taille où elles s'impriment (zoom compris),
+  aplaties sur leur fond, en JPEG dont la qualité baisse par paliers
+  (82, 74, 66…) jusqu'à passer sous 6 Mo ;
+- **les images du site**, recto et verso de chaque carte : 300, 560 et 900 px
+  (`assets/img/cartes/`), haute définition 1 864 px (`assets/img/cartes-hd/`,
+  `assets/img/cartes-verso/`), en WebP. Leurs chemins sont écrits dans
+  `cartes.json` (`image`) : la galerie, la Fresque en ligne et l'espace
+  animateur·ices les y lisent. Les trois cartes de l'accueil (FR/EN) portent
+  `data-carte` / `data-face` et sont tenues à jour par le script, comme le
+  poids annoncé sur le bouton (« PDF · 5 Mo »).
 
-Rendu haute définition (DPI 320, qualité WebP 95) pour que le texte du verso
-reste net et sans halo sur les fonds noirs. Script :
-`scripts/generer-cartes-web.py` (ghostscript + Pillow, lit les PDF de
-`contenus/cartes/`). Le script historique `scripts/generer-images.py` (Pillow,
-sources image aplaties sur blanc) est conservé pour référence.
+**Incrémental et stable** : le nom d'une image porte l'empreinte de ce qui la
+dessine (champs de la carte, gabarit, code du rendu, police). Une carte
+inchangée garde ses fichiers ; une carte modifiée en reçoit de nouveaux (pas de
+cache périmé) ; les images orphelines sont effacées. L'empreinte du jeu à la
+dernière fabrication est dans `site/data/fabrication.json` (ne pas modifier).
+
+`scripts/maj-textes-cartes.mjs` remet à jour, avant la fabrication, les
+textes écrits à la main qui citent les cartes : cartes de chaque lot
+(minuteur, antisèche, guides FR/EN), numéros de la version courte du guide,
+nombre de cartes partout. Une phrase déjà juste n'est pas touchée ; le script
+peut être relancé sans effet.
+
+**Automatique pour les mises à jour de l'outil** : `.github/workflows/fabrication.yml`
+s'exécute sur chaque branche `edition/…` (et à la demande, onglet Actions) :
+textes, PDF et images, PDF des guides si besoin, `npm test`, puis un commit
+« Fabrication : PDF, images et textes des cartes » ajouté à la proposition, et
+la CI relancée sur ce commit. L'aperçu Netlify de la proposition montre donc le
+jeu tel qu'il sera publié, PDF compris. Pour les dépôts où l'outil pousse dans
+une fork dédiée, les Actions doivent y être activées.
+
+À la main : `node scripts/maj-textes-cartes.mjs && node scripts/fabriquer-cartes.mjs`
+(`--tout` pour tout refaire). La CI refuse un jeu dont la fabrication est
+périmée (`fabriquer-cartes.mjs --verifier`, dans `npm test`).
 
 ### 6.3 Téléchargements (`site/telechargements/`)
 
-- `fresque-des-risques-de-l-ia-cartes.pdf` : **planche d'impression** A4,
-  4 cartes par feuille, recto/verso en vis-à-vis pour une impression duplex
-  « bord long » (20 pages, ~6 Mo). Généré par `scripts/generer-planche.py`
-  (imposition pikepdf + compression JPEG q97). Une marge de sécurité entoure
-  la planche pour éviter le rognage haut/bas à l'impression « taille réelle ».
+- `fresque-des-risques-de-l-ia-cartes.pdf` : la planche d'impression ci-dessus.
 - `guide-animateur-fresque-des-risques-de-l-ia.pdf` : guide d'animation.
 
 Le bouton « Télécharger » de la navigation pointe directement sur le PDF des
@@ -1005,9 +1031,8 @@ node --test serveur/tests/ateliers.test.mjs
 node scripts/valider-cartes.mjs
 ```
 
-Régénérer les visuels web des cartes : `scripts/generer-cartes-web.py` ;
-la planche d'impression : `scripts/generer-planche.py`
-(dépend de Pillow ; le rendu depuis les PDF utilise ghostscript).
+Refaire le PDF et les images des cartes : `node scripts/maj-textes-cartes.mjs && node scripts/fabriquer-cartes.mjs`
+(Chromium via Playwright, et `sharp` ; voir section 6.2).
 
 ---
 
@@ -1205,7 +1230,7 @@ champ égal à la source disparaît, et une carte sans champ disparaît avec lui
 
 Le calque corrige le **texte**, jamais les images : les vraies cartes portent
 leur titre imprimé dessus et se refabriquent depuis le dépôt
-(`scripts/generer-planche-pdf.mjs`).
+(`scripts/fabriquer-cartes.mjs`).
 
 **Le plan de la fresque suit la même règle**, et pour la même raison inversée :
 rien d'imprimé n'en dépend, c'est une mise en page lue par le seul outil.
