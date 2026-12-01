@@ -99,3 +99,24 @@ test("le nombre de cartes annonce correspond au jeu", () => {
   assert.deepEqual(faux, [], `le jeu compte ${JOUABLES.length} cartes jouables (${CARTES.length} avec l'introduction) :\n  `
     + faux.join("\n  "));
 });
+
+/* LES COULEURS DES LOTS. La Fresque en ligne et la fresque de reference
+   avaient leur propre copie des couleurs ; elle n'a plus rien eu a voir avec
+   les cartes le jour ou celles-ci ont change de design. Tout passe maintenant
+   par assets/css/lots.css, tire de gabarit.json. */
+test("lots.css dit les couleurs de gabarit.json", () => {
+  const T = createRequire(import.meta.url)("../src/textes-cartes.js");
+  const gab = JSON.parse(lire("site/data/gabarit.json"));
+  assert.equal(lire(T.CHEMIN_CSS_LOTS), T.cssLots(gab),
+    "lots.css n'est plus a jour : node scripts/maj-textes-cartes.mjs");
+  assert.match(lire("site/en-ligne/session/session.css"), /@import url\("\.\.\/\.\.\/assets\/css\/lots\.css"\)/);
+  assert.match(lire("site/animateurs/animateurs.css"), /@import url\("\.\.\/assets\/css\/lots\.css"\)/);
+});
+
+test("aucune copie de l'ancienne palette des lots ne subsiste", () => {
+  // #E8811C (ancien lot 1) reste l'orange de la marque : on ne guette que 2 a 4.
+  const anciennes = /#2f7d4f|#3b6ea5|#8a4fb3/i;
+  for (const f of ["site/en-ligne/session/session.js", "site/animateurs/animateurs.js", "site/animateurs/animateurs.css"]) {
+    assert.ok(!anciennes.test(lire(f)), f + " contient encore une couleur de lot ecrite en dur");
+  }
+});

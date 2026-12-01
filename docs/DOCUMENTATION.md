@@ -313,6 +313,7 @@ images du site :
 | Fichier | Rôle |
 | --- | --- |
 | `site/data/gabarit.json` | Couleurs par lot et par rôle (bandeau, liseré, accent, texte, étiquette), tailles de texte. La carte d'introduction prend les couleurs du lot 1. |
+| `site/assets/css/lots.css` | Les couleurs des lots pour le reste du site (`--lot-1` à `--lot-5`, l'« accent » de chaque lot), **écrit par `scripts/maj-textes-cartes.mjs`** depuis `gabarit.json`. La Fresque en ligne (liseré des cartes, réserve, pool) et l'espace animateur·ices (fresque de référence, filtres, flèches « répond à », antisèche) les lisent : une couleur changée dans l'outil change partout. |
 | `site/assets/css/carte.css` | La carte A6 (148 × 105 mm), en millimètres. Police IBM Plex Sans hébergée (`assets/fonts/`, licence OFL). |
 | `site/assets/js/carte-rendu.js` | `CarteRendu` : recto, verso, ajustement du titre, alertes. |
 | `site/assets/js/planche.js` + `assets/css/planche.css` | `Planche` : imposition A4 (4 cartes par feuille, versos en miroir pour le recto-verso « bord long », marge de sécurité) ou A6 carte par carte. |

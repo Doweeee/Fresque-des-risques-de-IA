@@ -86,6 +86,14 @@ if (ancien && (ancien.total !== cartes.length || ancien.jouables !== jouables.le
   ecrire("site/data/fabrication.json", lire("site/data/fabrication.json"), JSON.stringify(fab, null, 2) + "\n");
 }
 
+// 4. Les couleurs des lots pour le reste du site (lots.css).
+{
+  const gab = JSON.parse(lire("site/data/gabarit.json"));
+  const cible = path.join(RACINE, T.CHEMIN_CSS_LOTS);
+  const avant = fs.existsSync(cible) ? lire(T.CHEMIN_CSS_LOTS) : "";
+  ecrire(T.CHEMIN_CSS_LOTS, avant, T.cssLots(gab));
+}
+
 console.log(modifies.size
   ? "✅ Textes mis a jour : " + [...modifies].map((p) => p.replace(/\\/g, "/")).join(", ")
   : "✅ Textes deja a jour.");

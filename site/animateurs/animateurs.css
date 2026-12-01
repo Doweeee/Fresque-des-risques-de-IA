@@ -1,6 +1,9 @@
 /* Espace animateur·ices : plateau de la fresque de référence et panneau de
    lecture. Reprend les jetons de site.css ; rien n'est redéfini en dur. */
 
+/* Les couleurs des lots, tirees de data/gabarit.json (voir lots.css). */
+@import url("../assets/css/lots.css");
+
 .wrap.etroit { max-width: var(--texte); }
 
 .avert {
@@ -54,11 +57,11 @@
 .liens .tete { fill: var(--gris-clair); }
 /* Les réponses du lot 5 : discontinu et coloré, parce qu'elles disent
    « répond à » et non « provoque ». */
-.liens g.reponse path { stroke: #c1444e; stroke-dasharray: 9 6; opacity: .75; }
-.liens g.reponse .tete { fill: #c1444e; opacity: .75; }
-.liens g.reponse.vif path { stroke: #c1444e; opacity: 1; stroke-width: 3.5; }
-.liens g.reponse.vif .tete { fill: #c1444e; opacity: 1; }
-.liens g.reponse text { fill: #c1444e; }
+.liens g.reponse path { stroke: var(--lot-5); stroke-dasharray: 9 6; opacity: .75; }
+.liens g.reponse .tete { fill: var(--lot-5); opacity: .75; }
+.liens g.reponse.vif path { stroke: var(--lot-5); opacity: 1; stroke-width: 3.5; }
+.liens g.reponse.vif .tete { fill: var(--lot-5); opacity: 1; }
+.liens g.reponse text { fill: var(--lot-5); }
 .liens text { fill: var(--gris); font-family: var(--f-ui); font-size: 13px; }
 .liens .halo { stroke: var(--bg); stroke-width: 6; paint-order: stroke; }
 /* Masqués par défaut : voir majLibelles() dans animateurs.js. */
@@ -378,11 +381,11 @@
   content: ""; position: absolute; left: 0; top: .6rem; bottom: .6rem; width: 4px; border-radius: 2px;
   background: var(--lot, var(--accent));
 }
-.as-table tr.as-lot[data-lot="1"] th { --lot: #E8811C; }
-.as-table tr.as-lot[data-lot="2"] th { --lot: #2f7d4f; }
-.as-table tr.as-lot[data-lot="3"] th { --lot: #3b6ea5; }
-.as-table tr.as-lot[data-lot="4"] th { --lot: #8a4fb3; }
-.as-table tr.as-lot[data-lot="5"] th { --lot: #c1444e; }
+.as-table tr.as-lot[data-lot="1"] th { --lot: var(--lot-1); }
+.as-table tr.as-lot[data-lot="2"] th { --lot: var(--lot-2); }
+.as-table tr.as-lot[data-lot="3"] th { --lot: var(--lot-3); }
+.as-table tr.as-lot[data-lot="4"] th { --lot: var(--lot-4); }
+.as-table tr.as-lot[data-lot="5"] th { --lot: var(--lot-5); }
 .as-dit { color: var(--ink-doux); font-style: italic; }
 .as-note { font-size: .88rem; margin-top: .8rem; }
 
@@ -588,7 +591,7 @@
 .cle-fleches span { display: inline-flex; align-items: center; gap: .45rem; }
 .cle-trait { width: 2.2rem; height: 0; border-top-width: 2px; border-top-style: solid; }
 .cle-cause { border-top-color: var(--gris-clair); }
-.cle-reponse { border-top-color: #c1444e; border-top-style: dashed; }
+.cle-reponse { border-top-color: var(--lot-5); border-top-style: dashed; }
 
 /* Le panneau est posé par-dessus la page : le plateau lui cède la place plutôt
    que de disparaître dessous. Sous 900 px le panneau occupe presque l'écran,
@@ -597,8 +600,8 @@
   .panneau-ouvert .plateau-cadre,
   .panneau-ouvert .grille-cartes { margin-right: var(--panneau-l); }
 }
-.panneau-liens .h-reponse { color: #c1444e; }
-.panneau-liens .l-reponse .vers-carte { color: #c1444e; }
+.panneau-liens .h-reponse { color: var(--lot-5); }
+.panneau-liens .l-reponse .vers-carte { color: var(--lot-5); }
 
 /* --- Accueil de l'espace : encart « Annoncer » et listes d'outils ---------- */
 /* L'encart passe en tete parce que c'est la seule action qui a une echeance :
