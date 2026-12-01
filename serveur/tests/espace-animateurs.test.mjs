@@ -225,7 +225,7 @@ test("les cartes portent leur titre, pas seulement une image", () => {
   // Sans titre sur la carte, la fresque vue de loin n'est qu'une mosaïque
   // d'images : il faut cliquer chaque carte pour savoir ce qu'elle dit.
   assert.match(js, /tit\.textContent = c\.titre/);
-  assert.match(js, /LOT_COULEUR/, "la couleur de lot doit distinguer les familles");
+  assert.match(js, /couleurLot\(c\.lot\)/, "la couleur de lot doit distinguer les familles");
 });
 
 /* QUATRE ONGLETS, PAS DAVANTAGE. L'espace en avait cinq et un sommaire :

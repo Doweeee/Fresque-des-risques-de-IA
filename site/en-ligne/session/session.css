@@ -1,6 +1,9 @@
 /* Compléments propres à la page session (lobby + panneau participants).
    Le reste du style vient de ../atelier/board.css. */
 
+/* Les couleurs des lots, tirees de data/gabarit.json (voir lots.css). */
+@import url("../../assets/css/lots.css");
+
 /* Lobby */
 .lobby{position:fixed;inset:0;display:grid;place-items:center;background:
   radial-gradient(900px 380px at 85% -8%, var(--accent-doux), transparent 60%),

@@ -44,4 +44,21 @@ function ecrire(liste, langue, premierMot) {
   return premierMot + " " + corps;
 }
 
-module.exports = { DESCRIPTIONS_DE_LOTS: DESCRIPTIONS_DE_LOTS, numeros: numeros, ecrire: ecrire };
+/* LES COULEURS DES LOTS POUR LE RESTE DU SITE (Fresque en ligne, fresque de
+   reference, antiseche) : site/assets/css/lots.css, tire de gabarit.json. Une
+   seule source : changer une couleur dans l'outil d'edition change aussi le
+   liseré des cartes sur le tableau. La couleur retenue est l'« accent » du
+   lot, celle de la pastille du numero sur la carte. */
+var CHEMIN_CSS_LOTS = "site/assets/css/lots.css";
+function cssLots(gabarit) {
+  var lignes = Object.keys(gabarit.lots).sort().map(function (k) {
+    return "  --lot-" + k + ": " + gabarit.lots[k].accent + ";";
+  });
+  return "/* ECRIT PAR scripts/maj-textes-cartes.mjs depuis site/data/gabarit.json\n"
+    + "   (couleur « accent » de chaque lot). Ne pas modifier a la main : changer\n"
+    + "   gabarit.json, ou les couleurs dans l'outil d'edition (/edition/). */\n"
+    + ":root {\n" + lignes.join("\n") + "\n}\n";
+}
+
+module.exports = { DESCRIPTIONS_DE_LOTS: DESCRIPTIONS_DE_LOTS, numeros: numeros, ecrire: ecrire,
+  CHEMIN_CSS_LOTS: CHEMIN_CSS_LOTS, cssLots: cssLots };
