@@ -841,21 +841,21 @@
           "carte": "assets/img/cartes-verso/mesalignement-4fc45ef408.webp"
         }
       },
-      "illustration": {
-        "source": "mesalignement.png",
-        "largeur": 1008,
-        "hauteur": 690,
-        "web": "assets/img/illustrations/mesalignement-4d05e45914.webp"
-      },
       "cadrage": {
         "mode": "sous-bandeau",
         "ajustement": "contain",
-        "echelle": 1,
+        "echelle": 1.05,
         "decalage": {
-          "x": 0,
+          "x": -16,
           "y": 0
         },
         "fond": "#FAF7F2"
+      },
+      "illustration": {
+        "source": "mesalignement.png",
+        "largeur": 2000,
+        "hauteur": 1200,
+        "web": "assets/img/illustrations/mesalignement-f9472a3c4b.webp"
       }
     },
     {
