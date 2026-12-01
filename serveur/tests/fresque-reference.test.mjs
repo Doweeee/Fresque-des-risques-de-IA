@@ -41,9 +41,16 @@ test("le fichier designe chaque carte et chaque fleche par un identifiant connu"
 const parN = new Map(CARTES.map((c) => [c.n, c]));
 const placees = new Set(cartes.map((c) => c.n));
 
-test("toutes les cartes jouables sont placees, et elles seules", () => {
+/* UNE CARTE AJOUTEE AU JEU par l'outil d'edition ne peut pas etre placee toute
+   seule : sa place est un choix. Elle est notee dans `aPlacer` en attendant
+   (serveur/src/jeu.js, ajusterReference). */
+const A_PLACER = new Set((REF.aPlacer || []).map((id) => I.numeroDeId(id, CARTES)));
+
+test("toutes les cartes jouables sont placees ou notees « a placer », et elles seules", () => {
   const jouables = CARTES.filter((c) => !c.intro).map((c) => c.n).sort((a, b) => a - b);
-  assert.deepEqual([...placees].sort((a, b) => a - b), jouables);
+  const vues = [...placees, ...A_PLACER].sort((a, b) => a - b);
+  assert.deepEqual(vues, jouables);
+  for (const n of A_PLACER) assert.ok(!placees.has(n), `la carte ${n} est placee ET notee a placer`);
   // La carte d'introduction (0) se pose en debut d'atelier, hors jeu : elle
   // n'a pas sa place dans la fresque de reference.
   assert.ok(!placees.has(0));

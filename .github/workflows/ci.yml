@@ -160,6 +160,12 @@ jobs:
       - name: Verifier le rendu des cartes et l'outil d'edition
         run: node scripts/verifier-rendu-cartes.mjs
 
+      # L'outil d'edition de bout en bout : renumeroter, changer de lot,
+      # recadrer a la souris, ajouter une carte et son image, revenir, envoyer.
+      # La vraie fonction d'envoi, branchee sur un faux GitHub en memoire.
+      - name: Verifier l'outil d'edition de bout en bout
+        run: node scripts/verifier-editeur.mjs
+
       # Les brouillons de cartes : un texte non relu ne doit pas fuiter, et
       # publier ne doit rien perdre du fichier d'origine.
       - name: Verifier les brouillons de cartes

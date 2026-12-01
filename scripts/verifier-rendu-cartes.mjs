@@ -34,6 +34,17 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; ch
 const CSP = /Content-Security-Policy = "([^"]+)"/.exec(fs.readFileSync(path.join(RACINE, "netlify.toml"), "utf8"))[1];
 const site = http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split("?")[0]);
+  /* L'outil demande un code a sa fonction : ce banc ne regarde que le rendu,
+     il repond « code bon, envoi non configure ». L'outil part alors des
+     fichiers du site. */
+  if (p === "/.netlify/functions/edition") {
+    res.writeHead(200, { "content-type": "application/json" });
+    return res.end(JSON.stringify({ ok: true, envoi: false }));
+  }
+  if (p === "/.netlify/functions/cartes-publiees") {
+    res.writeHead(200, { "content-type": "application/json" });
+    return res.end(JSON.stringify({ ok: true, cartes: [], fresque: null }));
+  }
   if (p.endsWith("/")) p += "index.html";
   fs.readFile(path.join(RACINE, "site", p), (e, d) => {
     if (e) { res.writeHead(404); res.end(); return; }
@@ -63,6 +74,8 @@ page.on("pageerror", (e) => erreurs.push(e.message));
 
 console.log("\n--- Les cartes ---");
 await page.goto(B + "/edition/");
+await page.fill("#code", "banc");
+await page.click("#form-code button[type=submit]");
 await page.waitForFunction(() => document.documentElement.dataset.alertes === "pretes", { timeout: 120000 });
 
 const bilan = await page.evaluate(() => ({
@@ -132,7 +145,7 @@ t("le fond d'illustration par defaut ne depend pas de la page", fonds.sans.illu 
 t("un fond choisi s'applique a l'illustration et a la carte", fonds.avec.illu === fonds.avec.carte && fonds.avec.illu !== "rgb(244, 242, 239)", JSON.stringify(fonds.avec));
 
 console.log("\n--- La vue d'ensemble ---");
-await page.click("#onglet-toutes");
+await page.click("#onglet-couleurs");
 const mur = await page.evaluate(() => {
   const b = [...document.querySelectorAll(".ed-mur-carte")];
   const r = b.map((x) => x.getBoundingClientRect());

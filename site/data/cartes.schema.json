@@ -13,7 +13,7 @@
       "maxItems": 100,
       "items": {
         "type": "object",
-        "required": ["n", "id", "intro", "lot", "titre", "verso", "image"],
+        "required": ["n", "id", "intro", "lot", "titre", "verso", "illustration", "cadrage"],
         "properties": {
           "n": { "description": "Numero imprime sur la carte. Il peut changer d'une version du jeu a l'autre.", "type": "integer", "minimum": 0, "maximum": 99 },
           "id": {
