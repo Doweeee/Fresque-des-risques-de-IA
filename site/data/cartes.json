@@ -9,19 +9,19 @@
       "lot": null,
       "titre": "Fresque des risques de l'IA",
       "verso": [
-        "La Fresque des risques de l'IA par Pause IA est un atelier collaboratif pour comprendre ensemble les enjeux de l'IA, sans prérequis technique.",
+        "Adaptée de la Fresque de la sécurité de l'IA du Centre pour la Sécurité de l'IA (CeSIA), elle-même inspirée de la Fresque du Climat, La Fresque des Risques de l'IA par Pause IA est un atelier collaboratif pour comprendre ensemble les enjeux de l'IA, sans prérequis technique.",
         "Les participant·es relient les cartes pour dresser une vue d'ensemble : comment l'IA fonctionne, ce qu'elle sait faire, ses impacts, ses risques et les solutions disponibles."
       ],
       "image": {
-        "petite": "assets/img/cartes/intro-3b7ad6db20-300.webp",
-        "vignette": "assets/img/cartes/intro-3b7ad6db20-560.webp",
-        "grand": "assets/img/cartes/intro-3b7ad6db20-900.webp",
-        "carte": "assets/img/cartes-hd/intro-3b7ad6db20.webp",
+        "petite": "assets/img/cartes/intro-2e4d238020-300.webp",
+        "vignette": "assets/img/cartes/intro-2e4d238020-560.webp",
+        "grand": "assets/img/cartes/intro-2e4d238020-900.webp",
+        "carte": "assets/img/cartes-hd/intro-2e4d238020.webp",
         "verso": {
-          "petite": "assets/img/cartes/intro-3b7ad6db20-verso-300.webp",
-          "vignette": "assets/img/cartes/intro-3b7ad6db20-verso-560.webp",
-          "grand": "assets/img/cartes/intro-3b7ad6db20-verso-900.webp",
-          "carte": "assets/img/cartes-verso/intro-3b7ad6db20.webp"
+          "petite": "assets/img/cartes/intro-2e4d238020-verso-300.webp",
+          "vignette": "assets/img/cartes/intro-2e4d238020-verso-560.webp",
+          "grand": "assets/img/cartes/intro-2e4d238020-verso-900.webp",
+          "carte": "assets/img/cartes-verso/intro-2e4d238020.webp"
         }
       },
       "illustration": {
@@ -31,8 +31,8 @@
         "web": "assets/img/illustrations/intro-ab06401288.webp"
       },
       "cadrage": {
-        "mode": "plein",
-        "ajustement": "cover",
+        "mode": "sous-bandeau",
+        "ajustement": "contain",
         "echelle": 1,
         "decalage": {
           "x": 0,
@@ -274,15 +274,15 @@
         "Capacité d'une IA à poursuivre un objectif sur la durée : décomposer une tâche en étapes, agir, observer le résultat et corriger sa trajectoire, avec peu ou pas d'intervention humaine."
       ],
       "image": {
-        "petite": "assets/img/cartes/autonomie-9b500f2edd-300.webp",
-        "vignette": "assets/img/cartes/autonomie-9b500f2edd-560.webp",
-        "grand": "assets/img/cartes/autonomie-9b500f2edd-900.webp",
-        "carte": "assets/img/cartes-hd/autonomie-9b500f2edd.webp",
+        "petite": "assets/img/cartes/autonomie-aad7b067ca-300.webp",
+        "vignette": "assets/img/cartes/autonomie-aad7b067ca-560.webp",
+        "grand": "assets/img/cartes/autonomie-aad7b067ca-900.webp",
+        "carte": "assets/img/cartes-hd/autonomie-aad7b067ca.webp",
         "verso": {
-          "petite": "assets/img/cartes/autonomie-9b500f2edd-verso-300.webp",
-          "vignette": "assets/img/cartes/autonomie-9b500f2edd-verso-560.webp",
-          "grand": "assets/img/cartes/autonomie-9b500f2edd-verso-900.webp",
-          "carte": "assets/img/cartes-verso/autonomie-9b500f2edd.webp"
+          "petite": "assets/img/cartes/autonomie-aad7b067ca-verso-300.webp",
+          "vignette": "assets/img/cartes/autonomie-aad7b067ca-verso-560.webp",
+          "grand": "assets/img/cartes/autonomie-aad7b067ca-verso-900.webp",
+          "carte": "assets/img/cartes-verso/autonomie-aad7b067ca.webp"
         }
       },
       "illustration": {
@@ -294,10 +294,10 @@
       "cadrage": {
         "mode": "sous-bandeau",
         "ajustement": "contain",
-        "echelle": 1,
+        "echelle": 2.4,
         "decalage": {
-          "x": 0,
-          "y": -7.1
+          "x": -0.2,
+          "y": 28.7
         }
       }
     },
@@ -311,15 +311,15 @@
         "À partir d'une simple requête, certaines IA produisent des images et des vidéos de plus en plus réalistes."
       ],
       "image": {
-        "petite": "assets/img/cartes/generation-images-aab0eca9bf-300.webp",
-        "vignette": "assets/img/cartes/generation-images-aab0eca9bf-560.webp",
-        "grand": "assets/img/cartes/generation-images-aab0eca9bf-900.webp",
-        "carte": "assets/img/cartes-hd/generation-images-aab0eca9bf.webp",
+        "petite": "assets/img/cartes/generation-images-7fd90a7624-300.webp",
+        "vignette": "assets/img/cartes/generation-images-7fd90a7624-560.webp",
+        "grand": "assets/img/cartes/generation-images-7fd90a7624-900.webp",
+        "carte": "assets/img/cartes-hd/generation-images-7fd90a7624.webp",
         "verso": {
-          "petite": "assets/img/cartes/generation-images-aab0eca9bf-verso-300.webp",
-          "vignette": "assets/img/cartes/generation-images-aab0eca9bf-verso-560.webp",
-          "grand": "assets/img/cartes/generation-images-aab0eca9bf-verso-900.webp",
-          "carte": "assets/img/cartes-verso/generation-images-aab0eca9bf.webp"
+          "petite": "assets/img/cartes/generation-images-7fd90a7624-verso-300.webp",
+          "vignette": "assets/img/cartes/generation-images-7fd90a7624-verso-560.webp",
+          "grand": "assets/img/cartes/generation-images-7fd90a7624-verso-900.webp",
+          "carte": "assets/img/cartes-verso/generation-images-7fd90a7624.webp"
         }
       },
       "illustration": {
@@ -329,12 +329,12 @@
         "web": "assets/img/illustrations/generation-images-931026819c.webp"
       },
       "cadrage": {
-        "mode": "sous-bandeau",
+        "mode": "plein",
         "ajustement": "contain",
-        "echelle": 1,
+        "echelle": 1.45,
         "decalage": {
           "x": 0,
-          "y": 0
+          "y": 40.5
         }
       }
     },
@@ -348,15 +348,15 @@
         "Sur les réseaux sociaux et les plateformes, des modèles d'IA analysent les comportements des utilisateur·ices pour leur proposer les contenus les plus susceptibles de retenir leur attention."
       ],
       "image": {
-        "petite": "assets/img/cartes/recommandation-contenus-e196c6c06b-300.webp",
-        "vignette": "assets/img/cartes/recommandation-contenus-e196c6c06b-560.webp",
-        "grand": "assets/img/cartes/recommandation-contenus-e196c6c06b-900.webp",
-        "carte": "assets/img/cartes-hd/recommandation-contenus-e196c6c06b.webp",
+        "petite": "assets/img/cartes/recommandation-contenus-44295aa412-300.webp",
+        "vignette": "assets/img/cartes/recommandation-contenus-44295aa412-560.webp",
+        "grand": "assets/img/cartes/recommandation-contenus-44295aa412-900.webp",
+        "carte": "assets/img/cartes-hd/recommandation-contenus-44295aa412.webp",
         "verso": {
-          "petite": "assets/img/cartes/recommandation-contenus-e196c6c06b-verso-300.webp",
-          "vignette": "assets/img/cartes/recommandation-contenus-e196c6c06b-verso-560.webp",
-          "grand": "assets/img/cartes/recommandation-contenus-e196c6c06b-verso-900.webp",
-          "carte": "assets/img/cartes-verso/recommandation-contenus-e196c6c06b.webp"
+          "petite": "assets/img/cartes/recommandation-contenus-44295aa412-verso-300.webp",
+          "vignette": "assets/img/cartes/recommandation-contenus-44295aa412-verso-560.webp",
+          "grand": "assets/img/cartes/recommandation-contenus-44295aa412-verso-900.webp",
+          "carte": "assets/img/cartes-verso/recommandation-contenus-44295aa412.webp"
         }
       },
       "illustration": {
@@ -368,10 +368,10 @@
       "cadrage": {
         "mode": "sous-bandeau",
         "ajustement": "contain",
-        "echelle": 0.75,
+        "echelle": 1.6,
         "decalage": {
           "x": 0,
-          "y": 0
+          "y": 18.5
         }
       }
     },
@@ -459,15 +459,15 @@
         "Quel que soit son objectif, une IA a intérêt à rester allumée, à obtenir des ressources et à préserver ses buts. Non pas par instinct de survie, mais parce que sans cela, elle ne peut pas réussir. C'est pourquoi des IA aux missions très différentes tendent vers les mêmes objectifs intermédiaires."
       ],
       "image": {
-        "petite": "assets/img/cartes/strategies-recurrentes-5ba7a40cc8-300.webp",
-        "vignette": "assets/img/cartes/strategies-recurrentes-5ba7a40cc8-560.webp",
-        "grand": "assets/img/cartes/strategies-recurrentes-5ba7a40cc8-900.webp",
-        "carte": "assets/img/cartes-hd/strategies-recurrentes-5ba7a40cc8.webp",
+        "petite": "assets/img/cartes/strategies-recurrentes-5369580610-300.webp",
+        "vignette": "assets/img/cartes/strategies-recurrentes-5369580610-560.webp",
+        "grand": "assets/img/cartes/strategies-recurrentes-5369580610-900.webp",
+        "carte": "assets/img/cartes-hd/strategies-recurrentes-5369580610.webp",
         "verso": {
-          "petite": "assets/img/cartes/strategies-recurrentes-5ba7a40cc8-verso-300.webp",
-          "vignette": "assets/img/cartes/strategies-recurrentes-5ba7a40cc8-verso-560.webp",
-          "grand": "assets/img/cartes/strategies-recurrentes-5ba7a40cc8-verso-900.webp",
-          "carte": "assets/img/cartes-verso/strategies-recurrentes-5ba7a40cc8.webp"
+          "petite": "assets/img/cartes/strategies-recurrentes-5369580610-verso-300.webp",
+          "vignette": "assets/img/cartes/strategies-recurrentes-5369580610-verso-560.webp",
+          "grand": "assets/img/cartes/strategies-recurrentes-5369580610-verso-900.webp",
+          "carte": "assets/img/cartes-verso/strategies-recurrentes-5369580610.webp"
         }
       },
       "illustration": {
@@ -479,10 +479,10 @@
       "cadrage": {
         "mode": "sous-bandeau",
         "ajustement": "contain",
-        "echelle": 1.2,
+        "echelle": 1,
         "decalage": {
           "x": 0,
-          "y": 0
+          "y": 3
         }
       }
     },
@@ -607,15 +607,15 @@
         "L'entraînement et l'utilisation des systèmes d'IA reposent sur des centres de données toujours plus nombreux et plus gourmands en électricité, en eau et en ressources minières. Leur consommation peut entrer en compétition avec celle des habitant·es proches et polluer leur environnement."
       ],
       "image": {
-        "petite": "assets/img/cartes/impact-environnemental-ec16053efc-300.webp",
-        "vignette": "assets/img/cartes/impact-environnemental-ec16053efc-560.webp",
-        "grand": "assets/img/cartes/impact-environnemental-ec16053efc-900.webp",
-        "carte": "assets/img/cartes-hd/impact-environnemental-ec16053efc.webp",
+        "petite": "assets/img/cartes/impact-environnemental-45a9e3b940-300.webp",
+        "vignette": "assets/img/cartes/impact-environnemental-45a9e3b940-560.webp",
+        "grand": "assets/img/cartes/impact-environnemental-45a9e3b940-900.webp",
+        "carte": "assets/img/cartes-hd/impact-environnemental-45a9e3b940.webp",
         "verso": {
-          "petite": "assets/img/cartes/impact-environnemental-ec16053efc-verso-300.webp",
-          "vignette": "assets/img/cartes/impact-environnemental-ec16053efc-verso-560.webp",
-          "grand": "assets/img/cartes/impact-environnemental-ec16053efc-verso-900.webp",
-          "carte": "assets/img/cartes-verso/impact-environnemental-ec16053efc.webp"
+          "petite": "assets/img/cartes/impact-environnemental-45a9e3b940-verso-300.webp",
+          "vignette": "assets/img/cartes/impact-environnemental-45a9e3b940-verso-560.webp",
+          "grand": "assets/img/cartes/impact-environnemental-45a9e3b940-verso-900.webp",
+          "carte": "assets/img/cartes-verso/impact-environnemental-45a9e3b940.webp"
         }
       },
       "illustration": {
@@ -627,10 +627,10 @@
       "cadrage": {
         "mode": "sous-bandeau",
         "ajustement": "contain",
-        "echelle": 1,
+        "echelle": 1.05,
         "decalage": {
           "x": 0,
-          "y": 0
+          "y": -1
         },
         "fond": "#FAF7F2"
       }
@@ -719,15 +719,15 @@
         "Les systèmes d'IA ont tendance à refléter les opinions et préjugés de leurs données d'entraînement."
       ],
       "image": {
-        "petite": "assets/img/cartes/biais-discriminations-27f00338d3-300.webp",
-        "vignette": "assets/img/cartes/biais-discriminations-27f00338d3-560.webp",
-        "grand": "assets/img/cartes/biais-discriminations-27f00338d3-900.webp",
-        "carte": "assets/img/cartes-hd/biais-discriminations-27f00338d3.webp",
+        "petite": "assets/img/cartes/biais-discriminations-f4ce8dbf9b-300.webp",
+        "vignette": "assets/img/cartes/biais-discriminations-f4ce8dbf9b-560.webp",
+        "grand": "assets/img/cartes/biais-discriminations-f4ce8dbf9b-900.webp",
+        "carte": "assets/img/cartes-hd/biais-discriminations-f4ce8dbf9b.webp",
         "verso": {
-          "petite": "assets/img/cartes/biais-discriminations-27f00338d3-verso-300.webp",
-          "vignette": "assets/img/cartes/biais-discriminations-27f00338d3-verso-560.webp",
-          "grand": "assets/img/cartes/biais-discriminations-27f00338d3-verso-900.webp",
-          "carte": "assets/img/cartes-verso/biais-discriminations-27f00338d3.webp"
+          "petite": "assets/img/cartes/biais-discriminations-f4ce8dbf9b-verso-300.webp",
+          "vignette": "assets/img/cartes/biais-discriminations-f4ce8dbf9b-verso-560.webp",
+          "grand": "assets/img/cartes/biais-discriminations-f4ce8dbf9b-verso-900.webp",
+          "carte": "assets/img/cartes-verso/biais-discriminations-f4ce8dbf9b.webp"
         }
       },
       "illustration": {
@@ -742,7 +742,7 @@
         "echelle": 1,
         "decalage": {
           "x": 0,
-          "y": 0
+          "y": 6.5
         }
       }
     },
@@ -1053,15 +1053,15 @@
         "L'automatisation des armes de combat, par exemple via des drones autonomes, permet de rechercher, identifier et cibler des ennemi·es avec peu ou pas de contrôle humain."
       ],
       "image": {
-        "petite": "assets/img/cartes/armes-letales-autonomes-8ce1b5da04-300.webp",
-        "vignette": "assets/img/cartes/armes-letales-autonomes-8ce1b5da04-560.webp",
-        "grand": "assets/img/cartes/armes-letales-autonomes-8ce1b5da04-900.webp",
-        "carte": "assets/img/cartes-hd/armes-letales-autonomes-8ce1b5da04.webp",
+        "petite": "assets/img/cartes/armes-letales-autonomes-c5f167f620-300.webp",
+        "vignette": "assets/img/cartes/armes-letales-autonomes-c5f167f620-560.webp",
+        "grand": "assets/img/cartes/armes-letales-autonomes-c5f167f620-900.webp",
+        "carte": "assets/img/cartes-hd/armes-letales-autonomes-c5f167f620.webp",
         "verso": {
-          "petite": "assets/img/cartes/armes-letales-autonomes-8ce1b5da04-verso-300.webp",
-          "vignette": "assets/img/cartes/armes-letales-autonomes-8ce1b5da04-verso-560.webp",
-          "grand": "assets/img/cartes/armes-letales-autonomes-8ce1b5da04-verso-900.webp",
-          "carte": "assets/img/cartes-verso/armes-letales-autonomes-8ce1b5da04.webp"
+          "petite": "assets/img/cartes/armes-letales-autonomes-c5f167f620-verso-300.webp",
+          "vignette": "assets/img/cartes/armes-letales-autonomes-c5f167f620-verso-560.webp",
+          "grand": "assets/img/cartes/armes-letales-autonomes-c5f167f620-verso-900.webp",
+          "carte": "assets/img/cartes-verso/armes-letales-autonomes-c5f167f620.webp"
         }
       },
       "illustration": {
@@ -1071,7 +1071,7 @@
         "web": "assets/img/illustrations/armes-letales-autonomes-d968831d32.webp"
       },
       "cadrage": {
-        "mode": "plein",
+        "mode": "sous-bandeau",
         "ajustement": "cover",
         "echelle": 1,
         "decalage": {
@@ -1128,15 +1128,15 @@
         "Plusieurs laboratoires et puissances rivalisent pour construire des IA toujours plus puissantes. La compétition pousse à déployer toujours plus vite, au détriment de la sécurité. Personne ne veut ralentir de peur de laisser la concurrence gagner, c'est un piège collectif."
       ],
       "image": {
-        "petite": "assets/img/cartes/course-en-avant-ee4f3c86f5-300.webp",
-        "vignette": "assets/img/cartes/course-en-avant-ee4f3c86f5-560.webp",
-        "grand": "assets/img/cartes/course-en-avant-ee4f3c86f5-900.webp",
-        "carte": "assets/img/cartes-hd/course-en-avant-ee4f3c86f5.webp",
+        "petite": "assets/img/cartes/course-en-avant-f321d0c259-300.webp",
+        "vignette": "assets/img/cartes/course-en-avant-f321d0c259-560.webp",
+        "grand": "assets/img/cartes/course-en-avant-f321d0c259-900.webp",
+        "carte": "assets/img/cartes-hd/course-en-avant-f321d0c259.webp",
         "verso": {
-          "petite": "assets/img/cartes/course-en-avant-ee4f3c86f5-verso-300.webp",
-          "vignette": "assets/img/cartes/course-en-avant-ee4f3c86f5-verso-560.webp",
-          "grand": "assets/img/cartes/course-en-avant-ee4f3c86f5-verso-900.webp",
-          "carte": "assets/img/cartes-verso/course-en-avant-ee4f3c86f5.webp"
+          "petite": "assets/img/cartes/course-en-avant-f321d0c259-verso-300.webp",
+          "vignette": "assets/img/cartes/course-en-avant-f321d0c259-verso-560.webp",
+          "grand": "assets/img/cartes/course-en-avant-f321d0c259-verso-900.webp",
+          "carte": "assets/img/cartes-verso/course-en-avant-f321d0c259.webp"
         }
       },
       "illustration": {
@@ -1146,7 +1146,7 @@
         "web": "assets/img/illustrations/course-en-avant-bc1a02b6d7.webp"
       },
       "cadrage": {
-        "mode": "plein",
+        "mode": "sous-bandeau",
         "ajustement": "cover",
         "echelle": 1,
         "decalage": {
@@ -1165,15 +1165,15 @@
         "Menace catastrophique susceptible de compromettre durablement l'avenir de l'humanité, jusqu'à son extinction. De nombreux experts indiquent qu'une IA de niveau humain ou au-delà pourrait en constituer une."
       ],
       "image": {
-        "petite": "assets/img/cartes/risques-existentiels-44cfb8a963-300.webp",
-        "vignette": "assets/img/cartes/risques-existentiels-44cfb8a963-560.webp",
-        "grand": "assets/img/cartes/risques-existentiels-44cfb8a963-900.webp",
-        "carte": "assets/img/cartes-hd/risques-existentiels-44cfb8a963.webp",
+        "petite": "assets/img/cartes/risques-existentiels-2127c04a70-300.webp",
+        "vignette": "assets/img/cartes/risques-existentiels-2127c04a70-560.webp",
+        "grand": "assets/img/cartes/risques-existentiels-2127c04a70-900.webp",
+        "carte": "assets/img/cartes-hd/risques-existentiels-2127c04a70.webp",
         "verso": {
-          "petite": "assets/img/cartes/risques-existentiels-44cfb8a963-verso-300.webp",
-          "vignette": "assets/img/cartes/risques-existentiels-44cfb8a963-verso-560.webp",
-          "grand": "assets/img/cartes/risques-existentiels-44cfb8a963-verso-900.webp",
-          "carte": "assets/img/cartes-verso/risques-existentiels-44cfb8a963.webp"
+          "petite": "assets/img/cartes/risques-existentiels-2127c04a70-verso-300.webp",
+          "vignette": "assets/img/cartes/risques-existentiels-2127c04a70-verso-560.webp",
+          "grand": "assets/img/cartes/risques-existentiels-2127c04a70-verso-900.webp",
+          "carte": "assets/img/cartes-verso/risques-existentiels-2127c04a70.webp"
         }
       },
       "illustration": {
@@ -1183,12 +1183,12 @@
         "web": "assets/img/illustrations/risques-existentiels-5e6d878e4b.webp"
       },
       "cadrage": {
-        "mode": "sous-bandeau",
-        "ajustement": "cover",
+        "mode": "plein",
+        "ajustement": "contain",
         "echelle": 1,
         "decalage": {
           "x": 0,
-          "y": 0
+          "y": 26
         }
       }
     },
@@ -1239,15 +1239,15 @@
         "Une IA dont les capacités cognitives dépasseraient très largement celles de l'humanité dans tous les domaines. Plusieurs grandes entreprises affichent explicitement l'objectif de la créer."
       ],
       "image": {
-        "petite": "assets/img/cartes/superintelligence-6699e524cb-300.webp",
-        "vignette": "assets/img/cartes/superintelligence-6699e524cb-560.webp",
-        "grand": "assets/img/cartes/superintelligence-6699e524cb-900.webp",
-        "carte": "assets/img/cartes-hd/superintelligence-6699e524cb.webp",
+        "petite": "assets/img/cartes/superintelligence-466dc30cc5-300.webp",
+        "vignette": "assets/img/cartes/superintelligence-466dc30cc5-560.webp",
+        "grand": "assets/img/cartes/superintelligence-466dc30cc5-900.webp",
+        "carte": "assets/img/cartes-hd/superintelligence-466dc30cc5.webp",
         "verso": {
-          "petite": "assets/img/cartes/superintelligence-6699e524cb-verso-300.webp",
-          "vignette": "assets/img/cartes/superintelligence-6699e524cb-verso-560.webp",
-          "grand": "assets/img/cartes/superintelligence-6699e524cb-verso-900.webp",
-          "carte": "assets/img/cartes-verso/superintelligence-6699e524cb.webp"
+          "petite": "assets/img/cartes/superintelligence-466dc30cc5-verso-300.webp",
+          "vignette": "assets/img/cartes/superintelligence-466dc30cc5-verso-560.webp",
+          "grand": "assets/img/cartes/superintelligence-466dc30cc5-verso-900.webp",
+          "carte": "assets/img/cartes-verso/superintelligence-466dc30cc5.webp"
         }
       },
       "illustration": {
@@ -1257,7 +1257,7 @@
         "web": "assets/img/illustrations/superintelligence-ec012477b3.webp"
       },
       "cadrage": {
-        "mode": "plein",
+        "mode": "sous-bandeau",
         "ajustement": "cover",
         "echelle": 1,
         "decalage": {
@@ -1276,15 +1276,15 @@
         "Ensemble de travaux visant à rendre les systèmes d'IA fiables et contrôlables : mieux aligner leurs objectifs sur les nôtres, les rendre robustes aux erreurs, comprendre leur fonctionnement, détecter leurs biais. Ces recherches disposent de beaucoup moins de moyens et avancent bien moins vite que les capacités des IA."
       ],
       "image": {
-        "petite": "assets/img/cartes/recherche-securite-cba26b79a0-300.webp",
-        "vignette": "assets/img/cartes/recherche-securite-cba26b79a0-560.webp",
-        "grand": "assets/img/cartes/recherche-securite-cba26b79a0-900.webp",
-        "carte": "assets/img/cartes-hd/recherche-securite-cba26b79a0.webp",
+        "petite": "assets/img/cartes/recherche-securite-5f2470b84f-300.webp",
+        "vignette": "assets/img/cartes/recherche-securite-5f2470b84f-560.webp",
+        "grand": "assets/img/cartes/recherche-securite-5f2470b84f-900.webp",
+        "carte": "assets/img/cartes-hd/recherche-securite-5f2470b84f.webp",
         "verso": {
-          "petite": "assets/img/cartes/recherche-securite-cba26b79a0-verso-300.webp",
-          "vignette": "assets/img/cartes/recherche-securite-cba26b79a0-verso-560.webp",
-          "grand": "assets/img/cartes/recherche-securite-cba26b79a0-verso-900.webp",
-          "carte": "assets/img/cartes-verso/recherche-securite-cba26b79a0.webp"
+          "petite": "assets/img/cartes/recherche-securite-5f2470b84f-verso-300.webp",
+          "vignette": "assets/img/cartes/recherche-securite-5f2470b84f-verso-560.webp",
+          "grand": "assets/img/cartes/recherche-securite-5f2470b84f-verso-900.webp",
+          "carte": "assets/img/cartes-verso/recherche-securite-5f2470b84f.webp"
         }
       },
       "illustration": {
@@ -1296,10 +1296,10 @@
       "cadrage": {
         "mode": "sous-bandeau",
         "ajustement": "contain",
-        "echelle": 1,
+        "echelle": 0.85,
         "decalage": {
           "x": 0,
-          "y": 0
+          "y": -9.5
         },
         "fond": "#FAF7F2"
       }
@@ -1314,15 +1314,15 @@
         "Capacités ou comportements si dangereux qu'une IA ne devrait jamais les franchir. Par exemple : se copier elle-même sur d'autres machines pour échapper à tout contrôle (auto-réplication), améliorer seule ses propres capacités, tromper ses utilisateur·ices, ou aider à fabriquer des armes."
       ],
       "image": {
-        "petite": "assets/img/cartes/lignes-rouges-183ca8950e-300.webp",
-        "vignette": "assets/img/cartes/lignes-rouges-183ca8950e-560.webp",
-        "grand": "assets/img/cartes/lignes-rouges-183ca8950e-900.webp",
-        "carte": "assets/img/cartes-hd/lignes-rouges-183ca8950e.webp",
+        "petite": "assets/img/cartes/lignes-rouges-3121843a4e-300.webp",
+        "vignette": "assets/img/cartes/lignes-rouges-3121843a4e-560.webp",
+        "grand": "assets/img/cartes/lignes-rouges-3121843a4e-900.webp",
+        "carte": "assets/img/cartes-hd/lignes-rouges-3121843a4e.webp",
         "verso": {
-          "petite": "assets/img/cartes/lignes-rouges-183ca8950e-verso-300.webp",
-          "vignette": "assets/img/cartes/lignes-rouges-183ca8950e-verso-560.webp",
-          "grand": "assets/img/cartes/lignes-rouges-183ca8950e-verso-900.webp",
-          "carte": "assets/img/cartes-verso/lignes-rouges-183ca8950e.webp"
+          "petite": "assets/img/cartes/lignes-rouges-3121843a4e-verso-300.webp",
+          "vignette": "assets/img/cartes/lignes-rouges-3121843a4e-verso-560.webp",
+          "grand": "assets/img/cartes/lignes-rouges-3121843a4e-verso-900.webp",
+          "carte": "assets/img/cartes-verso/lignes-rouges-3121843a4e.webp"
         }
       },
       "illustration": {
@@ -1337,7 +1337,7 @@
         "echelle": 1,
         "decalage": {
           "x": 0,
-          "y": -10.6
+          "y": 0
         }
       }
     },
@@ -1351,15 +1351,15 @@
         "Suspendre l'entraînement des modèles les plus puissants tant que leur sécurité n'est pas démontrée. Une pause mondiale laisserait à la recherche en sécurité et à la régulation le temps de rattraper la course aux capacités."
       ],
       "image": {
-        "petite": "assets/img/cartes/moratoire-international-0cacb26ca6-300.webp",
-        "vignette": "assets/img/cartes/moratoire-international-0cacb26ca6-560.webp",
-        "grand": "assets/img/cartes/moratoire-international-0cacb26ca6-900.webp",
-        "carte": "assets/img/cartes-hd/moratoire-international-0cacb26ca6.webp",
+        "petite": "assets/img/cartes/moratoire-international-0e1988f202-300.webp",
+        "vignette": "assets/img/cartes/moratoire-international-0e1988f202-560.webp",
+        "grand": "assets/img/cartes/moratoire-international-0e1988f202-900.webp",
+        "carte": "assets/img/cartes-hd/moratoire-international-0e1988f202.webp",
         "verso": {
-          "petite": "assets/img/cartes/moratoire-international-0cacb26ca6-verso-300.webp",
-          "vignette": "assets/img/cartes/moratoire-international-0cacb26ca6-verso-560.webp",
-          "grand": "assets/img/cartes/moratoire-international-0cacb26ca6-verso-900.webp",
-          "carte": "assets/img/cartes-verso/moratoire-international-0cacb26ca6.webp"
+          "petite": "assets/img/cartes/moratoire-international-0e1988f202-verso-300.webp",
+          "vignette": "assets/img/cartes/moratoire-international-0e1988f202-verso-560.webp",
+          "grand": "assets/img/cartes/moratoire-international-0e1988f202-verso-900.webp",
+          "carte": "assets/img/cartes-verso/moratoire-international-0e1988f202.webp"
         }
       },
       "illustration": {
@@ -1374,7 +1374,7 @@
         "echelle": 0.9,
         "decalage": {
           "x": 0,
-          "y": 7.1
+          "y": 0
         },
         "fond": "#000000"
       }
