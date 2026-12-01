@@ -36,10 +36,22 @@ jobs:
           node-version: "20"
       - name: Installer les dependances
         run: npm ci --no-audit --no-fund
+      # LE NAVIGATEUR SEUL, sans `--with-deps`. Cette option installe aussi la
+      # liste de dependances systeme de Playwright, polices japonaise, chinoise
+      # et thai comprises, telechargees depuis les serveurs d'Ubuntu : la
+      # fabrication n'en a pas l'usage (les cartes ont leur propre police,
+      # IBM Plex Sans) et ces telechargements la faisaient echouer quand ces
+      # serveurs ne repondaient pas. Les bibliotheques dont Chromium a besoin
+      # sont deja sur les machines de GitHub. Si un jour il ne demarre pas, on
+      # installe alors les dependances completes, comme avant.
       - name: Installer Playwright et Chromium
         run: |
           npm install --no-save --no-audit --no-fund playwright
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
+          if ! node -e "require('playwright').chromium.launch().then((b) => b.close())"; then
+            echo "Chromium ne demarre pas : installation des dependances systeme completes."
+            npx playwright install-deps chromium
+          fi
 
       - name: Textes qui citent les cartes
         run: node scripts/maj-textes-cartes.mjs
