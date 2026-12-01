@@ -619,10 +619,10 @@
         }
       },
       "illustration": {
-        "source": "impact-environnemental.jpg",
+        "source": "impact-environnemental.png",
         "largeur": 2000,
-        "hauteur": 1125,
-        "web": "assets/img/illustrations/impact-environnemental-2428d87537.webp"
+        "hauteur": 1620,
+        "web": "assets/img/illustrations/impact-environnemental-ba07800e04.webp"
       },
       "cadrage": {
         "mode": "sous-bandeau",
