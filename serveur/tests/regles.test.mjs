@@ -118,7 +118,7 @@ r = R.appliquer(s, j1.jeton, { op: "ping", x: 700, y: 800 });
 t("participant peut ping", r.ok && s.ping && s.ping.x === 700 && s.ping.y === 800);
 const idPing = s.ping.id;
 r = R.appliquer(s, jAnim, { op: "ping", x: 999999, y: -50 });
-t("ping animateur, coordonnées bornées + nouvel id", s.ping.x <= 3200 && s.ping.y === 0 && s.ping.id !== idPing);
+t("ping animateur, coordonnées bornées + nouvel id", s.ping.x <= R.PLAN_W && s.ping.y === 0 && s.ping.id !== idPing);
 t("ping exposé dans la vue", R.vue(s).ping && R.vue(s).ping.x === s.ping.x);
 
 // Reservation de carte du pool (verrou souple) + glisser-deposer a un point precis
@@ -365,6 +365,74 @@ r = R.appliquer(sp, jp.jeton, { op: "pointillerFleche", id: idf });
 t("et le repasser en trait plein", r.ok && !("pointille" in R.vue(sp).tableau.fleches[0]));
 r = R.appliquer(sp, jp.jeton, { op: "pointillerFleche", id: "inconnue" });
 t("une fleche inconnue ne casse rien", !!r.refus);
+
+// --- Fleches vers les notes, suppression en cascade -------------------------
+{
+  const cn = R.creer("Léa", "NOTES1"); const sn = cn.session;
+  sn.jetons[cn.jeton] = { role: "animateur", id: cn.idAnim };
+  const ja = cn.jeton;
+  R.appliquer(sn, ja, { op: "poolAjouter", n: 1 });
+  R.appliquer(sn, ja, { op: "poserCarte", n: 1, pos: { x: 300, y: 300 } });
+  const idT = R.appliquer(sn, ja, { op: "creerTexte", x: 900, y: 300, contenu: "Hypothèse" }).resultat.id;
+  const idT2 = R.appliquer(sn, ja, { op: "creerTexte", x: 900, y: 600, contenu: "Autre" }).resultat.id;
+  let rn = R.appliquer(sn, ja, { op: "creerFleche", de: 1, vers: idT });
+  t("flèche carte -> note acceptée", rn.ok && sn.tableau.fleches.some((f) => f.de === 1 && f.vers === idT));
+  rn = R.appliquer(sn, ja, { op: "creerFleche", de: idT2, vers: idT, bidir: true });
+  t("flèche note -> note acceptée", rn.ok && sn.tableau.fleches.length === 2);
+  rn = R.appliquer(sn, ja, { op: "creerFleche", de: 1, vers: "t999" });
+  t("flèche vers une note absente refusée", rn.refus && rn.refus.code === "fleche_invalide");
+  rn = R.appliquer(sn, ja, { op: "creerFleche", de: 1, vers: "<script>" });
+  t("extrémité mal formée refusée", rn.refus && rn.refus.code === "fleche_invalide");
+  rn = R.appliquer(sn, ja, { op: "creerFleche", de: idT, vers: idT });
+  t("note reliée à elle-même refusée", !!rn.refus);
+  R.appliquer(sn, ja, { op: "supprimerTexte", id: idT });
+  t("supprimer une note supprime ses flèches", sn.tableau.fleches.length === 0);
+  R.appliquer(sn, ja, { op: "creerFleche", de: 1, vers: idT2 });
+  R.appliquer(sn, ja, { op: "modifierTexte", id: idT2, contenu: "   " });
+  t("vider une note supprime aussi ses flèches", sn.tableau.textes.length === 0 && sn.tableau.fleches.length === 0);
+
+  // --- Deplacement groupe ----------------------------------------------------
+  R.appliquer(sn, ja, { op: "poolAjouter", n: 2 });
+  R.appliquer(sn, ja, { op: "poserCarte", n: 2, pos: { x: 700, y: 700 } });
+  const idT3 = R.appliquer(sn, ja, { op: "creerTexte", x: 100, y: 100, contenu: "Groupe" }).resultat.id;
+  const v0 = sn.version;
+  rn = R.appliquer(sn, ja, { op: "deplacerGroupe",
+    cartes: [{ n: 1, x: 5000, y: 400 }, { n: 2, x: 5200, y: 99999 }], textes: [{ id: idT3, x: 5100, y: 50 }] });
+  const c1 = sn.tableau.cartes.find((c) => c.n === 1), c2 = sn.tableau.cartes.find((c) => c.n === 2);
+  t("déplacement groupé : une seule version", rn.ok && sn.version === v0 + 1);
+  t("déplacement groupé : cartes au-delà de l'ancien bord droit (3200)", c1.x === 5000 && c2.x === 5200);
+  t("déplacement groupé : bornes du plan respectées", c2.y === R.PLAN_H - 150);
+  t("déplacement groupé : notes déplacées", sn.tableau.textes[0].x === 5100);
+  rn = R.appliquer(sn, ja, { op: "deplacerGroupe", cartes: [{ n: 33 }], textes: [] });
+  t("groupe sans élément présent refusé", !!rn.refus);
+  R.appliquer(sn, ja, { op: "deplacerCarte", n: 1, x: 6000, y: 10 });
+  t("une carte seule se pose aussi au-delà de 3200", sn.tableau.cartes.find((c) => c.n === 1).x === 6000);
+
+  // --- Minuteur --------------------------------------------------------------
+  const jp = R.rejoindre(sn, "Zoé").jeton;
+  rn = R.appliquer(sn, jp, { op: "minuteur", action: "lancer", duree: 60000 });
+  t("minuteur réservé à l'animateur·ice", rn.refus && rn.refus.code === "droit_insuffisant");
+  rn = R.appliquer(sn, ja, { op: "minuteur", action: "lancer", duree: 300000 });
+  let m = R.vue(sn).minuteur;
+  t("minuteur lancé : heure de fin", rn.ok && m.duree === 300000 && m.fin - Date.now() > 299000 && m.reste === undefined);
+  t("la vue donne l'heure du serveur", Math.abs(R.vue(sn).heure - Date.now()) < 1000);
+  R.appliquer(sn, ja, { op: "minuteur", action: "pause" });
+  m = R.vue(sn).minuteur;
+  t("pause : il reste le temps, plus de fin", m.fin === undefined && m.reste > 299000 && m.reste <= 300000);
+  R.appliquer(sn, ja, { op: "minuteur", action: "ajouter", ms: 60000 });
+  t("+1 min en pause", R.vue(sn).minuteur.reste > 359000);
+  R.appliquer(sn, ja, { op: "minuteur", action: "reprendre" });
+  m = R.vue(sn).minuteur;
+  t("reprise : nouvelle heure de fin", m.fin - Date.now() > 359000 && m.reste === undefined);
+  sn.minuteur.fin = Date.now() - 5000;   // ecoule
+  R.appliquer(sn, ja, { op: "minuteur", action: "ajouter", ms: 60000 });
+  m = R.vue(sn).minuteur;
+  t("+1 min après la fin repart de maintenant", m.fin - Date.now() > 59000 && m.fin - Date.now() <= 60000);
+  rn = R.appliquer(sn, ja, { op: "minuteur", action: "lancer", duree: 10 * 60 * 60 * 1000 });
+  t("durée absurde refusée", rn.refus && rn.refus.code === "duree_invalide");
+  R.appliquer(sn, ja, { op: "minuteur", action: "arreter" });
+  t("arrêt : plus de minuteur", R.vue(sn).minuteur === null);
+}
 
 console.log((ko === 0 ? "✅" : "❌") + " Règles : " + ok + " réussis, " + ko + " échoués");
 process.exit(ko === 0 ? 0 : 1);

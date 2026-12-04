@@ -28,7 +28,14 @@ var LEN_PRENOM = 24, LEN_TEXTE = 280, LEN_LIBELLE = 40, LEN_VOCAL = 200;
 var LEN_MESSAGE = 240, MAX_CHAT = 40;
 var FLOOD_FENETRE_MS = 5000, FLOOD_MAX = 3;
 var TAILLE_MIN = -2, TAILLE_MAX = 6;   // pas de taille des notes et libelles
-var PLAN_W = 3200, PLAN_H = 2200;
+/* LE PLAN S'ELARGIT VERS LA DROITE. Il faisait 3200 de large cote serveur
+   alors que le client en affichait 4400 : toute carte posee au-dela de 3050
+   etait ramenee en arriere, c'etait la « barriere invisible » du bord droit.
+   Les deux tailles sont maintenant les memes (PLAN_W dans session.js, #monde
+   dans board.css), et plus larges : une fresque complete s'etale en largeur. */
+var PLAN_W = 6400, PLAN_H = 2200;
+var MAX_GROUPE = 120;                        // elements deplaces d'un seul geste
+var MINUTEUR_MAX_MS = 3 * 60 * 60 * 1000;    // 3 h : la duree d'un atelier
 
 function rnd(n) { return Math.floor(Math.random() * n); }
 function jetonAleatoire() {
@@ -68,6 +75,7 @@ function creer(prenom, code, lienVocal) {
          inscrit, pour tout le monde la meme file. */
       mains: [],
       chat: [],
+      minuteur: null,     // compte a rebours de l'animateur·ice (voir `minuteur`)
       seq: 1,
       clos: false,
       jetons: {}
@@ -184,7 +192,13 @@ function vue(s) {
     tableau: s.tableau,
     mains: mainsVue(s),
     chat: (s.chat || []).slice(),
-    ping: s.ping || null
+    ping: s.ping || null,
+    minuteur: s.minuteur || null,
+    /* L'HEURE DU SERVEUR, pour le minuteur : chacun calcule le temps restant
+       avec sa propre horloge, corrigee de son ecart avec celle-ci. Sans cela,
+       un ordinateur en avance d'une minute verrait le temps ecoule avant les
+       autres. */
+    heure: Date.now()
   };
 }
 // Cartes du pool actuellement reservees (prise en cours), hors reservations
@@ -334,10 +348,26 @@ function retirerCarte(s, n, dest) {
   if (dest === "pool" && carteJouable(n) && !dansPool(s, n)) s.pool.push(n);
   bump(s); return { ok: true };
 }
+/* UNE FLECHE RELIE DES CARTES ET DES NOTES. Une extremite est soit le numero
+   d'une carte (un entier), soit l'identifiant d'une note (« t12 »). Les deux
+   espaces ne se recouvrent pas : une carte n'a jamais d'identifiant en « t ». */
+function bout(x) {
+  if (typeof x === "string" && /^t\d{1,9}$/.test(x)) return x;
+  var n = +x;
+  return Number.isInteger(n) && n > 0 ? n : null;
+}
+function boutPresent(s, b) {
+  if (typeof b === "string") return s.tableau.textes.some(function (t) { return t.id === b; });
+  return s.tableau.cartes.some(function (c) { return c.n === b; });
+}
+// Une note qui disparait emporte ses fleches, comme une carte retiree.
+function sansFlechesDe(s, b) {
+  s.tableau.fleches = s.tableau.fleches.filter(function (f) { return f.de !== b && f.vers !== b; });
+}
 function creerFleche(s, de, vers, bidir) {
-  if (de === vers) return { refus: { code: "fleche_invalide" } };
-  var posee = function (nn) { return s.tableau.cartes.some(function (c) { return c.n === nn; }); };
-  if (!posee(de) || !posee(vers)) return { refus: { code: "fleche_invalide", message: "Les deux cartes doivent être sur le tableau." } };
+  de = bout(de); vers = bout(vers);
+  if (de === null || vers === null || de === vers) return { refus: { code: "fleche_invalide" } };
+  if (!boutPresent(s, de) || !boutPresent(s, vers)) return { refus: { code: "fleche_invalide", message: "Les deux extrémités doivent être sur le tableau." } };
   if (s.tableau.fleches.length >= LIMITE_FLECHES) return { refus: { code: "trop_de_fleches" } };
   var id = "f" + (s.seq++);
   s.tableau.fleches.push({ id: id, de: de, vers: vers, bidir: !!bidir, libelle: "" });
@@ -383,7 +413,7 @@ function creerTexte(s, x, y, contenu) {
 function modifierTexte(s, id, contenu) {
   var t = s.tableau.textes.find(function (t) { return t.id === id; }); if (!t) return { refus: {} };
   t.contenu = tronque(contenu, LEN_TEXTE);
-  if (!t.contenu.trim()) s.tableau.textes = s.tableau.textes.filter(function (x) { return x.id !== id; });
+  if (!t.contenu.trim()) { s.tableau.textes = s.tableau.textes.filter(function (x) { return x.id !== id; }); sansFlechesDe(s, id); }
   bump(s); return { ok: true };
 }
 function deplacerTexte(s, id, x, y) {
@@ -391,7 +421,28 @@ function deplacerTexte(s, id, x, y) {
   t.x = borne(+x || 0, 0, PLAN_W); t.y = borne(+y || 0, 0, PLAN_H); bump(s); return { ok: true };
 }
 function supprimerTexte(s, id) {
-  s.tableau.textes = s.tableau.textes.filter(function (t) { return t.id !== id; }); bump(s); return { ok: true };
+  s.tableau.textes = s.tableau.textes.filter(function (t) { return t.id !== id; });
+  sansFlechesDe(s, id);
+  bump(s); return { ok: true };
+}
+/* DEPLACER PLUSIEURS ELEMENTS D'UN SEUL GESTE (selection multiple). Une seule
+   action, donc une seule ecriture et une seule version : un `deplacerCarte`
+   par carte faisait passer le groupe par autant d'etats intermediaires,
+   visibles chez les autres, et laissait autant de gestes a annuler. */
+function deplacerGroupe(s, cartes, textes) {
+  cartes = Array.isArray(cartes) ? cartes.slice(0, MAX_GROUPE) : [];
+  textes = Array.isArray(textes) ? textes.slice(0, MAX_GROUPE) : [];
+  var bouge = 0;
+  cartes.forEach(function (o) {
+    var c = o && s.tableau.cartes.find(function (x) { return x.n === +o.n; }); if (!c) return;
+    c.x = borne(+o.x || 0, 0, PLAN_W - 150); c.y = borne(+o.y || 0, 0, PLAN_H - 150); bouge++;
+  });
+  textes.forEach(function (o) {
+    var t = o && s.tableau.textes.find(function (x) { return x.id === o.id; }); if (!t) return;
+    t.x = borne(+o.x || 0, 0, PLAN_W); t.y = borne(+o.y || 0, 0, PLAN_H); bouge++;
+  });
+  if (!bouge) return { refus: { code: "groupe_vide" } };
+  bump(s); return { ok: true };
 }
 // Ping : signale un point du tableau aux autres (cercle qui s'agrandit chez eux).
 // Ephemere : un seul ping courant, les clients l'ignorent apres ~2 s (via ts).
@@ -477,6 +528,50 @@ function ping(s, x, y, par) {
   s.ping = { x: borne(+x || 0, 0, PLAN_W), y: borne(+y || 0, 0, PLAN_H), par: tronque(par, LEN_PRENOM), ts: Date.now(), id: s.seq++ };
   bump(s); return { ok: true };
 }
+/* --- Minuteur ---------------------------------------------------------------
+   Un compte a rebours que l'animateur·ice regle et lance, visible de tout le
+   monde, pour tenir le temps ensemble (« cinq minutes pour ce lot »). On ne
+   stocke pas un temps qui s'ecoule mais une HEURE DE FIN : personne n'a besoin
+   d'ecrire chaque seconde, et chacun calcule le reste chez soi.
+     { duree, fin }    en marche : se termine a `fin` (heure du serveur)
+     { duree, reste }  en pause : il restait `reste` millisecondes
+   `duree` est la duree reglee, pour relancer la meme d'un clic. */
+function minuteur(s, d) {
+  var m = s.minuteur, now = Date.now();
+  switch (d && d.action) {
+    case "lancer": {
+      var duree = Math.round(+d.duree || 0);
+      if (!(duree >= 1000 && duree <= MINUTEUR_MAX_MS)) return { refus: { code: "duree_invalide", message: "Durée invalide." } };
+      s.minuteur = { duree: duree, fin: now + duree };
+      break;
+    }
+    case "pause":
+      if (!m || m.fin == null) return { ok: true };
+      s.minuteur = { duree: m.duree, reste: Math.max(0, m.fin - now) };
+      break;
+    case "reprendre":
+      if (!m || m.reste == null) return { ok: true };
+      s.minuteur = { duree: m.duree, fin: now + m.reste };
+      break;
+    case "ajouter": {
+      var ms = Math.round(+d.ms || 0);
+      if (!m || !ms) return { ok: true };
+      if (m.fin != null) {
+        // Deja ecoule : on repart de maintenant, pas d'une fin passee.
+        s.minuteur = { duree: m.duree, fin: borne(Math.max(m.fin, now) + ms, now + 1000, now + MINUTEUR_MAX_MS) };
+      } else {
+        s.minuteur = { duree: m.duree, reste: borne(m.reste + ms, 1000, MINUTEUR_MAX_MS) };
+      }
+      break;
+    }
+    case "arreter":
+      if (!m) return { ok: true };
+      s.minuteur = null;
+      break;
+    default: return { refus: { code: "op_inconnue", message: "Action inconnue." } };
+  }
+  bump(s); return { ok: true };
+}
 function definirLienVocal(s, url) {
   url = tronque(url, LEN_VOCAL);
   if (url && !/^https:\/\//i.test(url)) return { refus: { code: "url_invalide", message: "Le lien doit commencer par https://" } };
@@ -517,7 +612,7 @@ function appliquerVraiment(s, jeton, info, estAnim, moi, d, op) {
   // Reservees a l'animateur : gerer le pool, retirer une carte de la table,
   // le lien vocal, clore la session.
   var actionsAnim = { poolAjouter: 1, poolRetirer: 1, poolVider: 1, poolRemplir: 1, retirerCarte: 1,
-    exclure: 1, definirLienVocal: 1, clore: 1, baisserMainDe: 1, viderMains: 1 };
+    exclure: 1, definirLienVocal: 1, clore: 1, baisserMainDe: 1, viderMains: 1, minuteur: 1 };
   if (actionsAnim[op] && !estAnim) return { refus: { code: "droit_insuffisant", message: "Réservé à l'animateur." } };
 
   switch (op) {
@@ -529,6 +624,7 @@ function appliquerVraiment(s, jeton, info, estAnim, moi, d, op) {
     case "exclure": return exclure(s, d.id);
     case "definirLienVocal": return definirLienVocal(s, d.url);
     case "clore": return clore(s);
+    case "minuteur": return minuteur(s, d);
     /* Chacun·e leve et baisse SA main ; l'animateur·ice peut baisser celle
        d'un·e autre (elle a parle) ou vider la file entre deux sujets. */
     case "leverMain": return leverMain(s, estAnim ? s.animateur.id : info.id,
@@ -553,6 +649,7 @@ function appliquerVraiment(s, jeton, info, estAnim, moi, d, op) {
     case "modifierTexte": return modifierTexte(s, d.id, d.contenu);
     case "taillerTexte": return taillerTexte(s, d.id, d.taille);
     case "deplacerTexte": return deplacerTexte(s, d.id, d.x, d.y);
+    case "deplacerGroupe": return deplacerGroupe(s, d.cartes, d.textes);
     case "supprimerTexte": return supprimerTexte(s, d.id);
     default: return { refus: { code: "op_inconnue", message: "Action inconnue." } };
   }
@@ -562,6 +659,6 @@ module.exports = {
   ALPHABET: ALPHABET, MAX_PARTICIPANTS: MAX_PARTICIPANTS,
   nouveauCode: nouveauCode, jetonAleatoire: jetonAleatoire,
   creer: creer, rejoindre: rejoindre, toucher: toucher, vue: vue, appliquer: appliquer,
-  MAX_POOL: MAX_POOL, NB_CARTES: NB_CARTES,
+  MAX_POOL: MAX_POOL, NB_CARTES: NB_CARTES, PLAN_W: PLAN_W, PLAN_H: PLAN_H,
   LEN_MESSAGE: LEN_MESSAGE, MAX_CHAT: MAX_CHAT, FLOOD_MAX: FLOOD_MAX
 };

@@ -157,7 +157,7 @@ body.barres-cachees .aide{top:6.4rem}
   cursor:grab;touch-action:none}
 .scene.grabbing{cursor:grabbing}
 .scene.outil-fleche,.scene.outil-texte{cursor:crosshair}
-#monde{position:absolute;top:0;left:0;width:4400px;height:2200px;transform-origin:0 0}
+#monde{position:absolute;top:0;left:0;width:6400px;height:2200px;transform-origin:0 0}
 /* Temoin par defaut, remplace par 0 sous « mouvement reduit » (voir la fin du
    fichier). Le JavaScript le lit pour savoir s'il doit lisser ou non. */
 :root{ --mouvement: 1; }
@@ -166,7 +166,7 @@ body.barres-cachees .aide{top:6.4rem}
 /* Cartes posées (tuiles blanches lisibles) */
 .c-carte{position:absolute;width:150px;background:var(--surface);border:1px solid var(--ligne);border-radius:10px;box-shadow:var(--ombre);overflow:hidden;cursor:grab;user-select:none}
 .c-carte.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-doux),var(--ombre)}
-.c-carte .vis{position:relative;width:100%;aspect-ratio:1.6/1;background:#14110d}
+.c-carte .vis{position:relative;width:100%;aspect-ratio:1.408/1;background:#14110d}
 .c-carte .vis img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .c-carte .num{position:absolute;top:5px;left:5px;width:21px;height:21px;border-radius:5px;background:var(--accent);color:var(--sur-accent);display:grid;place-items:center;font-family:var(--f-titre);font-size:.85rem}
 /* La carte posee ne change JAMAIS d'aspect avec le zoom : elle retrecit, un
@@ -209,7 +209,7 @@ body.barres-cachees .aide{top:6.4rem}
 @keyframes ping-nom{0%{opacity:0}15%{opacity:1}70%{opacity:1}100%{opacity:0}}
 
 /* Flèches */
-#fleches{position:absolute;top:0;left:0;width:4400px;height:2200px;overflow:visible;pointer-events:none}
+#fleches{position:absolute;top:0;left:0;width:6400px;height:2200px;overflow:visible;pointer-events:none}
 #fleches .hit{stroke:transparent;stroke-width:18;fill:none;pointer-events:stroke;cursor:pointer}
 /* Epaisseur pilotee par --fw (calcule dans applyView) : un trait toujours aussi
    epais A L'ECRAN, quel que soit le zoom. Sans cela, les liens s'effacaient
@@ -293,7 +293,7 @@ body.canvas-noir #fleches .trait.bidir{stroke:#F0A860}
    la droite pour l'atteindre. La gouttiere reservee le ramene a l'interieur. */
 .pool-grille{display:grid;grid-template-columns:repeat(2,var(--pw,116px));gap:.35rem;
   max-height:min(62vh,640px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-gutter:stable;padding:.05rem}
-.pool-case{border:1px dashed var(--ligne);border-radius:10px;min-height:calc(var(--pw,116px) / 1.6 + 1.1rem)}
+.pool-case{border:1px dashed var(--ligne);border-radius:10px;min-height:calc(var(--pw,116px) / 1.408 + 1.1rem)}
 .pool-case.libre{background:repeating-linear-gradient(135deg,transparent,transparent 7px,var(--doux) 7px,var(--doux) 14px)}
 .pool-case:not(.libre){border-style:solid;border-color:transparent}
 .pool-vide{margin:.15rem 0 0;font-family:var(--f-ui);font-size:.76rem;line-height:1.35;color:var(--gris);max-width:calc(2 * var(--pw,116px))}
@@ -304,7 +304,7 @@ body.canvas-noir #fleches .trait.bidir{stroke:#F0A860}
    voie arriver plutot que de la trouver deja posee la. */
 .pool-carte.pool-neuve{animation:pool-arrive .26s cubic-bezier(.2,.8,.3,1)}
 @keyframes pool-arrive{from{transform:scale(.84);opacity:0}to{transform:scale(1);opacity:1}}
-.pool-carte .vis{position:relative;width:100%;aspect-ratio:1.6/1;background:#14110d}
+.pool-carte .vis{position:relative;width:100%;aspect-ratio:1.408/1;background:#14110d}
 .pool-carte .vis img{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .pool-carte .num{position:absolute;top:4px;left:4px;width:19px;height:19px;border-radius:5px;background:var(--lot,var(--accent));color:#fff;display:grid;place-items:center;font-family:var(--f-titre);font-size:.75rem}
 .pool-carte .tit{font-family:var(--f-titre);font-weight:700;font-size:.76rem;line-height:1.05;color:var(--ink);padding:.3rem .4rem}
@@ -341,7 +341,7 @@ body.canvas-noir #fleches .trait.bidir{stroke:#F0A860}
   background:var(--doux);border-radius:9px;overflow:hidden;cursor:grab;touch-action:none;font-family:var(--f-ui);text-align:left}
 .deck-carte:hover:not(.indispo){background:var(--surface);border-color:var(--lot,var(--accent));box-shadow:0 3px 10px rgba(27,26,23,.14)}
 .deck-carte.en-glisse{opacity:.45}
-.deck-carte .dvis{position:relative;display:block;width:100%;aspect-ratio:1.6/1;background:#14110d}
+.deck-carte .dvis{position:relative;display:block;width:100%;aspect-ratio:1.408/1;background:#14110d}
 .deck-carte .dvis img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .deck-carte .dn{position:absolute;top:3px;left:3px;min-width:17px;height:17px;padding:0 3px;border-radius:4px;background:var(--lot,var(--accent));color:#fff;display:grid;place-items:center;font-family:var(--f-titre);font-size:.7rem}
 .deck-carte .dt{font-family:var(--f-titre);font-weight:700;font-size:.68rem;line-height:1.1;color:var(--ink);padding:.25rem .3rem;
@@ -466,7 +466,7 @@ body.canvas-blanc .plan-bord{background:#fbfaf7;border-color:#e6e2da}
 .pool-carte.occupee .btn.primaire{cursor:not-allowed}
 .pool-verrou{position:absolute;bottom:4px;left:4px;right:4px;background:rgba(27,26,23,.82);color:#fff;font-family:var(--f-ui);font-size:.66rem;font-weight:600;padding:.12rem .3rem;border-radius:6px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pool-fantome{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-50%);width:96px;border-radius:9px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.35);opacity:.9;background:#14110d}
-.pool-fantome img{display:block;width:100%;height:60px;object-fit:cover}
+.pool-fantome img{display:block;width:100%;aspect-ratio:1.408/1;object-fit:cover}
 .pool-fantome span{position:absolute;top:3px;left:3px;background:var(--accent);color:#fff;font-family:var(--f-titre);font-size:.7rem;padding:.05rem .3rem;border-radius:4px}
 #scene.depot-actif{box-shadow:inset 0 0 0 3px var(--accent)}
 
@@ -534,7 +534,7 @@ body.canvas-blanc .plan-bord{background:#fbfaf7;border-color:#e6e2da}
 .gliss-fantome{position:absolute;z-index:17;width:150px;pointer-events:none;border-radius:10px;
   overflow:hidden;background:#14110d;opacity:.92;outline:3px solid var(--gl-coul,#888);outline-offset:2px;
   box-shadow:0 10px 26px rgba(0,0,0,.38)}
-.gliss-fantome img{display:block;width:100%;aspect-ratio:1.6/1;object-fit:cover}
+.gliss-fantome img{display:block;width:100%;aspect-ratio:1.408/1;object-fit:cover}
 .gliss-num{position:absolute;top:5px;left:5px;width:21px;height:21px;border-radius:5px;
   background:var(--accent);color:var(--sur-accent);display:grid;place-items:center;
   font-family:var(--f-titre);font-size:.85rem}
@@ -546,7 +546,7 @@ body.canvas-blanc .plan-bord{background:#fbfaf7;border-color:#e6e2da}
 /* --- Trace de fleche en direct (couche ephemere) ---------------------------
    Des le premier clic, une ligne elastique suit le curseur : la sienne, mais
    aussi celle des autres (relayee en ephemere). Rien n'attend le serveur. */
-#fleches-live{position:absolute;top:0;left:0;width:4400px;height:2200px;overflow:visible;pointer-events:none;z-index:7}
+#fleches-live{position:absolute;top:0;left:0;width:6400px;height:2200px;overflow:visible;pointer-events:none;z-index:7}
 #fleches-live .fl-live{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:9 7;opacity:.95}
 #fleches-live .fl-live-pt{opacity:.9}
 
@@ -713,3 +713,18 @@ body.canvas-blanc .scene{--halo:#f7f5f0;--etiq-ink:#1b1a17}
   .c-carte.pose-anim::after{ display:none }
   .c-carte.sort-anim{ animation:none !important; opacity:0 }
 }
+
+/* SELECTION MULTIPLE (Ctrl+clic, rectangle) : un cerne net autour de chaque
+   element choisi, et le rectangle en cours de trace. */
+.c-carte.msel,.c-texte.msel{outline:2px solid var(--accent);outline-offset:3px}
+.c-carte.en-groupe,.c-texte.en-groupe{cursor:grabbing}
+.lasso{position:absolute;z-index:25;pointer-events:none;border:1.5px dashed var(--accent);
+  background:rgba(232,129,28,.08);border-radius:3px}
+/* NOTE EN EDITION : le texte se selectionne. `.c-texte` coupait la selection
+   (`user-select:none`, pour ne pas surligner pendant un glissement) et, venant
+   plus loin dans la feuille, l'emportait sur la regle des champs editables. */
+.c-texte[contenteditable="true"]{-webkit-user-select:text;user-select:text}
+/* Une note se relie comme une carte : meme repere au survol et au depart. */
+.scene.outil-fleche .c-texte{cursor:crosshair}
+.scene.outil-fleche .c-texte:hover{outline:2px solid rgba(232,129,28,.55);outline-offset:2px}
+.c-texte.depart{outline:3px solid var(--accent);outline-offset:2px}

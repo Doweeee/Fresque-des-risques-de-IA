@@ -89,7 +89,11 @@
     chatEchec: "Message not sent. It stays in the box, try again.",
     exportPrepare: "Preparing the image…", exportFait: "Image downloaded.",
     exportVide: "Place at least one card before exporting.",
-    coachRelier: "To connect two cards: pick the “Link →” tool, then click one card and another."
+    coachRelier: "To connect two cards: pick the “Link →” tool, then click one card and another.",
+    multiAide: "Drag one of the selected items to move the whole group. Esc clears the selection.",
+    minuteurFini: "Time is up.", minuteurReste: "Time left",
+    mnPause: "Pause", mnReprendre: "Resume", mnRelancer: "Restart", mnPlus: "Add one minute", mnStop: "Stop the timer",
+    mnDureeInvalide: "Choose a duration between 1 and 180 minutes."
   } : {
     prenomManquant: "Indiquez votre prénom.", creation: "Création…", echec: "Échec.",
     ouvrirAtelier: function (c) { return "Ouverture de l'atelier " + c + " : entrez votre prénom, puis cliquez sur « Ouvrir la session »."; },
@@ -170,7 +174,11 @@
     chatEchec: "Message non envoyé. Il reste dans la boîte, réessayez.",
     exportPrepare: "Préparation de l'image…", exportFait: "Image téléchargée.",
     exportVide: "Posez au moins une carte avant d'exporter.",
-    coachRelier: "Pour relier deux cartes : outil « Lien → », puis cliquez une carte et une autre."
+    coachRelier: "Pour relier deux cartes : outil « Lien → », puis cliquez une carte et une autre.",
+    multiAide: "Glissez l'un des éléments sélectionnés pour déplacer tout le groupe. Échap vide la sélection.",
+    minuteurFini: "Temps écoulé.", minuteurReste: "Temps restant",
+    mnPause: "Pause", mnReprendre: "Reprendre", mnRelancer: "Relancer", mnPlus: "Ajouter une minute", mnStop: "Arrêter le minuteur",
+    mnDureeInvalide: "Choisissez une durée entre 1 et 180 minutes."
   };
 
   function traduireStatique() {
@@ -210,12 +218,15 @@
       "#causerie-titre": "Chat", "#mains-titre": "Raised hands", "#mains-vider": "Lower all",
       "#mains-vide": "Nobody is asking to speak.",
       "#chat-vide": "Something to say without interrupting? Here.",
-      ".main-txt": "Raise hand", ".rail-txt": "Chat"
+      ".main-txt": "Raise hand", ".rail-txt": "Chat",
+      "#mn-titre": "Countdown, visible to everyone", 'label[for="mn-min"]': "Other", "#mn-unite": "min", "#mn-lancer": "Start"
     };
     Object.keys(txt).forEach(function (sel) { var el = document.querySelector(sel); if (el) el.textContent = txt[sel]; });
     var attr = [
       ["#btn-partager", "title", "Copy the invitation link to send to your group"], ["#etat-conn", "title", "Connection"],
       ["#btn-rassembler", "title", "Invite everyone to come and see what you see"],
+      ["#btn-minuteur", "title", "Timer: start a countdown everyone can see"], ["#btn-minuteur", "aria-label", "Timer"],
+      ["#mn-temps", "aria-label", "Time left"],
       ["#z-moins", "aria-label", "Zoom out"], ["#z-plus", "aria-label", "Zoom in"],
       ["#fermer-panneau", "aria-label", "Close"], ["#modal-close", "aria-label", "Close"],
       ["#causerie-fermer", "aria-label", "Close the chat"], 
@@ -252,14 +263,19 @@
     var liste = document.querySelector("#aide-liste");
     if (liste) liste.innerHTML =
       '<li><b>Cards:</b> the facilitator fills the shared reserve; click « Place » (or drag the card) to bring it onto the board. The ⤢ button opens it large.</li>'
-      + '<li><b>Links:</b> Link tool, click the source card then the target. Click the line to annotate or delete it.</li>'
-      + '<li><b>Notes:</b> Note tool then click the board; drag to move, empty to delete.</li>'
+      + '<li><b>Links:</b> Link tool, click the source (card or note) then the target. Click the line to annotate or delete it.</li>'
+      + '<li><b>Notes:</b> Note tool then click the board; drag to move, double-click to select all the text, empty to delete.</li>'
+      + '<li><b>Several at once:</b> Ctrl+click (Cmd on Mac) cards and notes, or Ctrl+drag on the board to draw a rectangle; then drag one of them to move the group.</li>'
       + '<li><b>View:</b> zoom and panning are personal to each of you. "Fit all" reframes everything.</li>';
   }
 
   var API = "/.netlify/functions/fresque";
   var BASE = "../../";
-  var PLAN_W = 4400, PLAN_H = 2200, ZMIN = 0.20, ZMAX = 1.60, ZSTEP = 1.25, ZWHEEL = 1.06;
+  var PLAN_W = 6400, PLAN_H = 2200, ZMIN = 0.20, ZMAX = 1.60, ZSTEP = 1.25, ZWHEEL = 1.06;
+  /* PROPORTIONS DE L'ILLUSTRATION, celles des fichiers (1864 x 1324). La boite
+     etait en 1,6:1 avec `object-fit:cover` : le haut et le bas de chaque carte
+     etaient rognes dans toutes les miniatures. Meme valeur dans board.css. */
+  var RATIO_VIS = 1.408;
   // Polling adaptatif : rapide pendant l'activite (collaboration fluide),
   // econome au repos. On garde un mode rapide quelques secondes apres chaque
   // action locale ou changement recu.
@@ -296,7 +312,8 @@
    "causerie-pastille","btn-rail","rail-pastille","btn-main","main-rang",
    "mains-liste","mains-nb","mains-vide","mains-vider",
    "chat-fil","chat-vide","chat-form","chat-texte","chat-etat",
-   "chat-vite","chat-emo","chat-palette"].forEach(function (id) {
+   "chat-vite","chat-emo","chat-palette",
+   "minuteur","mn-temps","mn-pause","mn-plus","mn-stop","mn-prog","mn-annonce","btn-minuteur","menu-minuteur","mn-form","mn-min"].forEach(function (id) {
     E[id] = document.getElementById(id);
   });
   traduireStatique();
@@ -317,7 +334,13 @@
   function api(op, extra) {
     return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(Object.assign({ op: op }, extra)) })
-      .then(function (r) { return r.json().then(function (d) { return { http: r.ok, d: d }; }); });
+      .then(function (r) { return r.json().then(function (d) {
+        // Heure du serveur, pour le minuteur (voir `maintenantServeur`). Seules
+        // les reponses DIRECTES du serveur font foi : un etat relaye par un
+        // autre navigateur peut dater de plusieurs secondes.
+        if (d && d.etat && d.etat.heure) noterHeureServeur(d.etat.heure);
+        return { http: r.ok, d: d };
+      }); });
   }
   // Identite persistante par NAVIGATEUR (localStorage) : si on quitte puis on
   // revient (rechargement, coupure reseau, fermeture d'onglet), on reprend la
@@ -670,6 +693,7 @@
     rendreChat(vue);
     rendreTableau(vue.tableau);
     rendrePing(vue.ping);
+    rendreMinuteur(vue);
     majCoach();
     if (vue.clos) { flash(S.sessionClose); }
   }
@@ -1703,7 +1727,7 @@
       // une carte du tableau que quelqu'un d'autre est en train de deplacer
       // (glissParCarte) : elle sauterait entre deux positions. En revanche une
       // carte qui vient d'arriver, elle, doit toujours etre placee.
-      var fige = neuf ? false : (etat.dragN === c.n || glissParCarte[c.n] === 1);
+      var fige = neuf ? false : (etat.dragN === c.n || glissParCarte[c.n] === 1 || !!(etat.groupe && etat.groupe[c.n]));
       // Carte tiree par quelqu'un d'autre et dont le serveur vient de donner la
       // position d'arrivee : on ne la pose pas d'autorite (elle sauterait), on
       // ajoute ce point au tampon du geste. Le trajet se termine tout seul, a la
@@ -1729,6 +1753,7 @@
       el._id = t.id;
     });
     Object.keys(etat.elTextes).forEach(function (id) { if (!vusT[id]) { etat.elTextes[id].remove(); delete etat.elTextes[id]; } });
+    nettoyerMulti();
 
     dessinerFleches();
     majPlancher();
@@ -1783,7 +1808,11 @@
       // pour ne pas selectionner / tracer une fleche par accident.
       if (el._justDrag && Date.now() - el._justDrag < 320) { el._justDrag = 0; return; }
       if (estFleche(etat.outil)) { e.stopPropagation(); clicFleche(n, el); }
-      else if (etat.role === "animateur") { selCarte(n, el); }
+      else if (e.ctrlKey || e.metaKey) { e.stopPropagation(); basculerMulti("cartes", n, el); }
+      else {
+        if (multiTaille()) viderMulti();
+        if (etat.role === "animateur") selCarte(n, el);
+      }
     });
     glisserCarte(el, n);
     return el;
@@ -1974,6 +2003,10 @@
     var st = null, bouge = false;
     el.addEventListener("pointerdown", function (e) {
       if (etat.outil !== "deplacer" || e.target.closest(".agr") || (e.button && e.button !== 0)) return;
+      // Ctrl+clic : on compose une selection, on ne deplace rien (voir le clic).
+      if (e.ctrlKey || e.metaKey) { e.stopPropagation(); return; }
+      // Carte d'une selection multiple : tout le groupe part avec elle.
+      if (multi.cartes[n] && multiTaille() > 1) { glisserGroupe(e, el); return; }
       e.stopPropagation(); try { el.setPointerCapture(e.pointerId); } catch (x) {} el.style.cursor = "grabbing";
       etat.dragN = n; bouge = false; st = { mx: e.clientX, my: e.clientY, x: el._x || 0, y: el._y || 0 };
     });
@@ -2003,12 +2036,138 @@
     el.addEventListener("pointercancel", function (e) { fin(e, true); });
   }
 
+  /* ---------- Selection multiple ------------------------------------------
+     Ranger un lot de cartes, c'est deplacer cinq cartes et leurs notes : une
+     par une, c'etait cinq gestes et cinq occasions d'en oublier une.
+       Ctrl+clic (Cmd sur Mac)       ajoute ou retire une carte ou une note
+       Ctrl+glisser sur le fond      dessine un rectangle de selection
+       glisser un element choisi     deplace tout le groupe
+       clic ailleurs / Echap         vide la selection
+     La selection est PERSONNELLE (rien n'est envoye) ; seul le deplacement,
+     une action unique `deplacerGroupe`, est partage et s'annule d'un coup. */
+  var multi = { cartes: {}, textes: {} };
+  function multiTaille() { return Object.keys(multi.cartes).length + Object.keys(multi.textes).length; }
+  function elMulti(type, k) { return type === "cartes" ? etat.elCartes[k] : etat.elTextes[k]; }
+  function ajouterMulti(type, k) {
+    var el = elMulti(type, k); if (!el) return;
+    multi[type][k] = 1; el.classList.add("msel");
+  }
+  function basculerMulti(type, k, el) {
+    if (k == null || k === "" || String(k).charAt(0) === "~") return;   // note pas encore enregistree
+    // La carte deja selectionnee seule (barre de l'animateur·ice) entre dans le groupe.
+    if (etat.sel && etat.sel.type === "carte") { var n0 = etat.sel.n; deselect(true); ajouterMulti("cartes", n0); }
+    if (multi[type][k]) { delete multi[type][k]; if (el) el.classList.remove("msel"); }
+    else ajouterMulti(type, k);
+  }
+  function viderMulti() {
+    ["cartes", "textes"].forEach(function (type) {
+      Object.keys(multi[type]).forEach(function (k) { var el = elMulti(type, k); if (el) el.classList.remove("msel"); });
+      multi[type] = {};
+    });
+  }
+  // Un element qui quitte le tableau quitte aussi la selection.
+  function nettoyerMulti() {
+    ["cartes", "textes"].forEach(function (type) {
+      Object.keys(multi[type]).forEach(function (k) {
+        var el = elMulti(type, k);
+        if (!el) delete multi[type][k]; else el.classList.add("msel");
+      });
+    });
+  }
+  /* GLISSER LE GROUPE. Le decalage est borne pour que TOUT le groupe reste sur
+     le plan : sinon la carte la plus a droite butait contre le bord et le
+     serveur la ramenait, le groupe se deformait a la depose. */
+  function glisserGroupe(e, el) {
+    e.stopPropagation();
+    try { el.setPointerCapture(e.pointerId); } catch (x) {}
+    var membres = [];
+    Object.keys(multi.cartes).forEach(function (k) {
+      var c = etat.elCartes[k]; if (!c) return; dimCarte(c);
+      membres.push({ type: "c", k: +k, el: c, x: c._x || 0, y: c._y || 0, w: c._w, h: c._h });
+    });
+    Object.keys(multi.textes).forEach(function (id) {
+      var t = etat.elTextes[id]; if (!t) return;
+      membres.push({ type: "t", k: id, el: t, x: t._x || 0, y: t._y || 0, w: t.offsetWidth, h: t.offsetHeight });
+    });
+    var minDx = -Infinity, maxDx = Infinity, minDy = -Infinity, maxDy = Infinity;
+    membres.forEach(function (m) {
+      minDx = Math.max(minDx, -m.x); maxDx = Math.min(maxDx, PLAN_W - m.w - m.x);
+      minDy = Math.max(minDy, -m.y); maxDy = Math.min(maxDy, PLAN_H - m.h - m.y);
+    });
+    etat.groupe = {};
+    membres.forEach(function (m) { if (m.type === "c") etat.groupe[m.k] = 1; else m.el._drag = true; m.el.classList.add("en-groupe"); });
+    var st = { mx: e.clientX, my: e.clientY }, bouge = false;
+    function borneD(v, a, b) { return a > b ? 0 : Math.max(a, Math.min(b, v)); }
+    function placer(dx, dy) {
+      membres.forEach(function (m) {
+        m.el._x = m.x + dx; m.el._y = m.y + dy;
+        m.el.style.left = m.el._x + "px"; m.el.style.top = m.el._y + "px";
+      });
+      majFleches();
+    }
+    function mv(ev) {
+      if (!bouge && Math.abs(ev.clientX - st.mx) + Math.abs(ev.clientY - st.my) > 3) bouge = true;
+      if (!bouge) return;
+      placer(borneD((ev.clientX - st.mx) / etat.zoom, minDx, maxDx), borneD((ev.clientY - st.my) / etat.zoom, minDy, maxDy));
+    }
+    function fin(ev, annule) {
+      el.removeEventListener("pointermove", mv); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", cancel);
+      try { el.releasePointerCapture(ev.pointerId); } catch (x) {}
+      etat.groupe = null;
+      membres.forEach(function (m) { if (m.type === "t") m.el._drag = false; m.el.classList.remove("en-groupe"); });
+      if (!bouge) return;
+      if (annule) { placer(0, 0); return; }
+      el._justDrag = Date.now();
+      agir({ op: "deplacerGroupe",
+        cartes: membres.filter(function (m) { return m.type === "c"; }).map(function (m) { return { n: m.k, x: Math.round(m.el._x), y: Math.round(m.el._y) }; }),
+        textes: membres.filter(function (m) { return m.type === "t"; }).map(function (m) { return { id: m.k, x: Math.round(m.el._x), y: Math.round(m.el._y) }; }) });
+    }
+    function up(ev) { fin(ev, false); }
+    function cancel(ev) { fin(ev, true); }
+    el.addEventListener("pointermove", mv); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", cancel);
+  }
+  // Rectangle de selection (Ctrl+glisser sur le fond du tableau).
+  var lasso = null;
+  function debutLasso(e) {
+    var r = rectScene();
+    var div = document.createElement("div"); div.className = "lasso";
+    E.scene.appendChild(div);
+    lasso = { x0: e.clientX - r.left, y0: e.clientY - r.top, x1: e.clientX - r.left, y1: e.clientY - r.top, el: div };
+    majLasso();
+    try { E.scene.setPointerCapture(e.pointerId); } catch (x) {}
+  }
+  function majLasso() {
+    var x = Math.min(lasso.x0, lasso.x1), y = Math.min(lasso.y0, lasso.y1);
+    var s = lasso.el.style;
+    s.left = x + "px"; s.top = y + "px";
+    s.width = Math.abs(lasso.x1 - lasso.x0) + "px"; s.height = Math.abs(lasso.y1 - lasso.y0) + "px";
+  }
+  function bougerLasso(e) { var r = rectScene(); lasso.x1 = e.clientX - r.left; lasso.y1 = e.clientY - r.top; majLasso(); }
+  function finLasso(e) {
+    var l = lasso; lasso = null; l.el.remove();
+    try { E.scene.releasePointerCapture(e.pointerId); } catch (x) {}
+    // Rectangle dans le monde : tout ce qui le touche entre dans la selection.
+    var ax = (Math.min(l.x0, l.x1) - etat.panX) / etat.zoom, ay = (Math.min(l.y0, l.y1) - etat.panY) / etat.zoom;
+    var bx = (Math.max(l.x0, l.x1) - etat.panX) / etat.zoom, by = (Math.max(l.y0, l.y1) - etat.panY) / etat.zoom;
+    if (bx - ax < 3 && by - ay < 3) return;   // simple clic : rien
+    function touche(x, y, w, h) { return x < bx && x + w > ax && y < by && y + h > ay; }
+    Object.keys(etat.elCartes).forEach(function (k) {
+      var c = etat.elCartes[k]; dimCarte(c);
+      if (touche(c._x || 0, c._y || 0, c._w, c._h)) ajouterMulti("cartes", k);
+    });
+    Object.keys(etat.elTextes).forEach(function (id) {
+      var t = etat.elTextes[id];
+      if (id.charAt(0) !== "~" && touche(t._x || 0, t._y || 0, t.offsetWidth, t.offsetHeight)) ajouterMulti("textes", id);
+    });
+    if (multiTaille() > 1) flash(S.multiAide);
+  }
+
   /* ---------- Flèches ---------- */
   function estFleche(o) { return o === "fleche" || o === "fleche2"; }
   function clicFleche(n, el) {
     if (!etat.flecheDepart) {
       etat.flecheDepart = { n: n, el: el }; el.classList.add("depart");
-      etat.flecheCurseur = centreCarte(n); dessinerFlechesLive();
+      etat.flecheCurseur = centreBout(n); dessinerFlechesLive();
       flash(S.flecheEchap);
     }
     else if (etat.flecheDepart.n === n) { annulerFleche(); }
@@ -2029,7 +2188,7 @@
     dessinerFlechesLive();
     var now = Date.now();
     if (now - (etat._flTs || 0) < 55) return; etat._flTs = now;
-    envoyerWS({ t: "fl", de: etat.flecheDepart.n, x: Math.round(w.x), y: Math.round(w.y) });
+    envoyerWS({ t: "fl", de: boutVersRelais(etat.flecheDepart.n), x: Math.round(w.x), y: Math.round(w.y) });
   }
 
   /* TAILLE DES CARTES, MESUREE UNE FOIS. `offsetWidth` force le navigateur a
@@ -2050,6 +2209,23 @@
     dimCarte(el);
     return { x: (el._x || 0) + el._w / 2, y: (el._y || 0) + el._h / 2, w: el._w, h: el._h };
   }
+  /* EXTREMITES DE FLECHE : UNE CARTE OU UNE NOTE. Une carte est designee par
+     son numero, une note par son identifiant (« t12 », une chaine) : les deux
+     ne se confondent jamais. La taille d'une note change avec son texte, on la
+     lit donc a chaque fois (il y en a peu, et seulement celles qui sont reliees). */
+  function estNote(b) { return typeof b === "string"; }
+  function centreNote(id) {
+    var el = etat.elTextes[id]; if (!el) return null;
+    var w = el.offsetWidth || 80, h = el.offsetHeight || 30;
+    return { x: (el._x || 0) + w / 2, y: (el._y || 0) + h / 2, w: w, h: h };
+  }
+  function centreBout(b) { return estNote(b) ? centreNote(b) : centreCarte(b); }
+  function boutDe(x) { return typeof x === "string" ? x : +x; }
+  /* Le relais (infra/curseurs) convertit `de` en nombre : une note y passe donc
+     en NEGATIF (« t12 » -> -12), ce qui marche sans redeployer le relais. */
+  function boutVersRelais(b) { return estNote(b) ? -(+b.slice(1) || 0) : +b; }
+  function boutDuRelais(x) { x = +x || 0; return x < 0 ? "t" + (-x) : x; }
+  function clePaire(a, b) { a = String(a); b = String(b); return a < b ? a + "-" + b : b + "-" + a; }
   function bord(c, tx, ty) { var dx = tx - c.x, dy = ty - c.y; if (!dx && !dy) return { x: c.x, y: c.y };
     var hw = c.w / 2 + 4, hh = c.h / 2 + 4; var s = Math.min(dx ? hw / Math.abs(dx) : Infinity, dy ? hh / Math.abs(dy) : Infinity);
     return { x: c.x + dx * s, y: c.y + dy * s }; }
@@ -2069,7 +2245,7 @@
   function accroches(fleches) {
     var brut = [], parCarte = {};
     (fleches || []).forEach(function (f) {
-      var A = centreCarte(f.de), B = centreCarte(f.vers);
+      var A = centreBout(f.de), B = centreBout(f.vers);
       if (!A || !B) return;
       var e = { f: f, A: A, B: B, pa: bord(A, B.x, B.y), pb: bord(B, A.x, A.y) };
       e.angleA = Math.atan2(B.y - A.y, B.x - A.x);
@@ -2158,7 +2334,7 @@
     var acc = accroches(etat.vue.tableau.fleches);
     (etat.vue.tableau.fleches || []).forEach(function (f) {
       var e = acc[f.id]; if (!e) return;
-      var cle = Math.min(f.de, f.vers) + "-" + Math.max(f.de, f.vers); idx[cle] = (idx[cle] || 0); var k = idx[cle]++;
+      var cle = clePaire(f.de, f.vers); idx[cle] = (idx[cle] || 0); var k = idx[cle]++;
       var pa = e.pa, pb = e.pb;
       var mx = (pa.x + pb.x) / 2, my = (pa.y + pb.y) / 2, dx = pb.x - pa.x, dy = pb.y - pa.y, len = Math.hypot(dx, dy) || 1;
       var amp = Math.min(20, len * 0.09) * (k % 2 === 0 ? 1 : -1) * (1 + Math.floor(k / 2));
@@ -2218,7 +2394,7 @@
     _liveVide = !html;
   }
   function traitLive(de, x, y, coul) {
-    var A = centreCarte(de); if (!A) return "";
+    var A = centreBout(de); if (!A) return "";
     var p = bord(A, x, y);
     return '<path class="fl-live" d="M' + p.x.toFixed(1) + ',' + p.y.toFixed(1) + ' L' + x.toFixed(1) + ',' + y.toFixed(1) + '" stroke="' + coul + '"/>'
       + '<circle class="fl-live-pt" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" fill="' + coul + '"/>';
@@ -2286,7 +2462,8 @@
     }
   }
   function boutonCroix(cls, onClick) { var b = document.createElement("button"); b.className = cls; b.textContent = "✕"; b.addEventListener("click", onClick); E.scene.appendChild(b); return b; }
-  function deselect() {
+  function deselect(garderMulti) {
+    if (garderMulti !== true) viderMulti();
     if (etat.sel && etat.sel.type === "carte") { var el = etat.elCartes[etat.sel.n]; if (el) el.classList.remove("sel"); }
     // Valider le libelle en cours, et annuler l'envoi etale qui restait en
     // attente : sans cela il partait apres coup, sur un champ deja retire.
@@ -2386,17 +2563,40 @@
     el.addEventListener("pointerdown", function (e) { glisserTexte(e, el); });
     el.addEventListener("click", function (e) {
       if (el._justDrag && Date.now() - el._justDrag < 320) { el._justDrag = 0; return; }
-      e.stopPropagation(); editerTexte(el);
+      e.stopPropagation();
+      /* NOTE EN COURS D'EDITION : LE CLIC APPARTIENT AU NAVIGATEUR. Chaque clic
+         relancait l'edition, qui replace le curseur a la fin du texte : une
+         selection faite a la souris disparaissait donc au relachement, et le
+         double-clic ne selectionnait rien. */
+      if (el.getAttribute("contenteditable") === "true") return;
+      // Outil lien : une note se relie comme une carte (une fois enregistree).
+      if (estFleche(etat.outil)) { if (el._id && el._id.charAt(0) !== "~") clicFleche(el._id, el); return; }
+      if (e.ctrlKey || e.metaKey) { basculerMulti("textes", el._id, el); return; }
+      if (multiTaille()) viderMulti();
+      editerTexte(el);
+    });
+    // Double-clic : tout le texte de la note est selectionne, pret a remplacer.
+    el.addEventListener("dblclick", function (e) {
+      e.stopPropagation();
+      if (estFleche(etat.outil) || e.ctrlKey || e.metaKey) return;
+      editerTexte(el, true);
     });
     return el;
   }
-  function editerTexte(el) {
+  function selectionnerTout(el, tout) {
+    var sel = window.getSelection(), rng = document.createRange(); rng.selectNodeContents(el);
+    if (!tout) rng.collapse(false);
+    sel.removeAllRanges(); sel.addRange(rng);
+  }
+  function editerTexte(el, tout) {
     // Note toute neuve, pas encore enregistree cote serveur : c'est
     // creerNoteLocale qui pilote la frappe (et la creation). On ne remplace pas
     // ses gestionnaires, sinon la note n'est jamais creee.
-    if (!el._id) { try { el.focus(); } catch (e) {} return; }
+    if (!el._id) { try { el.focus(); } catch (e) {} if (tout) selectionnerTout(el, true); return; }
+    // Deja en edition (double-clic) : on ne touche qu'a la selection.
+    if (el.getAttribute("contenteditable") === "true") { if (tout) selectionnerTout(el, true); return; }
     el.setAttribute("contenteditable", "true"); el.focus();
-    var sel = window.getSelection(), rng = document.createRange(); rng.selectNodeContents(el); rng.collapse(false); sel.removeAllRanges(); sel.addRange(rng);
+    selectionnerTout(el, tout);
     ouvrirCtrlTaille("texte", el._id);
     el.oninput = function () {
       if (!el._id) return;
@@ -2404,6 +2604,7 @@
       // pousse jamais un contenu vide en cours de frappe : cote serveur, une note
       // videe est supprimee (ce que l'on ne veut qu'au relachement, au blur).
       envoyerWS({ t: "note", cid: el._id, v: el.textContent, x: el._x || 0, y: el._y || 0 });
+      majFleches();   // la note grandit en s'ecrivant : ses fleches suivent son bord
       frappe("note:" + el._id, 250, function () {
         var c = el.textContent.trim(); if (c) agir({ op: "modifierTexte", id: el._id, contenu: c });
       });
@@ -2417,10 +2618,14 @@
   }
   function glisserTexte(e, el) {
     if (el.getAttribute("contenteditable") === "true" || etat.outil !== "deplacer" || (e.button && e.button !== 0)) return;
+    // Ctrl+clic : on compose une selection, on ne deplace rien (voir le clic).
+    if (e.ctrlKey || e.metaKey) { e.stopPropagation(); return; }
+    if (el._id && multi.textes[el._id] && multiTaille() > 1) { glisserGroupe(e, el); return; }
     e.stopPropagation(); try { el.setPointerCapture(e.pointerId); } catch (x) {} el._drag = true;
     var bouge = false, st = { mx: e.clientX, my: e.clientY, x: el._x || 0, y: el._y || 0 };
     function mv(ev) { if (!bouge && Math.abs(ev.clientX - st.mx) + Math.abs(ev.clientY - st.my) > 3) bouge = true;
-      var x = st.x + (ev.clientX - st.mx) / etat.zoom, y = st.y + (ev.clientY - st.my) / etat.zoom; el._x = x; el._y = y; el.style.left = x + "px"; el.style.top = y + "px"; }
+      var x = st.x + (ev.clientX - st.mx) / etat.zoom, y = st.y + (ev.clientY - st.my) / etat.zoom; el._x = x; el._y = y; el.style.left = x + "px"; el.style.top = y + "px";
+      majFleches(); }
     function fin(ev, annule) {
       el.removeEventListener("pointermove", mv); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", cancel);
       el._drag = false; try { el.releasePointerCapture(ev.pointerId); } catch (x) {}
@@ -2532,6 +2737,15 @@
       case "deplacerTexte": {
         var t1 = textes.filter(function (t) { return t.id === d.id; })[0]; if (!t1) return null;
         return { op: "deplacerTexte", id: d.id, x: t1.x, y: t1.y };
+      }
+      case "deplacerGroupe": {
+        var gc = [], gt = [];
+        (d.cartes || []).forEach(function (o) { var cg = carte(+o.n); if (cg) gc.push({ n: cg.n, x: cg.x, y: cg.y }); });
+        (d.textes || []).forEach(function (o) {
+          var tg = textes.filter(function (t) { return t.id === o.id; })[0];
+          if (tg) gt.push({ id: tg.id, x: tg.x, y: tg.y });
+        });
+        return gc.length || gt.length ? { op: "deplacerGroupe", cartes: gc, textes: gt } : null;
       }
       case "modifierTexte": {
         var t2 = textes.filter(function (t) { return t.id === d.id; })[0]; if (!t2) return null;
@@ -2718,7 +2932,10 @@
         if (fp.pointille) delete fp.pointille; else fp.pointille = true;
         break;
       }
-      case "supprimerTexte": tab.textes = tab.textes.filter(function (t) { return t.id !== d.id; }); break;
+      case "supprimerTexte":
+        tab.textes = tab.textes.filter(function (t) { return t.id !== d.id; });
+        tab.fleches = tab.fleches.filter(function (f) { return f.de !== d.id && f.vers !== d.id; });
+        break;
       case "deplacerCarte": {
         var c = tab.cartes.filter(function (x) { return x.n === n; })[0];
         if (!c) return false; c.x = Math.round(d.x); c.y = Math.round(d.y); break;
@@ -2730,9 +2947,27 @@
       case "creerFleche": {
         // Le serveur attribue le vrai identifiant ; en attendant on en pose un
         // provisoire, remplace des que l'etat autoritaire arrive.
-        if (!surTable(+d.de) || !surTable(+d.vers) || +d.de === +d.vers) return false;
-        tab.fleches.push({ id: "~" + (++seqProv), de: +d.de, vers: +d.vers, bidir: !!d.bidir, libelle: "" });
+        var de = boutDe(d.de), ve = boutDe(d.vers);
+        function present(b) { return estNote(b) ? tab.textes.some(function (t) { return t.id === b; }) : surTable(b); }
+        if (!present(de) || !present(ve) || de === ve) return false;
+        tab.fleches.push({ id: "~" + (++seqProv), de: de, vers: ve, bidir: !!d.bidir, libelle: "" });
         break;
+      }
+      case "deplacerGroupe": {
+        (d.cartes || []).forEach(function (o) {
+          var cg = tab.cartes.filter(function (x) { return x.n === +o.n; })[0];
+          if (cg) { cg.x = Math.round(o.x); cg.y = Math.round(o.y); }
+        });
+        (d.textes || []).forEach(function (o) {
+          var tg = tab.textes.filter(function (x) { return x.id === o.id; })[0];
+          if (tg) { tg.x = Math.round(o.x); tg.y = Math.round(o.y); }
+        });
+        break;
+      }
+      case "minuteur": {
+        appliquerMinuteur(v, d);
+        if (!muet) rendreMinuteur(v);
+        return true;
       }
       case "libellerFleche": {
         var f1 = tab.fleches.filter(function (x) { return x.id === d.id; })[0];
@@ -2741,7 +2976,10 @@
       case "modifierTexte": {
         var t2 = tab.textes.filter(function (x) { return x.id === d.id; })[0];
         if (!t2) return false; t2.contenu = String(d.contenu == null ? "" : d.contenu).slice(0, 280);
-        if (!t2.contenu.trim()) tab.textes = tab.textes.filter(function (x) { return x.id !== d.id; });
+        if (!t2.contenu.trim()) {
+          tab.textes = tab.textes.filter(function (x) { return x.id !== d.id; });
+          tab.fleches = tab.fleches.filter(function (f) { return f.de !== d.id && f.vers !== d.id; });
+        }
         break;
       }
       case "taillerFleche": {
@@ -2867,6 +3105,121 @@
       if (cible) cible[champ] = v;
     }
   }
+
+  /* ---------- Minuteur (compte a rebours partage) ---------------------------
+     L'animateur·ice choisit une duree, tout le monde voit le temps restant en
+     haut du tableau. Le serveur garde une HEURE DE FIN (voir `minuteur` dans
+     serveur/src/regles.js) ; chacun compte a rebours chez soi, avec sa propre
+     horloge corrigee de son ecart avec celle du serveur. Rien ne circule
+     pendant le decompte. */
+  var decalage = 0;           // heure du serveur - heure locale
+  function noterHeureServeur(h) { decalage = +h - Date.now(); }
+  function maintenantServeur() { return Date.now() + decalage; }
+  function appliquerMinuteur(v, d) {
+    var m = v.minuteur, now = maintenantServeur();
+    switch (d.action) {
+      case "lancer": v.minuteur = { duree: +d.duree, fin: now + (+d.duree) }; break;
+      case "pause": if (m && m.fin != null) v.minuteur = { duree: m.duree, reste: Math.max(0, m.fin - now) }; break;
+      case "reprendre": if (m && m.reste != null) v.minuteur = { duree: m.duree, fin: now + m.reste }; break;
+      case "ajouter":
+        if (m) v.minuteur = m.fin != null ? { duree: m.duree, fin: Math.max(m.fin, now) + (+d.ms) }
+          : { duree: m.duree, reste: m.reste + (+d.ms) };
+        break;
+      case "arreter": v.minuteur = null; break;
+    }
+  }
+  function resteMinuteur(m) {
+    if (!m) return 0;
+    return Math.max(0, m.fin != null ? m.fin - maintenantServeur() : (m.reste || 0));
+  }
+  function deuxChiffres(x) { return (x < 10 ? "0" : "") + x; }
+  function formatDuree(ms) {
+    var s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), mn = Math.floor((s % 3600) / 60), sec = s % 60;
+    return (h ? h + ":" + deuxChiffres(mn) : mn) + ":" + deuxChiffres(sec);
+  }
+  var ICO_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1" fill="currentColor"/><rect x="13.9" y="5" width="3.6" height="14" rx="1" fill="currentColor"/></svg>';
+  var ICO_LECTURE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2Z" fill="currentColor"/></svg>';
+  var ICO_RELANCER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>';
+  var mnTimer = 0, mnEtatBouton = "", mnFiniPour = null, mnTxt = "";
+  function rendreMinuteur(v) {
+    var m = v && v.minuteur, box = E.minuteur; if (!box) return;
+    if (!m) {
+      box.hidden = true; E.scene.classList.remove("minuteur-on");
+      clearInterval(mnTimer); mnTimer = 0;
+      return;
+    }
+    box.hidden = false; E.scene.classList.add("minuteur-on");
+    ticMinuteur();
+    if (!mnTimer) mnTimer = setInterval(ticMinuteur, 250);
+  }
+  function ticMinuteur() {
+    var m = etat.vue && etat.vue.minuteur, box = E.minuteur;
+    if (!m) { rendreMinuteur(null); return; }
+    var r = resteMinuteur(m), enPause = m.fin == null, fini = !enPause && r <= 0;
+    var txt = formatDuree(r);
+    if (txt !== mnTxt) { E["mn-temps"].textContent = txt; mnTxt = txt; }
+    E["mn-prog"].style.transform = "scaleX(" + (m.duree ? Math.min(1, r / m.duree) : 0).toFixed(4) + ")";
+    box.classList.toggle("pause", enPause);
+    box.classList.toggle("bientot", !enPause && !fini && r <= 60000);
+    box.classList.toggle("fini", fini);
+    // Bouton principal : pause, reprise, ou relance d'une duree terminee.
+    var eb = fini ? "relancer" : (enPause ? "reprendre" : "pause");
+    if (eb !== mnEtatBouton && E["mn-pause"]) {
+      mnEtatBouton = eb;
+      var b = E["mn-pause"], lib = eb === "relancer" ? S.mnRelancer : (eb === "reprendre" ? S.mnReprendre : S.mnPause);
+      b.innerHTML = eb === "relancer" ? ICO_RELANCER : (eb === "reprendre" ? ICO_LECTURE : ICO_PAUSE);
+      b.title = lib; b.setAttribute("aria-label", lib);
+    }
+    // La fin se signale une fois : la pastille bat quelques secondes, et le
+    // lecteur d'ecran l'annonce. Pas de son : il couvrirait la personne qui parle.
+    if (fini && mnFiniPour !== m.fin) {
+      mnFiniPour = m.fin;
+      E["mn-annonce"].textContent = S.minuteurFini;
+      if (!mvtReduit) { box.classList.remove("sonne"); void box.offsetWidth; box.classList.add("sonne"); }
+    }
+    if (!fini) { box.classList.remove("sonne"); if (E["mn-annonce"].textContent) E["mn-annonce"].textContent = ""; }
+  }
+  function lancerMinuteur(minutes) {
+    var mn = Math.round(+minutes);
+    if (!(mn >= 1 && mn <= 180)) { flash(S.mnDureeInvalide); return false; }
+    agir({ op: "minuteur", action: "lancer", duree: mn * 60000 });
+    return true;
+  }
+  (function () {
+    var b = E["btn-minuteur"], menu = E["menu-minuteur"];
+    if (!b || !menu) return;
+    E["mn-plus"].title = S.mnPlus; E["mn-plus"].setAttribute("aria-label", S.mnPlus);
+    E["mn-stop"].title = S.mnStop; E["mn-stop"].setAttribute("aria-label", S.mnStop);
+    function ouvrir(o) {
+      menu.hidden = !o; b.setAttribute("aria-expanded", o ? "true" : "false");
+      if (o) { var p = menu.querySelector("[data-min]"); try { if (p) p.focus(); } catch (x) {} }
+    }
+    b.addEventListener("click", function (e) { e.stopPropagation(); ouvrir(menu.hidden); });
+    menu.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var p = e.target.closest("[data-min]");
+      if (p && lancerMinuteur(p.getAttribute("data-min"))) ouvrir(false);
+    });
+    E["mn-form"].addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (lancerMinuteur(E["mn-min"].value)) ouvrir(false);
+    });
+    E["mn-min"].addEventListener("keydown", function (e) { e.stopPropagation(); });
+    document.addEventListener("click", function (e) {
+      if (!menu.hidden && !menu.contains(e.target) && !b.contains(e.target)) ouvrir(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !menu.hidden) { ouvrir(false); try { b.focus(); } catch (x) {} }
+    });
+    E["mn-pause"].addEventListener("click", function () {
+      var m = etat.vue && etat.vue.minuteur; if (!m) return;
+      if (m.fin == null) agir({ op: "minuteur", action: "reprendre" });
+      else if (resteMinuteur(m) <= 0) agir({ op: "minuteur", action: "lancer", duree: m.duree });
+      else agir({ op: "minuteur", action: "pause" });
+    });
+    E["mn-plus"].addEventListener("click", function () { agir({ op: "minuteur", action: "ajouter", ms: 60000 }); });
+    E["mn-stop"].addEventListener("click", function () { agir({ op: "minuteur", action: "arreter" }); });
+  })();
 
   /* ---------- Ping (cercle qui s'agrandit) ---------- */
   // Un seul ping courant cote serveur ; on n'anime que s'il est recent et pas
@@ -3212,7 +3565,7 @@
       case "gliss": recevoirGliss(m); return;
       case "gliss0": cloturerGliss(m.id); return;
       case "voir": recevoirAppelVue(m); return;
-      case "fl": flLive[m.id] = { de: +m.de || 0, x: +m.x || 0, y: +m.y || 0, ts: Date.now() }; dessinerFlechesLive(); return;
+      case "fl": flLive[m.id] = { de: boutDuRelais(m.de), x: +m.x || 0, y: +m.y || 0, ts: Date.now() }; dessinerFlechesLive(); return;
       case "fl0": delete flLive[m.id]; dessinerFlechesLive(); return;
       case "lib": libelleEnDirect(m.cid, m.v); return;
       case "note": noteEnDirect(m.cid, m.v, m.x, m.y); return;
@@ -3753,6 +4106,10 @@
   E.scene.addEventListener("pointerdown", function (e) {
     if (!fondScene(e.target)) return;
     if (etat.outil === "texte") { e.preventDefault(); var w = versMonde(e.clientX, e.clientY); creerNoteLocale(w.x, w.y); setOutil("deplacer"); return; }
+    // Ctrl+glisser sur le fond : rectangle de selection, qui AJOUTE a la selection.
+    if ((e.ctrlKey || e.metaKey) && etat.outil === "deplacer" && !e.button && e.pointerType !== "touch") {
+      annulerFleche(); stopVueAnim(); debutLasso(e); return;
+    }
     annulerFleche(); deselect();
     stopVueAnim();   // la main de l'utilisateur l'emporte toujours sur un recadrage en cours
     pan = { mx: e.clientX, my: e.clientY, px: etat.panX, py: etat.panY }; E.scene.classList.add("grabbing"); E.scene.setPointerCapture(e.pointerId);
@@ -3763,11 +4120,11 @@
     if (!fondScene(e.target)) return;
     var w = versMonde(e.clientX, e.clientY); creerNoteLocale(w.x, w.y);
   });
-  E.scene.addEventListener("pointermove", function (e) { if (!pan) return; etat.panX = pan.px + (e.clientX - pan.mx); etat.panY = pan.py + (e.clientY - pan.my); clampPan(); applyView(); majFleches(); });
+  E.scene.addEventListener("pointermove", function (e) { if (lasso) { bougerLasso(e); return; } if (!pan) return; etat.panX = pan.px + (e.clientX - pan.mx); etat.panY = pan.py + (e.clientY - pan.my); clampPan(); applyView(); majFleches(); });
   // Curseur en direct : on diffuse sa position (throttlee) en permanence, meme
   // pendant un glissement de carte (l'evenement remonte jusqu'a la scene).
   E.scene.addEventListener("pointermove", function (e) { envoyerCurseur(e.clientX, e.clientY); suivreFleche(e.clientX, e.clientY); });
-  E.scene.addEventListener("pointerup", function (e) { pan = null; E.scene.classList.remove("grabbing"); try { E.scene.releasePointerCapture(e.pointerId); } catch (x) {} });
+  E.scene.addEventListener("pointerup", function (e) { if (lasso) { finLasso(e); return; } pan = null; E.scene.classList.remove("grabbing"); try { E.scene.releasePointerCapture(e.pointerId); } catch (x) {} });
   E.scene.addEventListener("wheel", function (e) { e.preventDefault(); var r = rectScene(); zoomVers(etat.zoom * (e.deltaY < 0 ? ZWHEEL : 1 / ZWHEEL), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
 
   /* PINCEMENT A DEUX DOIGTS (tablette, ecran tactile).
@@ -4415,7 +4772,7 @@
 
       cartes.forEach(function (cc) {
         var c = etat.cartes[cc.n], el = etat.elCartes[cc.n];
-        var w = el ? el.offsetWidth : 150, h = el ? el.offsetHeight : 150, visH = Math.round(w / 1.6);
+        var w = el ? el.offsetWidth : 150, h = el ? el.offsetHeight : 150, visH = Math.round(w / RATIO_VIS);
         var g = ['<g transform="translate(' + cc.x + ',' + cc.y + ')">'];
         g.push('<rect x="0" y="0" width="' + w + '" height="' + h + '" rx="10" fill="#ffffff" stroke="#e6e2da"/>');
         var img = imagesCartes && imagesCartes[cc.n];
@@ -4508,7 +4865,7 @@
     var acc = accroches(fleches);
     fleches.forEach(function (f) {
       var e = acc[f.id]; if (!e) return;
-      var cle = Math.min(f.de, f.vers) + "-" + Math.max(f.de, f.vers); idx[cle] = (idx[cle] || 0); var k = idx[cle]++;
+      var cle = clePaire(f.de, f.vers); idx[cle] = (idx[cle] || 0); var k = idx[cle]++;
       var pa = e.pa, pb = e.pb;
       var mx = (pa.x + pb.x) / 2, my = (pa.y + pb.y) / 2, dx = pb.x - pa.x, dy = pb.y - pa.y, len = Math.hypot(dx, dy) || 1;
       var amp = Math.min(20, len * 0.09) * (k % 2 === 0 ? 1 : -1) * (1 + Math.floor(k / 2));
@@ -4537,7 +4894,7 @@
       teteFleche(ctx, tr.cx, tr.cy, tr.pb.x, tr.pb.y); if (f.bidir) teteFleche(ctx, tr.cx, tr.cy, tr.pa.x, tr.pa.y);
     });
     cartes.forEach(function (cc) {
-      var c = etat.cartes[cc.n], el = etat.elCartes[cc.n], x = cc.x, y = cc.y, w = el ? el.offsetWidth : 150, h = el ? el.offsetHeight : 150, visH = Math.round(w / 1.6);
+      var c = etat.cartes[cc.n], el = etat.elCartes[cc.n], x = cc.x, y = cc.y, w = el ? el.offsetWidth : 150, h = el ? el.offsetHeight : 150, visH = Math.round(w / RATIO_VIS);
       ctx.save(); coinRond(ctx, x, y, w, h, 10); ctx.fillStyle = "#fff"; ctx.fill();
       ctx.save(); coinRond(ctx, x, y, w, visH, 10); ctx.clip(); ctx.fillStyle = "#14110d"; ctx.fillRect(x, y, w, visH);
       // Illustration rechargee pour l'export (voir chargerImagesExport). On ne

@@ -280,3 +280,50 @@ body.lobby-animateur #lobby .lobby-cols>section:last-of-type{display:none}
 .pool-carte .vis .agr{position:absolute;top:4px;right:4px;width:19px;height:19px;border:0;border-radius:5px;
   background:var(--agr-bg);color:var(--ink);display:grid;place-items:center;font-size:.7rem;cursor:pointer;padding:0}
 .pool-carte .vis .agr:hover,.pool-carte .vis .agr:focus-visible{background:var(--accent);color:var(--sur-accent)}
+
+/* MINUTEUR. Une pastille en haut du tableau, visible de tout le monde. Elle se
+   lit de loin (chiffres tabulaires, qui ne dansent pas d'une seconde a
+   l'autre), se fait discrete tant qu'il reste du temps, et ne prend la couleur
+   d'alerte qu'a la derniere minute. Les commandes ne sont qu'a l'animateur·ice. */
+.minuteur-wrap{position:relative;align-items:center}
+.topbar .minuteur-wrap .btn.ico{width:2.15rem;padding:0;justify-content:center}
+.minuteur-wrap .btn.ico svg{width:1.15rem;height:1.15rem;flex:0 0 auto}
+.minuteur-wrap .btn[aria-expanded="true"]{background:var(--accent-doux);border-color:var(--accent)}
+.menu-minuteur{left:0;right:auto;min-width:15.5rem;gap:.5rem;padding:.6rem}
+.mn-titre{margin:0;font-family:var(--f-ui);font-size:.78rem;font-weight:600;color:var(--gris)}
+.mn-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem}
+.menu-aff .mn-presets .btn{justify-content:center;width:auto;font-variant-numeric:tabular-nums}
+.mn-presets .btn:hover{background:var(--accent-doux);border-color:var(--accent)}
+.mn-autre{display:flex;align-items:center;gap:.4rem;font-family:var(--f-ui);font-size:.82rem;color:var(--ink);
+  border-top:1px solid var(--ligne);padding-top:.5rem}
+.mn-autre input{width:3.6rem;font:inherit;font-weight:600;padding:.3rem .4rem;border:1px solid var(--ligne);border-radius:7px;
+  background:var(--surface);color:var(--ink);text-align:right}
+.mn-autre input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.menu-aff .mn-autre .btn{width:auto;margin-left:auto;justify-content:center}
+
+.minuteur{position:absolute;top:.6rem;left:50%;transform:translateX(-50%);z-index:27;
+  display:flex;align-items:center;gap:.35rem;padding:.3rem .35rem .3rem .85rem;overflow:hidden;
+  background:var(--panel);color:var(--ink);border:1px solid var(--ligne);border-radius:999px;
+  box-shadow:0 6px 18px rgba(27,26,23,.14);font-family:var(--f-ui)}
+body:not(.role-animateur) .minuteur{padding-right:.85rem}
+.mn-temps{font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em;min-width:3.2ch;text-align:center}
+.mn-ctrl{gap:.15rem;align-items:center}
+.mn-b{border:0;background:transparent;color:var(--gris);width:1.9rem;height:1.9rem;border-radius:999px;
+  display:grid;place-items:center;padding:0;font-size:.8rem;font-weight:700;cursor:pointer}
+.mn-b svg{width:.95rem;height:.95rem}
+.mn-b:hover{background:var(--accent-doux);color:var(--ink)}
+.mn-b:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mn-barre{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}
+.mn-barre i{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transition:transform .25s linear}
+.minuteur.pause .mn-temps{opacity:.55}
+.minuteur.pause .mn-barre i{background:var(--gris-clair)}
+.minuteur.bientot{border-color:var(--accent)}
+.minuteur.bientot .mn-temps{color:var(--accent-txt)}
+.minuteur.fini{background:#c1444e;border-color:#c1444e;color:#fff}
+.minuteur.fini .mn-b{color:#fff}
+.minuteur.fini .mn-b:hover{background:rgba(255,255,255,.2)}
+.minuteur.sonne{animation:mn-sonne .6s ease-in-out 4}
+@keyframes mn-sonne{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.12)}}
+/* L'encadre de survol et l'invitation « Voir » vivent au meme endroit : ils
+   descendent d'un cran quand le minuteur est affiche. */
+.scene.minuteur-on .survol-carte,.scene.minuteur-on .appel-vue{top:3.5rem}

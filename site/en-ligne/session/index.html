@@ -81,6 +81,31 @@
       <!-- Reserve a l'animateur·ice : propose aux autres de venir voir sa vue.
            Proposer, jamais imposer (voir envoyerAppelVue dans session.js). -->
       <button class="btn anim-only" id="btn-rassembler" title="Proposer aux autres de venir voir ce que vous voyez">Rassembler</button>
+      <!-- MINUTEUR (animateur·ice) : un clic sur une duree lance un compte a
+           rebours que tout le monde voit en haut du tableau. -->
+      <div class="minuteur-wrap anim-only">
+        <button class="btn ico" id="btn-minuteur" aria-haspopup="true" aria-expanded="false" aria-controls="menu-minuteur"
+          aria-label="Minuteur" title="Minuteur : lancer un compte à rebours visible de tous">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.6"/><path d="M9.5 2.5h5"/><path d="M12 2.5V6"/></svg>
+        </button>
+        <div class="menu-aff menu-minuteur" id="menu-minuteur" hidden>
+          <p class="mn-titre" id="mn-titre">Compte à rebours, visible de tous</p>
+          <div class="mn-presets" role="group" aria-labelledby="mn-titre">
+            <button type="button" class="btn" data-min="1">1 min</button>
+            <button type="button" class="btn" data-min="3">3 min</button>
+            <button type="button" class="btn" data-min="5">5 min</button>
+            <button type="button" class="btn" data-min="10">10 min</button>
+            <button type="button" class="btn" data-min="15">15 min</button>
+            <button type="button" class="btn" data-min="20">20 min</button>
+          </div>
+          <form class="mn-autre" id="mn-form">
+            <label for="mn-min">Autre</label>
+            <input id="mn-min" type="number" min="1" max="180" step="1" value="7" inputmode="numeric">
+            <span id="mn-unite">min</span>
+            <button class="btn primaire" id="mn-lancer" type="submit">Lancer</button>
+          </form>
+        </div>
+      </div>
     </div>
 
     <div class="bz bz-c" id="zone-outils">
@@ -150,13 +175,25 @@
 
   <div class="scene" id="scene">
     <div class="survol-carte" id="survol-carte" hidden></div>
+    <!-- Le minuteur, tel que tout le monde le voit. Les commandes ne sont
+         affichees qu'a l'animateur·ice. -->
+    <div class="minuteur" id="minuteur" hidden>
+      <span class="mn-temps" id="mn-temps" role="timer" aria-label="Temps restant">0:00</span>
+      <span class="mn-ctrl anim-only">
+        <button type="button" class="mn-b" id="mn-pause"></button>
+        <button type="button" class="mn-b mn-plus" id="mn-plus">+1</button>
+        <button type="button" class="mn-b" id="mn-stop">✕</button>
+      </span>
+      <span class="mn-barre" aria-hidden="true"><i id="mn-prog"></i></span>
+    </div>
+    <p class="sr-only" id="mn-annonce" role="status" aria-live="polite"></p>
     <div class="aide" id="aide"></div>
     <div id="monde">
       <div class="plan-bord"></div>
-      <svg id="fleches" viewBox="0 0 4400 2200"></svg>
+      <svg id="fleches" viewBox="0 0 6400 2200"></svg>
       <!-- Traces ephemeres (fleche en cours de trace, la sienne et celle des
            autres) : couche separee pour ne pas reconstruire les vraies fleches. -->
-      <svg id="fleches-live" viewBox="0 0 4400 2200" aria-hidden="true"></svg>
+      <svg id="fleches-live" viewBox="0 0 6400 2200" aria-hidden="true"></svg>
     </div>
     <!-- Réserve commune (visible de tou·tes) : cartes proposées par l'animateur.
          Le mot « pool » ne subsiste que dans le code (id, classes, ops serveur). -->
@@ -240,8 +277,9 @@
       <ul class="aide-liste" id="aide-liste">
         <li><b>Déplacer :</b> glissez une carte pour la déplacer ; glissez une zone vide pour vous déplacer.</li>
         <li><b>Cartes :</b> l'animateur·ice met des cartes dans la réserve commune ; chacun·e clique « Poser » (ou glisse la carte) pour l'amener sur le tableau. Le bouton ⤢ agrandit une carte.</li>
-        <li><b>Liens :</b> cliquez « Lien », puis la carte de départ et la carte d'arrivée. Sélectionnez une flèche pour l'annoter, la supprimer ou la passer en double sens (↔).</li>
-        <li><b>Notes :</b> double-cliquez sur une zone vide du tableau ; glissez pour déplacer, videz pour supprimer.</li>
+        <li><b>Liens :</b> cliquez « Lien », puis le départ et l'arrivée (une carte ou une note). Sélectionnez une flèche pour l'annoter, la supprimer ou la passer en double sens (↔).</li>
+        <li><b>Notes :</b> double-cliquez sur une zone vide du tableau ; glissez pour déplacer, double-cliquez pour sélectionner tout le texte, videz pour supprimer.</li>
+        <li><b>Plusieurs à la fois :</b> Ctrl+clic (Cmd sur Mac) sur des cartes et des notes, ou Ctrl+glisser sur le tableau pour tracer un rectangle ; glissez ensuite l'une d'elles pour déplacer le groupe.</li>
         <li><b>Vue :</b> molette pour zoomer ; zoom et déplacement sont propres à chacun. « Tout voir » recadre.</li>
       </ul>
       <button class="btn large" id="revoir-tuto">Revoir le tutoriel</button>

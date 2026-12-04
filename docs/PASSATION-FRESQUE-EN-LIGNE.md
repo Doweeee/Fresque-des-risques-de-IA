@@ -578,6 +578,18 @@ vrais chiffres. Le banc `direct.mjs` journalise aussi l'arrivée des messages du
 relais, ce qui permet de séparer ce qui vient de l'émetteur de ce qui vient du
 récepteur.
 
+### Retours d'animation : notes reliées, minuteur, sélection multiple
+
+| Point remonté | Ce qui a été fait |
+|---|---|
+| Pas de flèche vers une note | Une extrémité de flèche est un numéro de carte OU un identifiant de note (`"t12"`). Règle `creerFleche` (fonction `bout`), rendu (`centreBout`), export, tracé en direct. Le relais convertit `de` en nombre : une note y voyage en négatif (`-12`), sans redéployer le relais |
+| Supprimer une note laissait ses flèches | `supprimerTexte` et une note vidée (`modifierTexte`) suppriment les flèches qui la touchent, comme `retirerCarte` |
+| Pas de minuteur commun | Op `minuteur` (animateur·ice) : `lancer`, `pause`, `reprendre`, `ajouter`, `arreter`. Le serveur stocke une HEURE DE FIN, pas un temps qui s'écoule ; la vue expose `heure` (horloge du serveur) et chacun corrige son propre décalage. Pastille en haut du tableau pour tout le monde, commandes pour l'animateur·ice seulement |
+| Déplacer plusieurs cartes à la fois | Ctrl/Cmd+clic, ou Ctrl/Cmd+glisser sur le fond (rectangle). Sélection locale ; le déplacement est UNE action `deplacerGroupe` (une version, une annulation) |
+| « Barrière invisible » à droite | Le serveur bornait à 3200 de large quand le client affichait 4400 : une carte posée au-delà de 3050 était ramenée. Les deux passent à 6400 (`PLAN_W` dans `regles.js` et `session.js`, `#monde` dans `board.css`) |
+| Miniatures rognées | Les illustrations font 1,408:1 et la boîte était en 1,6:1 avec `object-fit:cover`. La boîte suit le fichier (`RATIO_VIS`), l'export aussi |
+| Sélection de texte dans une note | Chaque clic relançait l'édition et replaçait le curseur en fin de texte ; et `.c-texte{user-select:none}` l'emportait sur la règle des champs éditables. Le clic dans une note en édition appartient au navigateur, le double-clic sélectionne tout |
+
 ## 2. À SURVEILLER EN PRODUCTION
 
 Rien de ce qui suit n'est testable hors de Netlify : à vérifier au premier

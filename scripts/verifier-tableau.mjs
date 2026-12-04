@@ -1181,7 +1181,7 @@ await bloc("Tactile et export", async () => {
         const plates = [];
         for (const c of cartes) {
           const vx = Math.round((c.x - minx) * ech), vy = Math.round((c.y - miny) * ech);
-          const vw = Math.round(c.w * ech), vh = Math.round((c.w / 1.6) * ech);
+          const vw = Math.round(c.w * ech), vh = Math.round((c.w / 1.408) * ech);
           if (vw < 8 || vh < 8) continue;
           const d = cx.getImageData(vx + 3, vy + 3, vw - 6, vh - 6).data;
           let s = 0, s2 = 0, n = 0;
@@ -1209,7 +1209,7 @@ await bloc("Tactile et export", async () => {
         let ecartCadrage = -1;
         if (c1) {
           const vx = Math.round((c1.x - minx) * ech), vy = Math.round((c1.y - miny) * ech);
-          const vw = Math.round(c1.w * ech), vh = Math.round((c1.w / 1.6) * ech);
+          const vw = Math.round(c1.w * ech), vh = Math.round((c1.w / 1.408) * ech);
           const obtenu = grille(cx, vx + 2, vy + 2, vw - 4, vh - 4);
           // Le chemin de l'image vient de cartes.json : son nom change a chaque fabrication.
           const imageCarte1 = (await (await fetch("../../data/cartes.json")).json()).cartes.find((c) => c.n === 1).image.grand;
