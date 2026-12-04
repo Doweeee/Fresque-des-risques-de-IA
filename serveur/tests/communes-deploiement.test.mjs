@@ -21,6 +21,7 @@
       dans celle du depot ;
    3. quand ils manquent vraiment, il le dit au lieu de pretendre que la
       France ne compte aucune commune. */
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -30,7 +31,7 @@ import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 
-const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..");
+const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const MODULE = path.join(RACINE, "serveur", "src", "communes.js");
 const NOMS = path.join(RACINE, "site", "data", "communes.txt");
 const COORDS = path.join(RACINE, "serveur", "src", "communes-coords.txt");

@@ -1,0 +1,10 @@
+/* ECRIT PAR scripts/maj-textes-cartes.mjs depuis site/data/gabarit.json
+   (couleur « accent » de chaque lot). Ne pas modifier a la main : changer
+   gabarit.json, ou les couleurs dans l'outil d'edition (/edition/). */
+:root {
+  --lot-1: #f79431;
+  --lot-2: #2f6fa8;
+  --lot-3: #7b4b94;
+  --lot-4: #b8312a;
+  --lot-5: #647334;
+}

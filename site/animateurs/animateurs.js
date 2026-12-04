@@ -569,7 +569,17 @@
 
   // Couleurs des lots, reprises telles quelles du tableau en ligne : un
   // animateur qui connait l'un reconnait l'autre.
-  var LOT_COULEUR = { 1: '#E8811C', 2: '#2f7d4f', 3: '#3b6ea5', 4: '#8a4fb3', 5: '#c1444e' };
+  /* LES COULEURS DES LOTS viennent de data/gabarit.json, par les variables
+     --lot-1 a --lot-5 de assets/css/lots.css (importe par la feuille de la
+     page) : ce sont celles des cartes, et elles suivent l'outil d'edition.
+     Elles etaient recopiees ici, et n'avaient plus rien a voir avec les
+     cartes depuis leur nouveau design. */
+  var _lots = {};
+  function couleurLot(n) {
+    if (n == null) return '';
+    if (!_lots[n]) _lots[n] = getComputedStyle(document.documentElement).getPropertyValue('--lot-' + n).trim();
+    return _lots[n];
+  }
 
   function dessinerCartes() {
     var hote = $('cartes');
@@ -583,7 +593,7 @@
       el.dataset.n = p.n;
       el.style.left = p.x + 'px';
       el.style.top = p.y + 'px';
-      if (c.lot) el.style.setProperty('--lot', LOT_COULEUR[c.lot] || 'var(--accent)');
+      if (c.lot) el.style.setProperty('--lot', couleurLot(c.lot) || 'var(--accent)');
       /* PAS D'`aria-label` ICI. La carte porte deja son numero et son titre en
          clair : un nom accessible qui ne contient pas le texte visible fait
          echouer « label-content-name-mismatch » (37 cartes, gravite serieuse),
@@ -593,7 +603,7 @@
       var vis = document.createElement('span');
       vis.className = 'vis';
       var img = document.createElement('img');
-      img.src = RACINE + c.image.vignette;
+      if (c.image) img.src = RACINE + c.image.vignette;   // une carte toute neuve n'a pas encore d'image
       img.alt = '';
       img.loading = 'lazy';
       var num = document.createElement('span');
@@ -634,7 +644,7 @@
       d.className = 'etiquette';
       d.style.left = t.x + 'px';
       d.style.top = t.y + 'px';
-      d.style.setProperty('--lot', LOT_COULEUR[i + 1] || 'var(--accent)');
+      d.style.setProperty('--lot', couleurLot(i + 1) || 'var(--accent)');
       d.textContent = t.contenu;
       eti.appendChild(d);
     });
@@ -679,7 +689,7 @@
       b.className = 'lot-puce' + (choisi ? ' actif' : '');
       b.dataset.lot = n === null ? '' : n;
       b.setAttribute('aria-pressed', String(choisi));
-      if (n !== null) b.style.setProperty('--lot', LOT_COULEUR[n]);
+      if (n !== null) b.style.setProperty('--lot', couleurLot(n));
       b.textContent = texte;
       hote.appendChild(b);
     };
@@ -770,7 +780,7 @@
   function ouvrirPanneau(n) {
     var c = cartes[n];
     if (!c) return;
-    $('panneau-img').src = RACINE + c.image.vignette;
+    if (c.image) $('panneau-img').src = RACINE + c.image.vignette; else $('panneau-img').removeAttribute('src');
     $('panneau-img').alt = c.titre;
     $('panneau-titre').textContent = c.titre;
     $('panneau-verso').innerHTML = (c.verso || []).map(function (p) {
@@ -1580,13 +1590,13 @@
         el.type = 'button';
         el.className = 'g-carte';
         el.dataset.n = n;
-        if (c.lot) el.style.setProperty('--lot', LOT_COULEUR[c.lot] || 'var(--accent)');
+        if (c.lot) el.style.setProperty('--lot', couleurLot(c.lot) || 'var(--accent)');
         el.setAttribute('aria-label', T.numeroCarte + ' ' + n + ' : ' + c.titre);
 
         var vis = document.createElement('span');
         vis.className = 'g-vis';
         var img = document.createElement('img');
-        img.src = RACINE + c.image.vignette;
+        if (c.image) img.src = RACINE + c.image.vignette;
         img.alt = '';
         img.loading = 'lazy';
         /* LE NUMERO EN GRAND, AU MILIEU. C'est par lui qu'on cherche une carte

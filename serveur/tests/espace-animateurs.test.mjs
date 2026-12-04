@@ -12,6 +12,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const lire = (p) => fs.readFileSync(path.join(RACINE, p), "utf8");
@@ -223,7 +225,7 @@ test("les cartes portent leur titre, pas seulement une image", () => {
   // Sans titre sur la carte, la fresque vue de loin n'est qu'une mosaïque
   // d'images : il faut cliquer chaque carte pour savoir ce qu'elle dit.
   assert.match(js, /tit\.textContent = c\.titre/);
-  assert.match(js, /LOT_COULEUR/, "la couleur de lot doit distinguer les familles");
+  assert.match(js, /couleurLot\(c\.lot\)/, "la couleur de lot doit distinguer les familles");
 });
 
 /* QUATRE ONGLETS, PAS DAVANTAGE. L'espace en avait cinq et un sommaire :
@@ -409,7 +411,14 @@ test("le champ explication est declare et facultatif", () => {
   assert.ok(props.explication, "le schema doit declarer explication");
   assert.ok(!schema.properties.cartes.items.required.includes("explication"),
     "explication ne doit pas etre obligatoire");
-  assert.match(lire("scripts/valider-cartes.mjs"), /c\.explication !== undefined/);
+  // La regle vit dans serveur/src/jeu.js (partagee par la CI et l'outil
+  // d'edition) : on verifie ce qu'elle fait, pas comment elle est ecrite.
+  const J = require("../src/jeu.js");
+  const f = JSON.parse(lire("site/data/cartes.json"));
+  delete f.cartes[3].explication;
+  assert.deepEqual(J.valider(f), [], "une carte sans explication reste valide");
+  f.cartes[3].explication = [];
+  assert.ok(J.valider(f).some((e) => /explication/.test(e)), "une explication vide est refusee");
   assert.match(lire("site/animateurs/animateurs.js"), /panneau-explication/);
 });
 
@@ -417,22 +426,25 @@ test("le champ explication est declare et facultatif", () => {
    Les titres et versos etaient recopies dans le gabarit, a cote de
    cartes.json. Les deux copies avaient DEJA diverge : la carte 3 avait deux
    paragraphes a l'impression et un seul sur le site, pour le meme texte. */
-test("le gabarit d'impression lit cartes.json au lieu de recopier les textes", () => {
-  const g = lire("contenus/Planche d'impression (20pages).html");
-  assert.match(g, /const MISE_EN_PAGE = \[/);
-  assert.match(g, /SOURCE_TEXTES = "\.\.\/site\/data\/cartes\.json"/);
-  assert.ok(!/const CARDS = \[/.test(g), "le tableau de textes ne doit plus exister");
-  // Aucun verso recopie : on verifie sur un texte long, propre a une carte.
+test("la fabrique du PDF lit cartes.json au lieu de recopier les textes", () => {
+  const fab = lire("site/edition/fabrique/fabrique.js");
+  assert.match(fab, /data\/cartes\.json/);
+  // Aucun verso recopie dans la chaine de fabrication.
   const ref = JSON.parse(lire("site/data/cartes.json")).cartes;
   const extrait = ref.find((c) => c.n === 1).verso[0].slice(0, 60);
-  assert.ok(!g.includes(extrait), "un verso est encore ecrit dans le gabarit : " + extrait);
+  for (const f of ["site/edition/fabrique/fabrique.js", "site/edition/fabrique/index.html",
+    "site/assets/js/carte-rendu.js", "site/assets/js/planche.js", "scripts/fabriquer-cartes.mjs"]) {
+    assert.ok(!lire(f).includes(extrait), f + " recopie un verso : " + extrait);
+  }
 });
 
-test("une planche incomplete s'arrete au lieu de s'imprimer vide", () => {
-  const g = lire("contenus/Planche d'impression (20pages).html");
-  // Un PDF aux cartes vides passerait inapercu jusqu'a l'imprimeur.
-  assert.match(g, /function echec\(/);
-  assert.match(g, /n'a ni titre ni verso/);
+test("une fabrication incomplete s'arrete au lieu d'ecrire un PDF faux", () => {
+  const s = lire("scripts/fabriquer-cartes.mjs");
+  // Un PDF aux cartes sans image ou au mauvais nombre de pages passerait
+  // inapercu jusqu'a l'imprimeur.
+  assert.match(s, /pages au lieu de/);
+  assert.match(s, /au-dela de 6 Mo/);
+  assert.match(s, /Fabrication interrompue, rien n'a ete ecrit/);
 });
 
 /* AUCUN LIEN DE L'ESPACE NE DOIT MENER DANS LE VIDE.

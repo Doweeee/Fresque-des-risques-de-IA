@@ -24,11 +24,12 @@
    reglages d'espacement ecrits en ligne n'existaient qu'en local.
 
    Usage : node scripts/verifier-rythme.mjs */
+import { fileURLToPath } from "node:url";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 
-const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 if (!fs.existsSync(path.join(RACINE, "site", "index.html"))) {
   console.error("Site introuvable sous " + RACINE + "/site : ce banc doit etre lance depuis le depot.");
   process.exit(2);

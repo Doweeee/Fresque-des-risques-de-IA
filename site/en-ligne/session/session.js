@@ -518,6 +518,14 @@
       }
     });
   }
+  /* Les numeros des cartes jouables, tires du jeu charge (hors intro). Le
+     nombre de cartes n'est pas fixe : aucune boucle ne s'arrete a 38. */
+  function numerosJouables() {
+    return Object.keys(etat.cartes).map(Number)
+      .filter(function (n) { return etat.cartes[n] && !etat.cartes[n].intro; })
+      .sort(function (a, b) { return a - b; });
+  }
+
   function chargerCartes() {
     /* LE CALQUE DES CORRECTIONS PUBLIEES, par-dessus le fichier. Un verso
        corrige depuis l'espace animateur·ices arrive dans l'atelier en cours
@@ -883,7 +891,17 @@
     }
   }
   // Couleur par lot (aide l'animateur a voir ou il en est dans la partie).
-  var LOT_COULEUR = { 1: "#E8811C", 2: "#2f7d4f", 3: "#3b6ea5", 4: "#8a4fb3", 5: "#c1444e" };
+  /* LES COULEURS DES LOTS viennent de data/gabarit.json, par les variables
+     --lot-1 a --lot-5 de assets/css/lots.css (importe par la feuille de la
+     page) : ce sont celles des cartes, et elles suivent l'outil d'edition.
+     Elles etaient recopiees ici, et n'avaient plus rien a voir avec les
+     cartes depuis leur nouveau design. */
+  var _lots = {};
+  function couleurLot(n) {
+    if (n == null) return '';
+    if (!_lots[n]) _lots[n] = getComputedStyle(document.documentElement).getPropertyValue('--lot-' + n).trim();
+    return _lots[n];
+  }
 
   // Taille reglable des notes et des libelles de fleche (boutons + / - a
   // l'edition). `pas` entier borne, partage entre tous ; 0 = defaut. Chaque pas
@@ -1407,7 +1425,7 @@
   function carteDePool(n, par, moiNom, anim) {
     var c = etat.cartes[n];
     var d = document.createElement("div"); d.className = "pool-carte"; d.dataset.n = n;
-    if (c && c.lot) d.style.setProperty("--lot", LOT_COULEUR[c.lot] || "#8a857b");
+    if (c && c.lot) d.style.setProperty("--lot", couleurLot(c.lot) || "#8a857b");
     var verrou = par && par !== moiNom;   // carte en cours de prise par quelqu'un d'autre
     if (verrou) d.classList.add("occupee");
     d.innerHTML = '<div class="vis"><img alt="" src="' + srcCarte(c && c.image) + '"><span class="num">' + n + '</span>'
@@ -1542,11 +1560,11 @@
   var deckFait = false;
   function construireDeck() {
     var z = E["deck-cartes"]; if (!z || deckFait) return; deckFait = true;
-    for (var n = 1; n <= 38; n++) {
-      var c = etat.cartes[n]; if (!c) continue;
+    numerosJouables().forEach(function (n) {
+      var c = etat.cartes[n]; if (!c) return;
       var b = document.createElement("div"); b.className = "deck-carte"; b.dataset.n = n;
       b.setAttribute("role", "button"); b.tabIndex = 0;
-      b.style.setProperty("--lot", LOT_COULEUR[c.lot] || "#8a857b");
+      b.style.setProperty("--lot", couleurLot(c.lot) || "#8a857b");
       b.title = n + " · " + c.titre + " : " + S.reserveGlisser;
       b.innerHTML = '<span class="dvis"><img alt="" loading="lazy" src="' + srcCarte(c.image) + '"><span class="dn">' + n + '</span></span>'
         + '<span class="dt">' + esc(c.titre) + '</span>';
@@ -1557,7 +1575,7 @@
       });
       b.addEventListener("pointerdown", function (e) { demarrerGlisseDeck(e, +this.dataset.n, this); });
       z.appendChild(b);
-    }
+    });
   }
   // Glisser une carte de la reserve vers le pool (ou directement sur le tableau,
   // ce qui la met au pool puis la pose).
@@ -1724,7 +1742,7 @@
     var c = etat.cartes[n]; var el = document.createElement("div"); el.className = "c-carte"; el.dataset.n = n;
     // Couleur du lot : invisible de pres (un filet de 3 px en haut), mais c'est
     // elle qui fait lire les familles de cartes quand on prend du recul.
-    if (c && c.lot) el.style.setProperty("--lot", LOT_COULEUR[c.lot] || "#8a857b");
+    if (c && c.lot) el.style.setProperty("--lot", couleurLot(c.lot) || "#8a857b");
     /* L'ETIQUETTE SOUS LA CARTE ne sert que de loin, quand le titre imprime sur
        la carte est passe sous la taille lisible. Elle repete le meme texte :
        `aria-hidden` pour ne pas le faire annoncer deux fois, et
@@ -1807,7 +1825,7 @@
     if (!_survol) return;
     clearTimeout(_survolT);
     var lot = c.lot || 0;
-    var coul = LOT_COULEUR[lot] || "#8a857b";
+    var coul = couleurLot(lot) || "#8a857b";
     /* PAS D'ATTRIBUT `style=` DANS DU HTML. La politique de securite du site
        (`style-src 'self'`) les ignore purement et simplement : la couleur du
        lot serait perdue en production, et invisible ici ou le serveur de test
@@ -2680,7 +2698,7 @@
       case "poolAjouter": if (libre(n) && v.pool.length < 8) v.pool.push(n); break;
       case "poolRetirer": horsPool(n); break;
       case "poolRemplir":
-        for (var k = 1; k <= 38 && v.pool.length < 8; k++) { if (libre(k)) v.pool.push(k); }
+        numerosJouables().forEach(function (k) { if (v.pool.length < 8 && libre(k)) v.pool.push(k); });
         break;
       case "poserCarte":
         horsPool(n);

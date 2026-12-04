@@ -51,7 +51,7 @@ Les fonctions serverless nécessitent la Netlify CLI (`netlify dev`) pour router
 npm test        # règles pures + garde-fous + ateliers + validation cartes.json
 ```
 
-Détail : validation de `cartes.json` (39 entrées, 0..38, une carte intro),
+Détail : validation de `cartes.json` (numéros 0..N-1, une carte intro, identifiants uniques),
 règles des sessions, limitation de débit, règles des ateliers. Un audit
 d'accessibilité (axe-core + Playwright) tourne aussi en CI.
 

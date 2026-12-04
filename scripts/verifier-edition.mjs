@@ -11,11 +11,12 @@
    scripts/verifier-brouillons.cjs et serveur/tests/brouillons.test.mjs.
 
    Usage : node scripts/verifier-edition.mjs */
+import { fileURLToPath } from "node:url";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 
-const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { chromium } = await (async () => {
   try { return await import("playwright"); } catch (e) { return await import("playwright-core"); }
 })();

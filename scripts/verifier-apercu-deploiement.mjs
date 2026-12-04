@@ -12,13 +12,14 @@
    « version de test » sur la production ferait fuir les visiteurs.
 
    Usage : node scripts/verifier-apercu-deploiement.mjs */
+import { fileURLToPath } from "node:url";
 import https from "node:https";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 
-const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { chromium } = await (async () => {
   try { return await import("playwright"); } catch (e) { return await import("playwright-core"); }
 })();

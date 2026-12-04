@@ -13,13 +13,14 @@
    d'une autre cle, rien ; avec un sujet inconnu, rien.
 
    Usage : node scripts/verifier-apercu-courriels.mjs */
+import { fileURLToPath } from "node:url";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 
-const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { chromium } = await (async () => {
   try { return await import("playwright"); } catch (e) { return await import("playwright-core"); }
 })();

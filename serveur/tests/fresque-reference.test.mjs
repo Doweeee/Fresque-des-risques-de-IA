@@ -12,19 +12,45 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const I = require("../src/identites.js");
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const lire = (p) => JSON.parse(fs.readFileSync(path.join(RACINE, p), "utf8"));
 
 const CARTES = lire("site/data/cartes.json").cartes;
 const REF = lire("site/data/fresque-reference.json");
-const { cartes, fleches, textes } = REF.tableau;
+/* Le fichier designe les cartes par leur IDENTIFIANT fixe (voir identites.js) ;
+   les tests raisonnent en numeros, comme les pages, apres traduction. */
+const { cartes, fleches, textes } = I.planVersNumeros(REF.tableau, CARTES);
+
+test("le fichier designe chaque carte et chaque fleche par un identifiant connu", () => {
+  const ids = new Set(CARTES.map((c) => c.id));
+  for (const c of REF.tableau.cartes) {
+    assert.equal(c.n, undefined, "un numero dans le fichier casserait a la prochaine renumerotation");
+    assert.ok(ids.has(c.id), `identifiant inconnu : ${c.id}`);
+  }
+  for (const f of REF.tableau.fleches) {
+    assert.ok(ids.has(f.de) && ids.has(f.vers), `fleche ${f.id} : ${f.de} -> ${f.vers}`);
+  }
+  // Rien ne se perd a la traduction.
+  assert.equal(cartes.length, REF.tableau.cartes.length);
+  assert.equal(fleches.length, REF.tableau.fleches.length);
+});
 const parN = new Map(CARTES.map((c) => [c.n, c]));
 const placees = new Set(cartes.map((c) => c.n));
 
-test("toutes les cartes jouables sont placees, et elles seules", () => {
+/* UNE CARTE AJOUTEE AU JEU par l'outil d'edition ne peut pas etre placee toute
+   seule : sa place est un choix. Elle est notee dans `aPlacer` en attendant
+   (serveur/src/jeu.js, ajusterReference). */
+const A_PLACER = new Set((REF.aPlacer || []).map((id) => I.numeroDeId(id, CARTES)));
+
+test("toutes les cartes jouables sont placees ou notees « a placer », et elles seules", () => {
   const jouables = CARTES.filter((c) => !c.intro).map((c) => c.n).sort((a, b) => a - b);
-  assert.deepEqual([...placees].sort((a, b) => a - b), jouables);
+  const vues = [...placees, ...A_PLACER].sort((a, b) => a - b);
+  assert.deepEqual(vues, jouables);
+  for (const n of A_PLACER) assert.ok(!placees.has(n), `la carte ${n} est placee ET notee a placer`);
   // La carte d'introduction (0) se pose en debut d'atelier, hors jeu : elle
   // n'a pas sa place dans la fresque de reference.
   assert.ok(!placees.has(0));

@@ -142,10 +142,10 @@ Fonctions serverless Netlify (/.netlify/functions/*)
 │   └── tests/                # node --test
 │
 ├── scripts/
-│   ├── valider-cartes.mjs    # Valide cartes.json (39 entrées, 0..38, 1 intro)
-│   ├── generer-cartes-web.py # Génère les WebP des cartes depuis les PDF (ghostscript + Pillow)
-│   ├── generer-planche.py    # Planche d'impression A4 (pikepdf + compression)
-│   ├── generer-images.py     # Ancien générateur WebP (sources image, Pillow)
+│   ├── valider-cartes.mjs    # Valide cartes.json et gabarit.json (règles : serveur/src/jeu.js)
+│   ├── fabriquer-cartes.mjs  # PDF à imprimer + images des cartes, depuis le rendu de l'outil
+│   ├── maj-textes-cartes.mjs # Remet à jour les textes qui citent les cartes
+│   ├── fabriquer-illustrations.mjs # Versions web des illustrations
 │   └── audit-a11y.mjs        # Audit accessibilité (axe-core + Playwright)
 │
 ├── contenus/                 # Sources des cartes (PDF, illustrations) - non publié
@@ -242,7 +242,8 @@ validé par un schéma (`cartes.schema.json`) et par la CI. Structure d'une cart
 
 ```json
 {
-  "n": 14,                     // numéro (0..38 ; 0 = carte d'introduction)
+  "n": 14,                     // numéro imprimé (0..N-1 ; 0 = carte d'introduction)
+  "id": "deepfake",            // identifiant FIXE (voir « Numéro et identifiant »)
   "intro": false,              // true seulement pour la carte 0
   "lot": 3,                    // lot de distribution (1 à 5)
   "titre": "Deepfake",
@@ -260,33 +261,183 @@ validé par un schéma (`cartes.schema.json`) et par la CI. Structure d'une cart
 }
 ```
 
-- **39 cartes au total** : 1 carte d'introduction (n° 0) + 38 cartes de jeu.
-- **5 lots** de distribution, qui rythment l'atelier.
-- Validation : `node scripts/valider-cartes.mjs` (39 entrées, numéros 0..38
-  uniques, exactement une carte `intro`).
+- **39 cartes aujourd'hui** : 1 carte d'introduction (n° 0) + 38 cartes de jeu.
+  Ce nombre **n'est pas figé** : une version du jeu peut ajouter ou retirer des
+  cartes. Le code le lit dans `cartes.json` (tableau en ligne, retours,
+  fresque de référence, règles des sessions).
+- **5 lots** de distribution, qui rythment l'atelier. Ce nombre-là est figé.
+- Validation : `node scripts/valider-cartes.mjs` (numéros 0..N-1 sans trou,
+  exactement une carte `intro` portant le 0, identifiants uniques, aucun lot
+  vide).
 
-### 6.2 Génération des visuels
+#### Numéro et identifiant
 
-Les visuels web sont dérivés des cartes finales (PDF 2 pages recto/verso par
-carte, dans `contenus/cartes/`). Pour chaque carte on produit, en WebP :
+Une carte a deux noms : son **numéro** `n`, imprimé dessus, qui peut changer
+d'une version du jeu à l'autre, et son **identifiant** `id`, qui ne change
+jamais. Tout ce qui est **stocké** désigne une carte par son identifiant :
+retours des animateur·ices, corrections publiées (calque), brouillons, plan de
+la fresque de référence (`fresque-reference.json`) et son historique. Les
+pages, elles, parlent en numéros ; on traduit à la frontière
+(`serveur/src/identites.js` côté serveur, `assets/js/calque-cartes.js` côté
+navigateur).
 
-- recto/verso `560` et `900` px (`assets/img/cartes/`),
-- recto HD (`assets/img/cartes-hd/`),
-- verso HD (`assets/img/cartes-verso/`).
+Pourquoi : quand tout passait par le numéro, renuméroter rangeait en silence
+les retours sur « Deepfake » sous la carte qui héritait de son ancien numéro,
+et faisait pointer les flèches de la fresque de référence vers d'autres cartes.
 
-Rendu haute définition (DPI 320, qualité WebP 95) pour que le texte du verso
-reste net et sans halo sur les fonds noirs. Script :
-`scripts/generer-cartes-web.py` (ghostscript + Pillow, lit les PDF de
-`contenus/cartes/`). Le script historique `scripts/generer-images.py` (Pillow,
-sources image aplaties sur blanc) est conservé pour référence.
+Règles :
+- **ne jamais modifier l'`id` d'une carte**, ni le réattribuer à une autre
+  carte (une carte remplacée par une autre reçoit un nouvel identifiant) ;
+- un identifiant contient au moins une lettre (minuscules, chiffres, tirets) ;
+- les données stockées **avant** les identifiants portent un numéro : elles
+  sont relues avec la numérotation de l'époque (`NUMEROTATION_INITIALE`, figée
+  dans `identites.js` et verrouillée par un test), jamais avec la numérotation
+  courante. Rien n'est à migrer à la main : une donnée ancienne est réécrite
+  sous sa forme nouvelle à sa prochaine modification ;
+- les sessions de la Fresque en ligne gardent le numéro : elles durent le temps
+  d'un atelier.
+
+Les textes écrits à la main qui citent des numéros, des lots ou le nombre de
+cartes (minuteur, antisèche, guide FR/EN, pages d'accueil, e-mails) ne sont pas
+générés : `serveur/tests/textes-cartes.test.mjs` les confronte à `cartes.json`
+et dit, fichier par fichier, quelle phrase mettre à jour. Le PDF du guide se
+régénère ensuite (`node scripts/generer-guide-pdf.mjs`).
+
+### 6.1 bis Le gabarit V2 des cartes et l'outil d'édition
+
+Le nouveau design des cartes (d'après l'essai InDesign) est **dessiné par le
+navigateur**, à partir des données. Il n'y a qu'une façon de dessiner une
+carte, partagée par l'outil d'édition, la planche d'impression et, bientôt, les
+images du site :
+
+| Fichier | Rôle |
+| --- | --- |
+| `site/data/gabarit.json` | Couleurs par lot et par rôle (bandeau, liseré, accent, texte, étiquette), tailles de texte. La carte d'introduction prend les couleurs du lot 1. |
+| `site/assets/css/lots.css` | Les couleurs des lots pour le reste du site (`--lot-1` à `--lot-5`, l'« accent » de chaque lot), **écrit par `scripts/maj-textes-cartes.mjs`** depuis `gabarit.json`. La Fresque en ligne (liseré des cartes, réserve, pool) et l'espace animateur·ices (fresque de référence, filtres, flèches « répond à », antisèche) les lisent : une couleur changée dans l'outil change partout. |
+| `site/assets/css/carte.css` | La carte A6 (148 × 105 mm), en millimètres. Police IBM Plex Sans hébergée (`assets/fonts/`, licence OFL). |
+| `site/assets/js/carte-rendu.js` | `CarteRendu` : recto, verso, ajustement du titre, alertes. |
+| `site/assets/js/planche.js` + `assets/css/planche.css` | `Planche` : imposition A4 (4 cartes par feuille, versos en miroir pour le recto-verso « bord long », marge de sécurité) ou A6 carte par carte. |
+| `contenus/illustrations/` | Les originaux des illustrations, un par carte, nommés par identifiant (voir son README). |
+| `site/assets/img/illustrations/` | Leurs versions web (1 600 px, WebP), au nom portant l'empreinte de l'original. Fabriquées par `scripts/fabriquer-illustrations.mjs`. |
+
+Dans `cartes.json`, chaque carte porte `illustration` (`source`, et `largeur`,
+`hauteur`, `web` écrits par le script) et `cadrage` (`mode` « plein » ou
+« sous-bandeau », `ajustement` « cover » ou « contain », `echelle`, `decalage`
+en mm, `fond` facultatif).
+
+Règles du rendu :
+- le **titre** tient sur deux lignes : il descend de 22 à 17 pt s'il le faut ;
+- le **texte du verso** est en 15 pt. S'il ne tient pas, il est resserré puis
+  réduit automatiquement (jusqu'à 11 pt), **sans toucher au texte** et sans
+  alerte ; l'outil n'alerte que si le texte déborde encore à 11 pt ;
+- une **illustration** n'est signalée que si elle manque ou ne se lit pas.
+
+#### L'outil d'édition `/edition/`
+
+Non indexé, absent des menus, ouvert par un code (`EDITION_CODE`, ou à défaut
+`ADMIN_TOKEN` ; gardé le temps de l'onglet). On y prépare une mise à jour du
+jeu en voyant chaque carte telle qu'elle sera imprimée :
+
+- **textes** (titre, verso), **numéro** (▲ ▼ ou saisie : les cartes entre
+  l'ancienne et la nouvelle place se décalent), **lot** ;
+- **illustration** : remplacer l'image ; la recadrer **à la souris** sur le
+  recto (glisser pour déplacer, molette pour zoomer) ou par les réglages ;
+  fond derrière l'image ;
+- **ajouter** une carte (identifiant tiré du titre, jamais celui d'une carte
+  d'avant) ou en **retirer** une ;
+- **couleurs** des lots, rôle par rôle, avec la vue d'ensemble du jeu ;
+- **Aperçu PDF** de la carte ou de la planche, avec les modifications.
+
+**Le brouillon est fait de différences**, carte par carte (par identifiant),
+gardé dans le navigateur (`localStorage`, les images dans IndexedDB). Si le
+jeu change entre-temps, les modifications se réappliquent sur la nouvelle
+version. Les corrections déjà publiées depuis l'espace animateur·ices (calque)
+sont reprises comme modifications : la mise à jour les fait entrer dans le
+dépôt, et le calque se vide tout seul.
+
+**Les images sont préparées dans le navigateur** : l'original réduit à
+3 000 px au plus (un JPEG est réencodé, ce qui applique sa rotation EXIF), et
+sa version web (1 600 px, WebP) fabriquée sur place. La proposition arrive
+ainsi complète ; la CI rejoue `fabriquer-illustrations.mjs --verifier`.
+
+**« Envoyer la mise à jour »** (`netlify/functions/edition.js`) ouvre UNE
+proposition (pull request) sur GitHub, que quelqu'un relit et fusionne. Rien
+n'est publié par l'outil. La fonction :
+- part du **dépôt** (pas du site déployé, qui suit avec une minute de retard)
+  et refuse l'envoi si le jeu a changé depuis l'ouverture de l'outil ;
+- refuse l'envoi si une mise à jour de l'outil attend déjà d'être relue ;
+- reçoit les images **une par appel** (limite de 6 Mo des fonctions), en lit
+  la nature et les dimensions dans leurs octets, et fixe elle-même tous les
+  chemins écrits ;
+- valide le jeu avec les règles de la CI (`serveur/src/jeu.js`) ;
+- efface les images qui ne servent plus, retire de la fresque de référence
+  une carte retirée (et ses flèches), y note une carte ajoutée « à placer »
+  (`aPlacer`) ;
+- écrit un résumé lisible des changements dans la proposition ;
+- limite les essais de code faux (10 par heure et par adresse).
+
+Configuration (variables Netlify, section 17) : `EDITION_GITHUB_TOKEN`,
+`EDITION_DEPOT_CIBLE`, et de préférence `EDITION_DEPOT_FORK`, une fork
+dédiée : le jeton n'a alors aucun droit sur le dépôt officiel. Sans
+configuration, l'outil sert à préparer et vérifier, pas à envoyer.
+
+Vérifié par `scripts/verifier-envoi-edition.cjs` (la fonction contre un faux
+GitHub, dans `npm test`) et `scripts/verifier-editeur.mjs` (l'outil de bout
+en bout dans un navigateur ; `--garder` le laisse tourner pour l'essayer à la
+main, code « banc »).
+
+Vérifié par `scripts/verifier-rendu-cartes.mjs` (navigateur, sous la CSP de
+production) et `scripts/fabriquer-illustrations.mjs --verifier` (dans
+`npm test`).
+
+### 6.2 Fabrication du PDF et des images des cartes
+
+Tout sort du **même rendu que l'outil d'édition** (`carte-rendu.js`), piloté
+dans Chromium par `scripts/fabriquer-cartes.mjs` via la page interne
+`site/edition/fabrique/` :
+
+- **le PDF à imprimer** `site/telechargements/fresque-des-risques-de-l-ia-cartes.pdf` :
+  planche A4 paysage, 4 cartes par feuille, versos en miroir pour le
+  recto-verso « bord long », marge de sécurité ; police embarquée ;
+  **6 Mo au plus**. Les illustrations y sont préparées depuis les originaux à
+  300 points par pouce pour la taille où elles s'impriment (zoom compris),
+  aplaties sur leur fond, en JPEG dont la qualité baisse par paliers
+  (82, 74, 66…) jusqu'à passer sous 6 Mo ;
+- **les images du site**, recto et verso de chaque carte : 300, 560 et 900 px
+  (`assets/img/cartes/`), haute définition 1 864 px (`assets/img/cartes-hd/`,
+  `assets/img/cartes-verso/`), en WebP. Leurs chemins sont écrits dans
+  `cartes.json` (`image`) : la galerie, la Fresque en ligne et l'espace
+  animateur·ices les y lisent. Les trois cartes de l'accueil (FR/EN) portent
+  `data-carte` / `data-face` et sont tenues à jour par le script, comme le
+  poids annoncé sur le bouton (« PDF · 5 Mo »).
+
+**Incrémental et stable** : le nom d'une image porte l'empreinte de ce qui la
+dessine (champs de la carte, gabarit, code du rendu, police). Une carte
+inchangée garde ses fichiers ; une carte modifiée en reçoit de nouveaux (pas de
+cache périmé) ; les images orphelines sont effacées. L'empreinte du jeu à la
+dernière fabrication est dans `site/data/fabrication.json` (ne pas modifier).
+
+`scripts/maj-textes-cartes.mjs` remet à jour, avant la fabrication, les
+textes écrits à la main qui citent les cartes : cartes de chaque lot
+(minuteur, antisèche, guides FR/EN), numéros de la version courte du guide,
+nombre de cartes partout. Une phrase déjà juste n'est pas touchée ; le script
+peut être relancé sans effet.
+
+**Automatique pour les mises à jour de l'outil** : `.github/workflows/fabrication.yml`
+s'exécute sur chaque branche `edition/…` (et à la demande, onglet Actions) :
+textes, PDF et images, PDF des guides si besoin, `npm test`, puis un commit
+« Fabrication : PDF, images et textes des cartes » ajouté à la proposition, et
+la CI relancée sur ce commit. L'aperçu Netlify de la proposition montre donc le
+jeu tel qu'il sera publié, PDF compris. Pour les dépôts où l'outil pousse dans
+une fork dédiée, les Actions doivent y être activées.
+
+À la main : `node scripts/maj-textes-cartes.mjs && node scripts/fabriquer-cartes.mjs`
+(`--tout` pour tout refaire). La CI refuse un jeu dont la fabrication est
+périmée (`fabriquer-cartes.mjs --verifier`, dans `npm test`).
 
 ### 6.3 Téléchargements (`site/telechargements/`)
 
-- `fresque-des-risques-de-l-ia-cartes.pdf` : **planche d'impression** A4,
-  4 cartes par feuille, recto/verso en vis-à-vis pour une impression duplex
-  « bord long » (20 pages, ~6 Mo). Généré par `scripts/generer-planche.py`
-  (imposition pikepdf + compression JPEG q97). Une marge de sécurité entoure
-  la planche pour éviter le rognage haut/bas à l'impression « taille réelle ».
+- `fresque-des-risques-de-l-ia-cartes.pdf` : la planche d'impression ci-dessus.
 - `guide-animateur-fresque-des-risques-de-l-ia.pdf` : guide d'animation.
 
 Le bouton « Télécharger » de la navigation pointe directement sur le PDF des
@@ -852,6 +1003,11 @@ dans le dépôt) :
 | `CIVICRM_SITE_KEY` | subscribe.js | Clé de site CiviCRM |
 | `CIVICRM_NEWSLETTER_GROUP_ID` | subscribe.js | Groupe « Fresque » (défaut 72) |
 | `CIVICRM_PAUSEIA_GROUP_ID` | subscribe.js | Groupe « Pause IA » (défaut 3) |
+| `EDITION_CODE` | edition.js | (optionnel) code d'accès à l'outil d'édition `/edition/`. Sans lui, `ADMIN_TOKEN` |
+| `EDITION_GITHUB_TOKEN` | edition.js | Jeton GitHub « fine-grained », limité au dépôt `EDITION_DEPOT_FORK` : *Contents* et *Pull requests* en lecture/écriture. Sans lui, l'outil prépare mais n'envoie pas |
+| `EDITION_DEPOT_CIBLE` | edition.js | Dépôt qui reçoit les propositions, ex. `Pause-IA/Fresque-des-risques-de-IA` |
+| `EDITION_DEPOT_FORK` | edition.js | (recommandé) fork dédiée où sont poussées les branches. Le jeton n'a alors aucun droit sur la cible. Par défaut : la cible elle-même |
+| `EDITION_BRANCHE` | edition.js | (optionnel) branche de la cible (défaut `main`) |
 
 ---
 
@@ -876,9 +1032,8 @@ node --test serveur/tests/ateliers.test.mjs
 node scripts/valider-cartes.mjs
 ```
 
-Régénérer les visuels web des cartes : `scripts/generer-cartes-web.py` ;
-la planche d'impression : `scripts/generer-planche.py`
-(dépend de Pillow ; le rendu depuis les PDF utilise ghostscript).
+Refaire le PDF et les images des cartes : `node scripts/maj-textes-cartes.mjs && node scripts/fabriquer-cartes.mjs`
+(Chromium via Playwright, et `sharp` ; voir section 6.2).
 
 ---
 
@@ -996,7 +1151,9 @@ Toutes les positions passent par le CSSOM, et un test le verrouille.
 ### La fresque de référence
 
 `site/data/fresque-reference.json` : 38 cartes placées et 65 flèches, chacune
-portant le lien de cause à effet qu'elle exprime. Même modèle de données que le
+portant le lien de cause à effet qu'elle exprime. Les cartes et les extrémités
+des flèches y sont désignées par **identifiant** (`"id": "deepfake"`), pas par
+numéro : voir « Numéro et identifiant » (section 6.1). Même modèle de données que le
 tableau de la Fresque en ligne (`{cartes:[{n,x,y}], fleches:[{de,vers,libelle}],
 textes:[]}`), à ceci près que le plan est dimensionné sur le contenu.
 
@@ -1074,7 +1231,7 @@ champ égal à la source disparaît, et une carte sans champ disparaît avec lui
 
 Le calque corrige le **texte**, jamais les images : les vraies cartes portent
 leur titre imprimé dessus et se refabriquent depuis le dépôt
-(`scripts/generer-planche-pdf.mjs`).
+(`scripts/fabriquer-cartes.mjs`).
 
 **Le plan de la fresque suit la même règle**, et pour la même raison inversée :
 rien d'imprimé n'en dépend, c'est une mise en page lue par le seul outil.

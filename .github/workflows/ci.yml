@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Relancee par la fabrication (fabrication.yml) sur le commit qu'elle
+  # ajoute : un commit pousse par une Action ne declenche pas la CI de
+  # lui-meme, et la proposition resterait sans verdict sur son dernier etat.
+  workflow_dispatch:
 
 jobs:
   valider:
@@ -13,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Valider cartes.json (39 entrees, 0..38, une carte intro)
+      - name: Valider cartes.json (numeros 0..N-1, une carte intro, identifiants uniques)
         run: node scripts/valider-cartes.mjs
       - name: Installer les dependances
         run: npm ci --no-audit --no-fund
@@ -144,15 +148,24 @@ jobs:
       - name: Verifier le parcours complet des alertes
         run: node scripts/verifier-parcours-alertes.cjs
 
-      # La planche d'impression se construit depuis cartes.json : si une carte
-      # perd son titre, son verso ou son image, on le sait ici et non chez
-      # l'imprimeur. `--verifier` ne garde aucun fichier.
-      # Pillow reduit les images avant impression : sans lui le PDF passe de
-      # 5,7 Mo a 40 Mo, pour une illustration qui tient dans une carte A6.
-      - name: Installer Pillow (reduction des images de la planche)
-        run: python3 -m pip install --quiet Pillow
-      - name: Verifier que la planche d'impression est generable
-        run: node scripts/generer-planche-pdf.mjs --verifier
+      # Le PDF a imprimer et les images des cartes correspondent-ils au jeu ?
+      # (`npm test` le verifie deja ; ici, on le dit en clair dans la liste
+      # des etapes.) Une mise a jour envoyee depuis l'outil d'edition est
+      # fabriquee par .github/workflows/fabrication.yml.
+      - name: Le PDF et les images des cartes sont-ils a jour ?
+        run: node scripts/fabriquer-cartes.mjs --verifier
+
+      # Le gabarit V2 des cartes et l'outil d'edition : chaque carte se dessine,
+      # chaque illustration se charge, la planche a le bon format, sous la meme
+      # politique de securite qu'en production.
+      - name: Verifier le rendu des cartes et l'outil d'edition
+        run: node scripts/verifier-rendu-cartes.mjs
+
+      # L'outil d'edition de bout en bout : renumeroter, changer de lot,
+      # recadrer a la souris, ajouter une carte et son image, revenir, envoyer.
+      # La vraie fonction d'envoi, branchee sur un faux GitHub en memoire.
+      - name: Verifier l'outil d'edition de bout en bout
+        run: node scripts/verifier-editeur.mjs
 
       # Les brouillons de cartes : un texte non relu ne doit pas fuiter, et
       # publier ne doit rien perdre du fichier d'origine.

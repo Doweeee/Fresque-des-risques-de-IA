@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "_commentaire": "Reglages visuels communs a toutes les cartes, lus par assets/js/carte-rendu.js (outil d'edition, impression, images du site). Une couleur par role et par lot. La carte d'introduction (lot null) prend les couleurs du lot 1. Lots 1 et 5 repris de l'essai InDesign (EssaisCartesV2), lot 4 rouge demande, lots 2 et 3 provisoires. Tailles en points : le titre descend de tailleTitre a tailleTitreMin pour tenir sur deux lignes ; le verso de tailleTexte a tailleTexteMin pour tenir sur la carte, sans toucher au texte.",
+  "police": "IBM Plex Sans",
+  "tailleTitre": 22,
+  "tailleTitreMin": 17,
+  "tailleTexte": 15,
+  "tailleTexteMin": 11,
+  "roles": {
+    "bandeau": "Fond du bandeau titre (recto)",
+    "lisere": "Bord du bandeau, ombre de la pastille, seconde bande du verso",
+    "accent": "Pastille du numero, bande du verso, filet sous le titre",
+    "texte": "Titre et numero poses sur la couleur",
+    "etiquette": "Mention « Lot N », recto et verso"
+  },
+  "lots": {
+    "1": { "nom": "Lot 1", "bandeau": "#faa759", "lisere": "#a3591c", "accent": "#f79431", "texte": "#231f20", "etiquette": "#f79431" },
+    "2": { "nom": "Lot 2", "bandeau": "#2f6fa8", "lisere": "#173b5c", "accent": "#2f6fa8", "texte": "#ffffff", "etiquette": "#6aa6dc" },
+    "3": { "nom": "Lot 3", "bandeau": "#7b4b94", "lisere": "#43264f", "accent": "#7b4b94", "texte": "#ffffff", "etiquette": "#b48ad0" },
+    "4": { "nom": "Lot 4", "bandeau": "#b8312a", "lisere": "#6e1712", "accent": "#b8312a", "texte": "#ffffff", "etiquette": "#e3554b" },
+    "5": { "nom": "Lot 5", "bandeau": "#647334", "lisere": "#a99300", "accent": "#647334", "texte": "#ffffff", "etiquette": "#a99300" }
+  }
+}
