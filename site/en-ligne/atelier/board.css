@@ -84,6 +84,20 @@ a{color:var(--accent-txt);text-decoration:none}
 @media(max-width:1080px){.topbar #btn-affichage{font-size:0;padding-inline:.5rem}
   .topbar #btn-affichage::after{content:"⚙";font-size:1rem}}
 @media(max-width:980px){.topbar #btn-participants .pa-txt{display:none}}
+/* ET QUAND LES SEUILS NE SUFFISENT PAS. Une largeur de fenetre ne dit pas
+   tout : un zoom du navigateur a 110 ou 125 % (reglage frequent, et celui
+   par defaut de certains navigateurs) grossit chaque bouton sans changer la
+   largeur annoncee, et la fin de la barre, « ? » compris, sortait de l'ecran.
+   Le script mesure donc si la barre deborde et ajoute ces paliers un a un
+   (voir compacterBarre dans session.js). Meme ordre : le decor d'abord. */
+.topbar.compact-1 .marque .mq-txt,.topbar.compact-1 #btn-participants .pa-txt{display:none}
+.topbar.compact-1 #z-tout,.topbar.compact-1 #btn-affichage{font-size:0;padding-inline:.5rem}
+.topbar.compact-1 #z-tout::after{content:"⤢";font-size:1rem}
+.topbar.compact-1 #btn-affichage::after{content:"⚙";font-size:1rem}
+.topbar.compact-2 .rail-txt,.topbar.compact-2 .main-txt{display:none}
+.topbar.compact-3 #z-niv{display:none}
+.topbar.compact-3 .bz{gap:.3rem}
+.topbar.compact-3{gap:.4rem;padding-inline:.6rem}
 
 /* MENU « AFFICHAGE ». Quatre reglages qu'on touche une fois : ils n'ont rien a
    faire dans une barre qu'on a sous les yeux pendant tout l'atelier. */

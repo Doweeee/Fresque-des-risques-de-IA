@@ -35,8 +35,7 @@
     copie: "copied ✓", lienCopie: "Link copied ✓", copieEchec: "Copy failed. Select the code and copy it manually.",
     plein: "Fullscreen", quitterPlein: "Exit fullscreen", vous: "(you)", fondNoir: "Dark board", fondBlanc: "Light board",
     lienCopie: "Link copied.", lienSujet: "My AI Risks Collage session",
-    appelVoir: "Show me", appelEnvoye: "Invitation sent to the group.",
-    appelImpossible: "The relay does not know how to do this yet: it needs redeploying.",
+    appelVoir: "Show me",
     appelTexte: function (n) { return (n || "The facilitator") + " would like to show you something."; },
     coachFermer: "Got it",
     coachPartager: "Copy the invitation link (top left) so participants can join.",
@@ -120,8 +119,7 @@
     copie: "copié ✓", lienCopie: "Lien copié ✓", copieEchec: "Copie impossible. Sélectionnez le code et copiez-le à la main.",
     plein: "Plein écran", quitterPlein: "Quitter le plein écran", vous: "(vous)", fondNoir: "Fond noir", fondBlanc: "Fond blanc",
     lienCopie: "Lien copié.", lienSujet: "Ma session de la Fresque des risques de l'IA",
-    appelVoir: "Voir", appelEnvoye: "Invitation envoyée au groupe.",
-    appelImpossible: "Le relais ne sait pas encore faire cela : il doit être redéployé.",
+    appelVoir: "Voir",
     appelTexte: function (n) { return (n || "L'animateur·ice") + " voudrait vous montrer quelque chose."; },
     coachFermer: "Compris",
     coachPartager: "Copiez le lien d'invitation (en haut à gauche) pour que des participant·es rejoignent.",
@@ -199,7 +197,6 @@
       "#deck-titre": "Card deck",
       "#deck-aide": "Click (or drag) a card to add it to the shared reserve (8 max), which anyone can place.",
       "#z-tout": "Fit all", "#btn-plein": "Fullscreen", "#btn-affichage": "Display",
-      "#btn-rassembler": "Gather",
       "#btn-barres": "Hide the bar", "#btn-barres-show": "Bar ▾", "#btn-partager": "Invite",
       "#btn-export": "PNG image ⬇", "#btn-export-svg": "SVG image ⬇",
       "#btn-curseurs": "Other people's cursors",
@@ -224,7 +221,6 @@
     Object.keys(txt).forEach(function (sel) { var el = document.querySelector(sel); if (el) el.textContent = txt[sel]; });
     var attr = [
       ["#btn-partager", "title", "Copy the invitation link to send to your group"], ["#etat-conn", "title", "Connection"],
-      ["#btn-rassembler", "title", "Invite everyone to come and see what you see"],
       ["#btn-minuteur", "title", "Timer: start a countdown everyone can see"], ["#btn-minuteur", "aria-label", "Timer"],
       ["#mn-temps", "aria-label", "Time left"],
       ["#z-moins", "aria-label", "Zoom out"], ["#z-plus", "aria-label", "Zoom in"],
@@ -305,7 +301,7 @@
    "code-val","code-chip","btn-partager","nb-part","etat-conn","carte0-txt",
    "scene","monde","fleches","fleches-live","pool","deck","deck-cartes","deck-compte","deck-toggle","aide","z-niv","z-moins","z-plus","z-tout","btn-plein",
    "btn-participants","panneau","fermer-panneau",
-   "btn-barres","btn-barres-show","btn-affichage","menu-affichage","dock","zone-outils","grp-zoom","btn-annuler","btn-rassembler",
+   "btn-barres","btn-barres-show","btn-affichage","menu-affichage","dock","zone-outils","grp-zoom","btn-annuler",
    "liste-part","vocal-url","btn-vocal","vocal-lien","visio-top","modal","carte-grande","modal-flip",
    "modal-close","mg-img","mg-num","mg-tit","mg-vtit","mg-verso","mg-vimg",
    "causerie","causerie-corps","causerie-toggle","causerie-fleche","causerie-fermer",
@@ -513,6 +509,8 @@
     etat.code = code; etat.jeton = jeton; etat.role = role;
     document.body.classList.add("role-" + role);
     E.lobby.hidden = true; E.app.hidden = false;
+    // Les boutons propres au role viennent d'apparaitre : la barre tient-elle ?
+    setTimeout(compacterBarre, 0);
     // Le code ne s'affiche plus nulle part (il reste dans l'URL et cote serveur).
     // Ces elements peuvent donc etre absents du HTML : on garde les references
     // pour ne rien casser si on les reintroduit un jour.
@@ -4023,36 +4021,10 @@
     etat.zoom = sz; etat.panX = sx; etat.panY = sy;
     allerVers(nz, nx, ny);
   }
-  /* --- « RASSEMBLER » : proposer aux autres de venir voir sa vue -------------
-     Le ping (clic droit) designe un point, mais il ne sert a rien si la personne
-     regarde ailleurs, ou n'est pas au meme niveau de zoom. A neuf, et sur trois
-     heures, « je suis ou, la ? » coute du temps a chaque changement de lot.
-     ON PROPOSE, ON N'IMPOSE PAS. Deplacer la vue de quelqu'un sans prevenir,
-     alors qu'il est peut-etre en train de poser une carte, fait perdre le fil et
-     desoriente ; le cadrage est personnel dans cet outil, et c'est un bon choix.
-     Chacun recoit donc une invitation qu'il suit ou non, et qui s'efface d'elle-
-     meme au bout de quelques secondes.
-     On transmet le RECTANGLE DU MONDE regarde, pas le zoom ni le decalage : les
-     ecrans n'ont pas la meme taille, et c'est le cadrage qui a un sens, pas les
-     nombres qui le produisent chez l'emetteur.
-     Purement ephemere : le relais repete, rien n'est enregistre nulle part. */
+  /* INVITATION A VENIR VOIR UNE VUE (message `voir` du relais). Le bouton
+     « Rassembler » qui l'envoyait a ete retire : il ne servait pas en atelier
+     et prenait de la place dans la barre. La reception reste, sans cout. */
   var appel = null, appelTimer = null;
-  function envoyerAppelVue() {
-    if (etat.role !== "animateur") return;
-    if (curs.caps && !curs.caps.voir) { flash(S.appelImpossible); return; }
-    var r = rectVu();
-    envoyerWS({ t: "voir", x: Math.round(r.x), y: Math.round(r.y),
-      w: Math.round(r.largeur), h: Math.round(r.hauteur) });
-    flash(S.appelEnvoye);
-  }
-  /* Ce que l'on voit VRAIMENT : la partie de la scene qui n'est pas masquee par
-     le panneau de la reserve. Envoyer la scene entiere ferait arriver les autres
-     un cran trop loin, puisqu'ils recadrent, eux, dans leur propre zone libre. */
-  function rectVu() {
-    var r = rectScene(), z = zoneLibre(r);
-    return { x: (z.x - etat.panX) / etat.zoom, y: (z.y - etat.panY) / etat.zoom,
-      largeur: z.largeur / etat.zoom, hauteur: z.hauteur / etat.zoom };
-  }
   function assurerAppel() {
     if (appel) return;
     appel = document.createElement("div");
@@ -4416,7 +4388,6 @@
       reflowPlein();
     });
   }
-  if (E["btn-rassembler"]) E["btn-rassembler"].addEventListener("click", envoyerAppelVue);
   /* DEUX PANNEAUX FLOTTANTS, UN SEUL DEVANT. La conversation passait toujours
      devant la reserve : poses cote a cote, l'un mangeait l'autre sans qu'on
      puisse rien y faire. Celui qu'on touche passe devant, comme des feuilles
@@ -4534,7 +4505,22 @@
       deselect();
     }
   });
-  window.addEventListener("resize", function () { clampPan(); applyView(); majFleches(); });
+  window.addEventListener("resize", function () { clampPan(); applyView(); majFleches(); compacterBarre(); });
+
+  /* LA BARRE TIENT TOUJOURS DANS L'ECRAN. Les seuils de board.css se reglent
+     sur la largeur de la fenetre, mais un zoom du navigateur grossit les
+     boutons sans changer cette largeur : la fin de la barre (« ? » compris)
+     sortait alors de l'ecran, sans aucun moyen de l'atteindre. On mesure donc
+     le debordement reel et on ajoute les paliers de compaction un par un,
+     jusqu'a ce que tout tienne. */
+  var PALIERS_BARRE = 3;
+  function compacterBarre() {
+    var b = document.querySelector(".topbar");
+    if (!b || !b.offsetWidth) return;
+    for (var i = 1; i <= PALIERS_BARRE; i++) b.classList.remove("compact-" + i);
+    for (var k = 1; k <= PALIERS_BARRE && b.scrollWidth > b.clientWidth + 1; k++) b.classList.add("compact-" + k);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(compacterBarre);
 
   // La scene change de hauteur a plusieurs moments (arrivee du jeu de cartes en
   // bas, repli des barres, plein ecran, redimensionnement). On replace alors le
