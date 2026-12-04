@@ -219,7 +219,7 @@
       "#mains-vide": "Nobody is asking to speak.",
       "#chat-vide": "Something to say without interrupting? Here.",
       ".main-txt": "Raise hand", ".rail-txt": "Chat",
-      "#mn-titre": "Countdown, visible to everyone", 'label[for="mn-min"]': "Other", "#mn-unite": "min", "#mn-lancer": "Start"
+      "#mn-titre": "Countdown", 'label[for="mn-min"]': "Other", "#mn-unite": "min", "#mn-lancer": "Start"
     };
     Object.keys(txt).forEach(function (sel) { var el = document.querySelector(sel); if (el) el.textContent = txt[sel]; });
     var attr = [
@@ -264,7 +264,7 @@
     if (liste) liste.innerHTML =
       '<li><b>Cards:</b> the facilitator fills the shared reserve; click « Place » (or drag the card) to bring it onto the board. The ⤢ button opens it large.</li>'
       + '<li><b>Links:</b> Link tool, click the source (card or note) then the target. Click the line to annotate or delete it.</li>'
-      + '<li><b>Notes:</b> Note tool then click the board; drag to move, double-click to select all the text, empty to delete.</li>'
+      + '<li><b>Notes:</b> Note tool then click the board; double-click a note to edit it (double-click again to select all its text); drag to move, empty to delete.</li>'
       + '<li><b>Several at once:</b> Ctrl+click (Cmd on Mac) cards and notes, or Ctrl+drag on the board to draw a rectangle; then drag one of them to move the group.</li>'
       + '<li><b>View:</b> zoom and panning are personal to each of you. "Fit all" reframes everything.</li>';
   }
@@ -2575,13 +2575,32 @@
       if (multiTaille()) viderMulti();
       editerTexte(el);
     });
-    // Double-clic : tout le texte de la note est selectionne, pret a remplacer.
+    /* DOUBLE-CLIC, DEUX SENS SELON L'ETAT DE LA NOTE.
+       Note au repos : le double-clic l'ouvre en edition, curseur la ou l'on a
+       clique (c'est le premier clic du double-clic qui a ouvert l'edition, il
+       y a quelques centaines de millisecondes).
+       Note DEJA en edition : le double-clic selectionne tout le texte. */
     el.addEventListener("dblclick", function (e) {
       e.stopPropagation();
       if (estFleche(etat.outil) || e.ctrlKey || e.metaKey) return;
+      var vientDOuvrir = el._editDepuis && Date.now() - el._editDepuis < 600;
+      if (el.getAttribute("contenteditable") === "true" && vientDOuvrir) { curseurAuPoint(el, e.clientX, e.clientY); return; }
       editerTexte(el, true);
     });
     return el;
+  }
+  // Place le curseur de saisie sous le pointeur (a defaut, en fin de texte).
+  function curseurAuPoint(el, x, y) {
+    var rng = null;
+    try {
+      if (document.caretRangeFromPoint) rng = document.caretRangeFromPoint(x, y);
+      else if (document.caretPositionFromPoint) {
+        var p = document.caretPositionFromPoint(x, y);
+        if (p) { rng = document.createRange(); rng.setStart(p.offsetNode, p.offset); rng.collapse(true); }
+      }
+    } catch (e) { rng = null; }
+    if (!rng || !el.contains(rng.startContainer)) { selectionnerTout(el, false); return; }
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(rng);
   }
   function selectionnerTout(el, tout) {
     var sel = window.getSelection(), rng = document.createRange(); rng.selectNodeContents(el);
@@ -2596,6 +2615,7 @@
     // Deja en edition (double-clic) : on ne touche qu'a la selection.
     if (el.getAttribute("contenteditable") === "true") { if (tout) selectionnerTout(el, true); return; }
     el.setAttribute("contenteditable", "true"); el.focus();
+    el._editDepuis = Date.now();
     selectionnerTout(el, tout);
     ouvrirCtrlTaille("texte", el._id);
     el.oninput = function () {

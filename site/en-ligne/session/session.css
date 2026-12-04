@@ -319,11 +319,17 @@ body:not(.role-animateur) .minuteur{padding-right:.85rem}
 .minuteur.pause .mn-barre i{background:var(--gris-clair)}
 .minuteur.bientot{border-color:var(--accent)}
 .minuteur.bientot .mn-temps{color:var(--accent-txt)}
-.minuteur.fini{background:#c1444e;border-color:#c1444e;color:#fff}
+/* Temps ecoule : fond orange de la marque, chiffres et commandes en blanc.
+   Le signal reste doux : un halo qui respire deux fois, sans changer de
+   taille, puis plus rien. On le remarque sans etre tire de ce qu'on fait. */
+.minuteur.fini{background:var(--accent-aplat);border-color:var(--accent-aplat);color:#fff}
 .minuteur.fini .mn-b{color:#fff}
-.minuteur.fini .mn-b:hover{background:rgba(255,255,255,.2)}
-.minuteur.sonne{animation:mn-sonne .6s ease-in-out 4}
-@keyframes mn-sonne{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.12)}}
+.minuteur.fini .mn-b:hover{background:rgba(255,255,255,.22)}
+.minuteur.fini .mn-barre i{background:transparent}
+.minuteur.sonne{animation:mn-sonne 1.6s ease-in-out 2}
+@keyframes mn-sonne{
+  0%,100%{box-shadow:0 6px 18px rgba(27,26,23,.14),0 0 0 0 rgba(232,129,28,0)}
+  50%{box-shadow:0 6px 18px rgba(27,26,23,.14),0 0 0 7px rgba(232,129,28,.28)}}
 /* L'encadre de survol et l'invitation « Voir » vivent au meme endroit : ils
    descendent d'un cran quand le minuteur est affiche. */
 .scene.minuteur-on .survol-carte,.scene.minuteur-on .appel-vue{top:3.5rem}
